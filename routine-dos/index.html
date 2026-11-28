@@ -12,7 +12,7 @@
    IDEA: une carte de routine Booty Flow qu'on coche matin et soir
    PICTURE: anneau de progression néon + cartes d'exercices avec minuteur
    COLOUR/TYPE: nuit violette, violet néon, rose ; Anton + Dancing Script + DM Sans
-   LAYOUT: en-tête avec anneau, liste d'exercices, consignes, alerte */
+   LAYOUT: en-tête avec anneau, liste d'exercices, consignes */
 :root{color-scheme:dark;--bg:#0e0618;--panel:#1a0c2e;--panel2:#231140;--ink:#f3ecff;--mute:#b9a6d9;--neon:#b45cff;--neon2:#e04bff;--line:#3a2160;--ok:#7cf2c4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -46,11 +46,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--neon2);outline-offs
 .timer{font-variant-numeric:tabular-nums}
 .timer.run{border-color:var(--neon2);color:var(--neon2)}
 .note{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
-.note h3,.alert h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;margin:0 0 8px}
-.note ul,.alert ul{margin:0;padding-left:20px}
-.note li,.alert li{margin:4px 0}
-.alert{margin-top:14px;border-radius:20px;padding:20px;border:1px solid #ff5c8a;background:rgba(255,92,138,.08)}
-.alert h3{color:#ff8fb0}
+.note h3,.note ul{margin:0;padding-left:20px}
+.note li{margin:4px 0}
 .reset{margin-top:20px;background:transparent}
 .bravo{display:none;margin:18px 0 0;text-align:center;font-family:"Dancing Script",cursive;font-size:30px;color:var(--neon);text-shadow:0 0 16px rgba(180,92,255,.6)}
 .bravo.show{display:block}
@@ -95,15 +92,6 @@ footer{margin-top:32px;text-align:center;color:var(--mute);font-size:14px}
   </ul>
 </section>
 
-<section class="alert">
-  <h3>Consulte rapidement si…</h3>
-  <ul>
-    <li>la douleur descend dans la jambe, ou tu as des fourmillements ou un engourdissement ;</li>
-    <li>tu sens une perte de force dans une jambe ;</li>
-    <li>tu as mal la nuit sans position qui soulage, ou de la fièvre ;</li>
-    <li>tu as des troubles urinaires ou intestinaux : dans ce cas, c'est les urgences.</li>
-  </ul>
-</section>
 
 <div style="text-align:center"><button type="button" class="btn reset" id="reset">Recommencer la routine</button></div>
 <footer>Booty Flow Coaching · Marie</footer>
