@@ -1,4 +1,4 @@
-// Fonction Supabase « analyse-pilotage » : bouton « Analyse ma semaine / mon mois » de l'espace coach › Pilotage.
+// Fonction Supabase « analyse-pilotage » : bouton « Analyse ma semaine / mon mois » de l'outil Pilotage (dossier pilotage/).
 // 1. Vérifie que la personne connectée est bien la coach (sinon : refus).
 // 2. Envoie les données de la période à Claude (API Anthropic) avec la consigne de prompt.ts.
 // 3. Enregistre l'analyse dans la table pilotage_analyses (historique) et la renvoie à l'app.

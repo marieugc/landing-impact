@@ -2,8 +2,41 @@
 // - MODE DÉMO : rangées dans le navigateur, et VIDES au départ (aucune donnée inventée),
 //   sauf la décision « Recruter une setter », comme dans supabase/pilotage.sql.
 // - MODE RÉEL : tables de supabase/pilotage.sql, réservées au compte coach.
-import { MODE, client } from './data.js';
-import { REGLAGES_DEFAUT } from './pilotage-calcul.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+import { REGLAGES_DEFAUT } from './calcul.js';
+
+export const MODE = SUPABASE_URL && SUPABASE_ANON_KEY ? 'supabase' : 'demo';
+let sb = null;
+async function client() {
+  if (!sb) {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+  return sb;
+}
+
+// Connexion avec le compte coach de l'app Booty Flow (même projet Supabase)
+export const compte = MODE === 'supabase' ? {
+  async session() {
+    const { data } = await (await client()).auth.getSession();
+    return data.session ? { email: data.session.user.email } : null;
+  },
+  async connexion(email, mdp) {
+    const { error } = await (await client()).auth.signInWithPassword({ email: email.trim(), password: mdp });
+    if (error) throw new Error(error.message === 'Invalid login credentials' ? 'Adresse ou mot de passe incorrect.' : error.message);
+  },
+  async deconnexion() { await (await client()).auth.signOut(); },
+  async estCoach() {
+    const { data, error } = await (await client()).rpc('est_coach');
+    if (error) throw new Error(error.message);
+    return data === true;
+  }
+} : {
+  async session() { return { email: 'démo' }; },
+  async connexion() {},
+  async deconnexion() {},
+  async estCoach() { return true; }
+};
 
 const CLE_DEMO = 'bootyflow-pilotage-demo-v1';
 const id = () => Math.random().toString(36).slice(2, 10);
@@ -60,7 +93,7 @@ const demo = {
   async deleteDecision(cle) { const d = lire(); d.decisions = d.decisions.filter((x) => x.id !== cle); ecrire(d); },
   async listAnalyses() { return lire().analyses.sort((a, b) => b.created_at.localeCompare(a.created_at)); },
   async analyser() {
-    throw new Error("En démo, l'analyse par Claude n'est pas disponible : elle fonctionne une fois l'app branchée à Supabase et la fonction analyse-pilotage déployée (voir README, section Pilotage).");
+    throw new Error("En démo, l'analyse par Claude n'est pas disponible : elle fonctionne une fois l'outil branché à Supabase et la fonction analyse-pilotage déployée (voir pilotage/README.md).");
   }
 };
 
@@ -123,7 +156,7 @@ const reel = {
     if (error) {
       let message = error.message;
       try { message = (await error.context?.json())?.erreur || message; } catch (e) { /* réponse sans JSON */ }
-      if (/Failed to send|not found|404/i.test(message)) message = "La fonction analyse-pilotage ne répond pas : vérifie qu'elle est bien déployée dans Supabase (voir README, section Pilotage).";
+      if (/Failed to send|not found|404/i.test(message)) message = "La fonction analyse-pilotage ne répond pas : vérifie qu'elle est bien déployée dans Supabase (voir pilotage/README.md).";
       throw new Error(message);
     }
     return data;

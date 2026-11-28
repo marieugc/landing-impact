@@ -1,12 +1,12 @@
 // Service worker : permet d'installer l'app et de l'ouvrir même avec une connexion faible.
 // Pense à changer le numéro de version à chaque mise à jour de l'app.
-const VERSION = 'bootyflow-v34';
+const VERSION = 'bootyflow-v35';
 
 const FICHIERS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css?v=34',
+  './css/styles.css?v=35',
   './js/config.js',
   './js/data.js',
   './js/ui.js',
@@ -31,10 +31,7 @@ const FICHIERS = [
   './js/montee-app.js',
   './js/montee-calcul.js',
   './js/admin-programmes.js',
-  './js/pilotage.js',
-  './js/pilotage-calcul.js',
-  './js/pilotage-data.js',
-  './js/app.js?v=34',
+  './js/app.js?v=35',
   './img/banniere.jpg',
   './img/coach.jpg',
   './icons/icon-192.png',
