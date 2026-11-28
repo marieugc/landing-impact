@@ -2,9 +2,8 @@
 // Bilan chaque week-end, obligatoirement le samedi ou le dimanche (aucune date à régler par la coach).
 // - Dimanche 18 h (heure de Paris) : rappel aux élèves qui n'ont envoyé leur bilan ni samedi ni dimanche.
 // - Lundi 9 h : relance des élèves dont le bilan du week-end n'est pas arrivé.
-// - Dimanche 10 h : « Ton point de la semaine t'attend » sur les appareils de la coach (module Pilotage).
 // Appelée toutes les heures le dimanche et le lundi par pg_cron (voir supabase/rappels.sql) : elle n'envoie
-// rien en dehors de ces trois créneaux. Corps { "moment": "test" } : notification d'essai à tous les appareils.
+// rien en dehors de ces deux créneaux. Corps { "moment": "test" } : notification d'essai à tous les appareils.
 // Corps { "moment": "coach", "table": ..., "ligne": {...} } : envoyé par la base (supabase/notifications-coach.sql)
 // quand une élève envoie un message, un bilan, une vidéo ou note ses charges → notification à la coach.
 // Corps { "moment": "eleve", "evenement": ..., "ligne": {...} } : envoyé par la base (supabase/notifications-eleves.sql)
@@ -83,9 +82,7 @@ const MESSAGES = {
     corps: `${prenom ? `${prenom}, ta` : 'Ta'} coach n'a pas reçu ton bilan du week-end. Tu peux encore l'envoyer aujourd'hui.`,
     url: '#/bilan'
   }),
-  test: () => ({ titre: 'Booty Flow', corps: 'Les notifications fonctionnent !', url: '#/accueil' }),
-  // Coach, le dimanche à 10 h : routine du point de la semaine (module Pilotage)
-  pilotage: () => ({ titre: 'Ton point de la semaine', corps: "Ton point de la semaine t'attend : mets tes chiffres à jour et lance l'analyse.", url: '#/coach/pilotage', tag: 'pilotage-semaine' })
+  test: () => ({ titre: 'Booty Flow', corps: 'Les notifications fonctionnent !', url: '#/accueil' })
 };
 
 // ── Notifications de la coach ──
@@ -221,18 +218,9 @@ Deno.serve(async (req) => {
   if (demande === 'auto') {
     if (paris.jour === 0 && paris.heure === 18) moment = 'rappel';
     else if (paris.jour === 1 && paris.heure === 9) moment = 'retard';
-    else if (paris.jour === 0 && paris.heure === 10) moment = 'pilotage';
     else return Response.json({ moment: 'aucun', paris });
   }
-  if (!['rappel', 'retard', 'test', 'pilotage'].includes(moment)) return new Response('Moment inconnu', { status: 400 });
-
-  // Dimanche 10 h : notification « point de la semaine » sur les appareils de la coach
-  if (moment === 'pilotage') {
-    const coachs = await rest('profiles?role=eq.coach&select=id') as { id: string }[];
-    if (!coachs.length) return Response.json({ moment, envoyes: 0 });
-    const abonnementsCoach = await rest(`abonnements_push?eleve_id=in.(${coachs.map((c) => c.id).join(',')})&select=id,endpoint,p256dh,auth`);
-    return Response.json({ moment, paris, ...(await envoyerA(abonnementsCoach, MESSAGES.pilotage())) });
-  }
+  if (!['rappel', 'retard', 'test'].includes(moment)) return new Response('Moment inconnu', { status: 400 });
 
   const [eleves, bilans, abonnements] = await Promise.all([
     // select=* : fonctionne avant comme après supabase/formules.sql (formule, compte_valide…)

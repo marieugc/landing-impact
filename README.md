@@ -6,41 +6,6 @@ page de vente ugc pixel
 L'application de coaching (espace élève + espace coach) est dans le dossier [`app/`](app/).
 Pour la mettre en ligne pas à pas, suis le [**GUIDE.md**](GUIDE.md).
 
-### Pilotage 📈 (espace coach › Pilotage)
-
-Ton tableau de bord business, à remplir chaque jour depuis ton téléphone, pour viser 15 000 € par mois (offre à 1 800 € sur 6 mois, soit 9 clientes).
-Aucun chiffre n'est inventé : tout vient de ce que tu saisis ; quand il manque des données, l'écran te dit quoi remplir.
-
-- **Ma journée** : la date du jour est déjà remplie, des compteurs + / − (conversations DM ouvertes, qualifiées, relances, mots-clés commentés, abonnés gagnés, contenus postés). Chaque toucher est enregistré. Choisis une autre date pour corriger un jour passé.
-- **Appels** : une fiche par R1 ou R2 (source, contenu d'origine relié à l'onglet Contenus, présente, résultat, montant, problématique, objection, lien Drive / Fathom, transcript collé, ce que tu as appris). Recherche et filtres. **Import CSV** pour reprendre ton tableau actuel.
-- **Contenus** : une fiche par contenu (type TOFU / MOFU / BOFU…, format, hook, mot-clé, vues, abonnés, commentaires, DM, enregistrements, partages). Les R1 sont comptés automatiquement à partir des appels reliés. **Import CSV** aussi.
-- **Tableau de bord** : ton tunnel par semaine ou par mois (conversations DM → R1 réservés → R1 honorés → R2 → ventes → CA) avec les taux, comparés à la période précédente et à ton objectif ; le **calcul à l'envers** (R1, conversations par jour et setters nécessaires avec tes vrais taux) ; le **goulot d'étranglement** ; tes **3 meilleures semaines** et ce qui les distingue ; la performance par source et par contenu ; les objections ; le CA du mois et ce qu'il reste à signer ; les décisions en retard. Le dimanche, une bannière « Ton point de la semaine t'attend ».
-- **Analyses** : boutons « Analyse ma semaine » et « Analyse mon mois ». Les données de la période sont envoyées à Claude par la fonction Supabase `analyse-pilotage` ; la réponse (chiffres, goulot, ce qu'il faut reproduire, ajuster, objections, une décision avec échéance) est gardée dans l'historique.
-- **Décisions** : décision, pourquoi, échéance, statut, ce que ça a donné. La décision proposée par l'analyse s'ajoute en un clic. « Recruter une setter » est là dès le départ.
-- **Réglages** : objectif de CA, prix de l'offre, capacité d'une setter (40 conversations / jour), nombre de semaines pour les taux réels, taux cibles facultatifs.
-
-**À faire une seule fois :**
-
-1. **La base** : Supabase › SQL Editor › New query › colle tout [`supabase/pilotage.sql`](supabase/pilotage.sql) › Run (après `schema.sql`). Tu peux le relancer sans risque. Toutes les tables sont réservées au compte coach.
-2. **La clé API Claude** : sur [console.anthropic.com](https://console.anthropic.com) › API Keys › Create Key, copie la clé (`sk-ant-…`).
-   Puis Supabase › **Edge Functions › Secrets** › Add new secret : nom `ANTHROPIC_API_KEY`, valeur = ta clé.
-   ⚠️ Ne la mets **jamais** dans `app/js/config.js` ni ailleurs dans GitHub : elle reste uniquement dans les secrets Supabase.
-3. **La fonction** : Supabase › Edge Functions › Deploy a new function › **Via Editor**, nomme-la exactement `analyse-pilotage`,
-   crée deux fichiers en copiant [`supabase/functions/analyse-pilotage/index.ts`](supabase/functions/analyse-pilotage/index.ts) et
-   [`prompt.ts`](supabase/functions/analyse-pilotage/prompt.ts), puis **Deploy**. Laisse **« Verify JWT » activé** : seule la coach connectée peut l'appeler.
-   (Avec la CLI Supabase : `supabase functions deploy analyse-pilotage` puis `supabase secrets set ANTHROPIC_API_KEY=sk-ant-…`.)
-4. **Notification du dimanche** (facultatif, si tu as déjà les notifications coach) : Edge Functions › `rappels-bilans` › Code : colle la nouvelle
-   version de `supabase/functions/rappels-bilans/index.ts` › Deploy. Tu reçois « Ton point de la semaine » le dimanche à 10 h.
-
-Modèle utilisé : Claude Opus 5.5 (`claude-opus-5-5`, modifiable en haut de `prompt.ts`). Chaque analyse coûte quelques centimes, facturés sur ton compte API Claude.
-En mode démo, tout le module fonctionne sauf l'analyse par Claude.
-
-**Import CSV** : dans ton tableur, Fichier › Télécharger › CSV. La première ligne doit porter les noms des colonnes
-(date, prénom, type, source, contenu, présente, résultat, montant, objection… pour les appels ; date, lien, type, format, hook, vues… pour les contenus).
-Les noms approchants sont reconnus, les dates `2026-11-28` ou `28/11/2026` aussi, et les lignes déjà présentes sont ignorées. Un modèle vide est téléchargeable dans la fenêtre d'import.
-
-**Tests des calculs** : `node --test app/tests/pilotage.test.mjs supabase/tests/analyse-pilotage.test.ts`
-
 ## Outil « GluteLab · Séance express » 🍑
 
 Générateur de séances d'hypertrophie des fessiers pour coachs, dans [`glutelab/index.html`](glutelab/index.html) :
@@ -153,3 +118,11 @@ et règles d'or.
 
 - Lien élève (prénom pré-rempli) : `https://marieugc.github.io/landing-impact/routine-dos/?p=Audrey`
 - Les exercices (textes, dosages, liens vidéo Drive) se modifient en haut du `<script>` (`EX`).
+
+## Pilotage Booty Flow 📈 (outil à part)
+
+Ton outil business, **séparé de l'app de coaching**, dans [`pilotage/`](pilotage/) : saisie du jour en 30 secondes, journal d'appels R1 / R2,
+contenus, tunnel de vente semaine / mois, calcul à l'envers pour 15 000 € par mois, goulot d'étranglement, meilleures semaines,
+analyse par Claude et décisions avec échéance. Connexion avec ton compte coach ; tes élèves n'y ont pas accès.
+Mise en route (SQL, clé API Claude, fonction Supabase) : [`pilotage/README.md`](pilotage/README.md).
+Une fois GitHub Pages activé : `https://marieugc.github.io/landing-impact/pilotage/`

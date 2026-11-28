@@ -1,12 +1,12 @@
 // Tests du module Pilotage (taux du tunnel, calcul à l'envers, goulot, meilleures semaines, import CSV).
-// Lancer : node --test app/tests/pilotage.test.mjs
+// Lancer : node --test pilotage/tests/calcul.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   tunnel, comparer, calculEnvers, goulot, meilleuresSemaines, performanceSources, performanceContenus, r1DuContenu,
   classementObjections, caDuMois, decisionsEnRetard, lireCSV, lireNombre, preparerImportAppels, preparerImportContenus,
   periodeSemaine, periodeMois, periodePrecedente, lundi, plusJours, estPresente, construireDonneesAnalyse, REGLAGES_DEFAUT
-} from '../js/pilotage-calcul.js';
+} from '../js/calcul.js';
 
 const SEMAINE = periodeSemaine('2026-11-25'); // lundi 23 → dimanche 29 novembre 2026
 const appel = (date, type, extra = {}) => ({ date, prenom: 'X', type, presente: true, ...extra });

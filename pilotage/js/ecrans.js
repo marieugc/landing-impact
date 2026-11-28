@@ -1,9 +1,8 @@
-// PILOTAGE — l'espace business de la coach : saisie du jour, journal d'appels, contenus,
-// tableau de bord (tunnel, calcul à l'envers, goulot, meilleures semaines…), analyses par Claude, décisions.
-// Calculs : pilotage-calcul.js · Données : pilotage-data.js · Base : supabase/pilotage.sql
-import { MODE } from './data.js';
-import { pilotage } from './pilotage-data.js';
-import { page, titre } from './coach.js';
+// PILOTAGE — outil business de la coach (à part de l'app de coaching) : saisie du jour, journal d'appels,
+// contenus, tableau de bord (tunnel, calcul à l'envers, goulot, meilleures semaines…), analyses par Claude, décisions.
+// Calculs : calcul.js · Données : donnees.js · Base : supabase/pilotage.sql
+import { MODE, pilotage } from './donnees.js';
+import { VERSION } from './config.js';
 import { esc, icone, dateCourte, dateAvecJour, nombre, badge, toast, fenetre, fermerFenetre, pendant } from './ui.js';
 import {
   COMPTEURS, SOURCES, RESULTATS, TYPES_CONTENU, FORMATS, STATUTS_DECISION, ETAPES, SEMAINES_PAR_MOIS,
@@ -11,7 +10,7 @@ import {
   tunnel, comparer, calculEnvers, goulot, meilleuresSemaines, performanceSources, performanceContenus, performanceParGroupe,
   classementObjections, caDuMois, decisionsEnRetard, decisionOuverte, ventesObjectifMois, estPresente, r1DuContenu,
   preparerImportAppels, preparerImportContenus, MODELE_CSV_APPELS, MODELE_CSV_CONTENUS, construireDonneesAnalyse
-} from './pilotage-calcul.js';
+} from './calcul.js';
 
 const VERT = '#7FE0B8';
 const ORANGE = '#FFB86B';
@@ -46,16 +45,27 @@ async function toutCharger() {
   return { reglages, jours, appels, contenus, decisions, analyses };
 }
 
-function sousMenu(actif) {
+function sousMenu(actif, retard) {
   return `<nav class="sous-menu" aria-label="Pilotage">${ONGLETS.map(([cle, libelle]) =>
-    `<a href="#/coach/pilotage/${cle}" class="filtre${cle === actif ? ' actif' : ''}"${cle === actif ? ' aria-current="page"' : ''}>${libelle}</a>`).join('')}</nav>`;
+    `<a href="#/${cle}" class="filtre${cle === actif ? ' actif' : ''}"${cle === actif ? ' aria-current="page"' : ''}>${libelle}${cle === 'decisions' && retard ? ` <span class="compteur" aria-label="${retard} en retard">${retard}</span>` : ''}</a>`).join('')}</nav>`;
 }
+let enRetard = 0;
 function rendre(racine, profil, onglet, contenu, action = '') {
-  racine.innerHTML = page(profil, 'coach/pilotage', titre('Pilotage', action) + sousMenu(onglet) + contenu);
+  racine.innerHTML = `<div class="outil">
+    ${MODE === 'demo' ? '<div class="bandeau-demo">Mode démo : rien n\'est envoyé en ligne, tout reste dans ce navigateur.</div>' : ''}
+    <header class="outil-tete">
+      <div><div class="surtitre">BOOTY FLOW · MON BUSINESS</div><h1>Pilotage</h1></div>
+      <div class="outil-actions">${action}<img src="img/banniere.jpg" alt="Booty Flow" class="outil-logo">
+        <button class="bouton-icone deconnexion" id="deconnexion" aria-label="Se déconnecter" title="Se déconnecter">${icone('sortie', 20)}</button></div>
+    </header>
+    ${sousMenu(onglet, enRetard)}
+    ${contenu}
+    <p class="version">Pilotage Booty Flow · version ${VERSION}</p>
+  </div>`;
 }
 
-// Bannière du dimanche (aussi sur l'accueil coach)
-export function bannierePointSemaine(avecBoutons = false) {
+// Bannière du dimanche
+function bannierePointSemaine(avecBoutons = false) {
   if (jourSemaine(aujourdhui()) !== 0) return '';
   return `<section class="carte banniere-point">
     <div class="surtitre-carte">ROUTINE DU DIMANCHE</div>
@@ -63,7 +73,7 @@ export function bannierePointSemaine(avecBoutons = false) {
     <p class="petit">Vérifie que ta saisie du jour et tes appels de la semaine sont à jour, puis lance l'analyse.</p>
     ${avecBoutons
       ? `<button class="bouton-principal" data-analyser="semaine">${icone('progres', 18)}ANALYSE MA SEMAINE</button>`
-      : `<a class="bouton-principal" href="#/coach/pilotage">${icone('progres', 18)}OUVRIR MON PILOTAGE</a>`}
+      : ''}
   </section>`;
 }
 
@@ -71,6 +81,7 @@ export function bannierePointSemaine(avecBoutons = false) {
 export async function ecranPilotage(racine, profil, params = []) {
   const onglet = ONGLETS.some(([c]) => c === params[0]) ? params[0] : 'tableau';
   const d = await toutCharger();
+  enRetard = decisionsEnRetard(d.decisions, aujourdhui()).length;
   const ecrans = { tableau: ecranTableau, jour: ecranJour, appels: ecranAppels, contenus: ecranContenus, decisions: ecranDecisions, analyses: ecranAnalyses, reglages: ecranReglages };
   await ecrans[onglet](racine, profil, d, params.slice(1));
   racine.querySelectorAll('[data-analyser]').forEach((b) => b.addEventListener('click', () => lancerAnalyse(b.dataset.analyser, b, d)));
@@ -372,7 +383,7 @@ function fenetreImport(genre, d, apres) {
     const zone = f.querySelector('#apercu-import');
     zone.innerHTML = `<div class="statut-pdf ${r.lignes.length ? 'ok' : 'attention'}"><span>
       <strong>${r.lignes.length} ligne${r.lignes.length > 1 ? 's' : ''} prête${r.lignes.length > 1 ? 's' : ''} à importer.</strong>
-      ${r.doublons ? `<br>${r.doublons} déjà présente${r.doublons > 1 ? 's' : ''} dans l'app (ignorée${r.doublons > 1 ? 's' : ''}).` : ''}
+      ${r.doublons ? `<br>${r.doublons} déjà présente${r.doublons > 1 ? 's' : ''} dans ton pilotage (ignorée${r.doublons > 1 ? 's' : ''}).` : ''}
       ${r.colonnes.length ? `<br>Colonnes lues : ${r.colonnes.join(', ')}.` : ''}</span></div>
       ${r.erreurs.length ? `<ul class="erreurs-import">${r.erreurs.slice(0, 8).map((x) => `<li>${esc(x)}</li>`).join('')}${r.erreurs.length > 8 ? `<li>… et ${r.erreurs.length - 8} autres</li>` : ''}</ul>` : ''}
       ${r.lignes.length ? `<button class="bouton-principal" id="valider-import">IMPORTER ${r.lignes.length} LIGNE${r.lignes.length > 1 ? 'S' : ''}</button>` : ''}`;
@@ -470,13 +481,13 @@ async function ecranTableau(racine, profil, d) {
     ${bannierePointSemaine(true)}
     ${retard.length ? `<section class="carte carte-alerte">
       <div class="surtitre-carte" style="color:${ORANGE}">${retard.length} DÉCISION${retard.length > 1 ? 'S' : ''} EN RETARD</div>
-      ${retard.map((x) => `<a class="ligne-decision-retard" href="#/coach/pilotage/decisions"><strong>${esc(x.decision)}</strong><span class="petit">échéance ${dateAvecJour(x.echeance)}</span></a>`).join('')}
+      ${retard.map((x) => `<a class="ligne-decision-retard" href="#/decisions"><strong>${esc(x.decision)}</strong><span class="petit">échéance ${dateAvecJour(x.echeance)}</span></a>`).join('')}
     </section>` : ''}
     ${rien ? `<section class="carte"><div class="titre-carte">Ton pilotage est vide pour l'instant</div>
       <p class="texte">Rien n'est inventé ici : tous les chiffres viennent de ce que tu saisis. Pour démarrer :</p>
-      <ol class="etapes"><li><a href="#/coach/pilotage/jour">Saisis ta journée</a> (30 secondes, chaque soir).</li>
-      <li><a href="#/coach/pilotage/appels">Ajoute tes R1 et R2</a>, ou importe ton tableau actuel (CSV).</li>
-      <li><a href="#/coach/pilotage/contenus">Ajoute tes contenus</a> pour savoir lesquels amènent des ventes.</li></ol></section>` : ''}
+      <ol class="etapes"><li><a href="#/jour">Saisis ta journée</a> (30 secondes, chaque soir).</li>
+      <li><a href="#/appels">Ajoute tes R1 et R2</a>, ou importe ton tableau actuel (CSV).</li>
+      <li><a href="#/contenus">Ajoute tes contenus</a> pour savoir lesquels amènent des ventes.</li></ol></section>` : ''}
 
     <section class="carte">
       <div class="ligne-entre entete-periode">
@@ -513,7 +524,7 @@ async function ecranTableau(racine, profil, d) {
       <section class="carte">
         <div class="surtitre-carte">LE CALCUL À L'ENVERS</div>
         ${blocEnvers}
-        <a class="lien-chat" href="#/coach/pilotage/reglages">Modifier l'objectif, le prix ou la capacité d'une setter ›</a>
+        <a class="lien-chat" href="#/reglages">Modifier l'objectif, le prix ou la capacité d'une setter ›</a>
       </section>
     </div>
 
@@ -589,7 +600,7 @@ async function lancerAnalyse(type, bouton, d) {
       type, debut: donnees.periode.debut, fin: donnees.periode.fin, donnees: donnees.donnees, transcripts_raccourcis: donnees.transcripts_raccourcis
     }));
     toast('Analyse terminée et enregistrée.');
-    location.hash = `#/coach/pilotage/analyses/${analyse.id}`;
+    location.hash = `#/analyses/${analyse.id}`;
   } catch (e) { /* message déjà affiché */ }
 }
 
@@ -748,9 +759,4 @@ async function ecranReglages(racine, profil, d) {
     toast('Réglages enregistrés.');
     recharger(racine, profil, 'reglages');
   });
-}
-
-// Pour l'accueil coach : nombre de décisions en retard (pastille du menu)
-export async function compterDecisionsEnRetard() {
-  return decisionsEnRetard(await pilotage.listDecisions(), aujourdhui()).length;
 }

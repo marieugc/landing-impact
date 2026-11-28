@@ -1,5 +1,5 @@
 -- ─────────────────────────────────────────────────────────────
---  BOOTY FLOW — PILOTAGE (espace coach › Pilotage)
+--  BOOTY FLOW — PILOTAGE (outil à part : dossier pilotage/)
 --  Saisie du jour, journal d'appels, contenus, décisions, analyses par Claude, réglages.
 --  À copier-coller en entier dans Supabase › SQL Editor › New query › Run.
 --  À faire une seule fois, APRÈS schema.sql (il utilise la fonction est_coach()).

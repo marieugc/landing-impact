@@ -21,7 +21,6 @@ import { reglagesNutrition } from './nutrition-app.js';
 import { blocSuiviAbonnee, bilansApp } from './suivi-app.js';
 import { detecterPlateau, exercicesPrincipaux } from './montee-calcul.js';
 import { FORMULES, STATUTS, formuleDe, statutDe, estApp, compteValide, accesOuvert, intervalleBilan } from './formules.js';
-import { ecranPilotage, bannierePointSemaine } from './pilotage.js';
 
 const VERT = '#7FE0B8';
 const ORANGE = '#FFB86B';
@@ -29,8 +28,6 @@ const GRIS = '#BCA8DE';
 
 // Deux espaces bien séparés : le coaching (Personnalisé, Autonomie) et les abonnées Booty Flow App
 const MENU = [
-  { groupe: 'MON BUSINESS' },
-  { route: 'coach/pilotage', libelle: 'Pilotage', icone: 'progres' },
   { groupe: 'COACHING' },
   { route: 'coach', libelle: 'Mes élèves', icone: 'eleves' },
   { route: 'coach/nutrition', libelle: 'Plans nutrition', icone: 'nutrition' },
@@ -67,7 +64,7 @@ export function page(profil, actif, contenu) {
   </div>`;
 }
 
-export function titre(texte, action = '') {
+function titre(texte, action = '') {
   return `<div class="bureau-tete">
     <div><div class="surtitre">ESPACE COACH</div><h1>${texte}</h1></div>
     <div class="bureau-actions">${action}<img src="img/coach.jpg" alt="" class="avatar-coach"></div>
@@ -133,7 +130,6 @@ async function tableau(racine, profil) {
         <button class="bouton-principal compact" type="submit">VALIDER</button>
       </form>`).join('')}
     </section>` : ''}
-    ${bannierePointSemaine()}
     <div id="zone-rappels"></div>
     <section class="carte tableau">
       <div class="tableau-tete"><span>ÉLÈVE</span><span>OBJECTIF</span><span>SEMAINE</span><span>STATUT</span><span></span></div>
@@ -1079,4 +1075,4 @@ function formulaireBiblio(v, recharger) {
   });
 }
 
-export const ecransCoach = { pilotage: ecranPilotage, tableau, abonnees, webhooks, programmes: programmesApp, nutritionApp: reglagesNutrition, bilansApp, fiche, videos, bilans, competitrices, plansNutrition, suiviCharges, messages, videotheque };
+export const ecransCoach = { tableau, abonnees, webhooks, programmes: programmesApp, nutritionApp: reglagesNutrition, bilansApp, fiche, videos, bilans, competitrices, plansNutrition, suiviCharges, messages, videotheque };

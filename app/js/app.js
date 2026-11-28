@@ -8,7 +8,6 @@ import { nouveautes } from './videotheque.js';
 import { nouveauxProgrammes } from './programmes.js';
 import { nouveauxRetours } from './bilans.js';
 import { synchroniserRappels } from './rappels.js';
-import { compterDecisionsEnRetard } from './pilotage.js';
 
 const racine = document.getElementById('app');
 let profil = null;
@@ -194,7 +193,7 @@ async function afficher() {
       if (racineRoute !== 'coach') { location.replace('#/coach'); return; }
       const [sous, ...params] = reste;
       const ecran = {
-        '': ecransCoach.tableau, undefined: ecransCoach.tableau, pilotage: ecransCoach.pilotage, abonnees: ecransCoach.abonnees, webhooks: ecransCoach.webhooks, programmes: ecransCoach.programmes, 'nutrition-app': ecransCoach.nutritionApp, 'bilans-app': ecransCoach.bilansApp,
+        '': ecransCoach.tableau, undefined: ecransCoach.tableau, abonnees: ecransCoach.abonnees, webhooks: ecransCoach.webhooks, programmes: ecransCoach.programmes, 'nutrition-app': ecransCoach.nutritionApp, 'bilans-app': ecransCoach.bilansApp,
         eleve: ecransCoach.fiche, videos: ecransCoach.videos, bilans: ecransCoach.bilans,
         competitrices: ecransCoach.competitrices, nutrition: ecransCoach.plansNutrition,
         charges: ecransCoach.suiviCharges, messages: ecransCoach.messages,
@@ -260,8 +259,6 @@ async function majPastille() {
       poserPastille(racine.querySelector('a[href="#/coach/competitrices"]'), posings,
         (x) => `${pluriel(x, 'vidéo')} de posing à corriger`);
       badgeIcone(n + bilans + mouvements + posings + bilansApp);
-      poserPastille(racine.querySelector('a[href="#/coach/pilotage"]'), await compterDecisionsEnRetard().catch(() => 0),
-        (x) => `${pluriel(x, 'décision')} en retard`);
     } else {
       badgeIcone(n);
       const nouvelles = (await nouveautes(profil)).length;
