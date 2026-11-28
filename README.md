@@ -114,7 +114,7 @@ Tout reste enregistré sur son téléphone tant qu'elle n'a pas envoyé. Si l'en
 Routine de mobilité douce (6 exercices, 5-6 min, matin et soir) pour les élèves qui ont mal au bas du dos,
 dans [`routine-dos/index.html`](routine-dos/index.html) : consignes, lien vers la vidéo de chaque exercice,
 cases à cocher avec anneau de progression (remis à zéro chaque jour), onglets Matin / Soir, minuteurs intégrés,
-règles d'or et signes qui doivent faire consulter.
+et règles d'or.
 
 - Lien élève (prénom pré-rempli) : `https://marieugc.github.io/landing-impact/routine-dos/?p=Audrey`
 - Les exercices (textes, dosages, liens vidéo Drive) se modifient en haut du `<script>` (`EX`).
