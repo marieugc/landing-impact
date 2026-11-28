@@ -701,7 +701,7 @@ const demo = {
 // ───────────────────────── MODE RÉEL (SUPABASE) ─────────────────────────
 
 let sb = null;
-async function client() {
+export async function client() {
   if (!sb) {
     const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
