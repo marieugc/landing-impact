@@ -29,7 +29,7 @@ function donneesDemo() {
     { id: 'marie', email: 'marie@demo.fr', prenom: 'Marie', role: 'coach' },
     ...eleves.map(([id, prenom, objectif, semaine, semaines_total, competitrice, prochain_bilan]) => ({
       id, email: `${id}@demo.fr`, prenom, role: 'eleve', objectif, semaine, semaines_total,
-      competitrice, prochain_bilan,
+      debut_coaching: dansJours(1 - (id === 'nadia' ? semaines_total + 1 : semaine) * 7), competitrice, prochain_bilan,
       message_coach: id === 'sarah'
         ? "Super semaine Sarah ! On garde la même charge sur le hip thrust et on ajoute une série. Pense à bien boire."
         : '',
