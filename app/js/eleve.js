@@ -3,7 +3,7 @@ import { api, MODE } from './data.js';
 import { NOM_COACH, NOM_VIDEOTHEQUE } from './config.js';
 import {
   esc, icone, VERSION_APP, dateCourte, dateAvecJour, joursAvant, prochainWeekendBilan, texteWeekendBilan, departBilans, nombre, ecart, badge,
-  toast, fenetre, fermerFenetre, pendant, courbe
+  toast, fenetre, fermerFenetre, pendant, courbe, semaineCoaching
 } from './ui.js';
 import { conversation } from './chat.js';
 import { curseursHtml, brancherCurseurs, lireCurseurs, etatHtml } from './etat.js';
@@ -74,7 +74,8 @@ async function accueil(racine, profil) {
   const mesBilans = await api.listBilans(profil.id);
   const retoursNouveaux = mesBilans.filter((b) => retourEstNouveau(b, profil.id));
   const departBilan = departBilans(profil, mesBilans);
-  const pct = Math.min(100, Math.round((profil.semaine / Math.max(1, profil.semaines_total)) * 100));
+  const semaine = semaineCoaching(profil);
+  const pct = Math.min(100, Math.round((semaine / Math.max(1, profil.semaines_total)) * 100));
 
   racine.innerHTML = page(profil, 'accueil', `
     <img src="img/banniere.jpg" alt="Booty Flow Coaching" class="banniere">
@@ -104,7 +105,7 @@ async function accueil(racine, profil) {
     <section class="carte">
       <div class="surtitre-carte">TON OBJECTIF</div>
       <div class="titre-carte">${esc(profil.objectif || 'Ta coach définit ton objectif')}</div>
-      <div class="ligne-entre petit"><span>Semaine ${profil.semaine} sur ${profil.semaines_total}</span><strong class="lilas">${pct} %</strong></div>
+      <div class="ligne-entre petit"><span>Semaine ${semaine} sur ${profil.semaines_total}</span><strong class="lilas">${pct} %</strong></div>
       <div class="jauge"><div style="width:${pct}%"></div></div>
     </section>
     <div class="grille-2">
