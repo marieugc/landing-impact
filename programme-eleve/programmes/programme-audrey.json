@@ -1,0 +1,642 @@
+{
+  "eleve": "Audrey",
+  "coach": "Booty Flow Coaching",
+  "titre": "Recomposition corporelle 6 mois · version dos protégé",
+  "sousTitre": "L'hypertrophie prime toujours sur le cardio : le muscle construit aujourd'hui brûle le gras de demain. Cette version protège ton dos : on retire temporairement le hip thrust, le RDL et le soulevé de terre jambes tendues, sans perdre en stimulation sur les fessiers.",
+  "semaine": [
+    {
+      "jour": "Lundi",
+      "type": "bas",
+      "seance": "Séance 1 · Fessiers (focus)"
+    },
+    {
+      "jour": "Mardi",
+      "type": "haut",
+      "seance": "Séance 2 · Haut A (dos, épaules, biceps)"
+    },
+    {
+      "jour": "Mercredi",
+      "type": "repos",
+      "seance": "Repos"
+    },
+    {
+      "jour": "Jeudi",
+      "type": "bas",
+      "seance": "Séance 3 · Ischios / quad + rappel fessier"
+    },
+    {
+      "jour": "Vendredi",
+      "type": "haut",
+      "seance": "Séance 4 · Haut B (pecs, épaules, triceps)"
+    },
+    {
+      "jour": "Samedi",
+      "type": "bas",
+      "seance": "Séance 5 · Fessiers, ischios, mollets"
+    },
+    {
+      "jour": "Dimanche",
+      "type": "repos",
+      "seance": "Repos"
+    }
+  ],
+  "structure": "5 séances d'1 h par semaine : deux séances fessiers/ischios + un rappel fessier, et deux séances haut du corps.\nLes fentes bulgares deviennent ton exercice principal.\nCardio limité à 15-20 min (LISS, 130-140 bpm), après la séance.\nLes jours peuvent glisser selon ton planning : garde cet ordre.",
+  "notation": "Aucune charge sur le dos : on charge avec des haltères, à la machine ou à la poulie.\nProgression de charge chaque semaine.\n15-12-10-8 : tu augmentes la charge à chaque série.\nSUPER SET (a + b) : tu enchaînes les deux exercices sans repos, puis tu prends le repos indiqué.\nDROP SET : à la fin de la série, tu baisses la charge et tu repars pour un max de reps, deux fois de suite.",
+  "echauffementBas": "Mobilité avant chaque séance bas du corps (séances 1, 3 et 5) : psoas, fentes profondes, 90/90, squat profond, puis activation à l'élastique (détail dans chaque séance).",
+  "echauffementHaut": "Mobilité avant chaque séance haut du corps (séances 2 et 4) : thoracique, lombaire, cat row, rotation externe des épaules, band pull (détail dans chaque séance).",
+  "extras": [
+    {
+      "titre": "🛡️ Règles d'or pendant cette phase",
+      "texte": "Règle de douleur : une gêne de 3/10 maximum est acceptée pendant l'exercice, et elle doit avoir disparu le lendemain matin. Au-delà, on baisse la charge ou on arrête l'exercice.\nJamais de cambrure en fin de mouvement : on garde les côtes basses et le ventre gainé.\nPas de barre sur les épaules : uniquement des haltères, des machines ou des poulies.\nContinue ta routine de mobilité matin et soir à la maison.\nDouleur qui descend dans la jambe, fourmillements, ou pas d'amélioration en 2-3 semaines → préviens-moi tout de suite."
+    },
+    {
+      "titre": "🎯 Focus technique · fentes bulgares",
+      "texte": "Ce sont tes fentes préférées, et elles deviennent ton exercice principal. Voici comment les faire pour cibler les fessiers tout en protégeant ton dos :\nUniquement avec des haltères, jamais de barre sur le dos.\nBuste légèrement penché vers l'avant, dos bien droit : tu ne t'arrondis pas et tu ne te cambres pas.\nBanc pas trop haut pour ton pied arrière : un banc trop haut tire sur l'avant de ta hanche et creuse ton bas du dos.\nGrand pas en avant : plus ton pied avant est loin, plus tu travailles les fessiers.\nPousse dans le talon du pied avant pour remonter.\nSi tu perds l'équilibre ou que tu sens une gêne : prends un seul haltère du côté opposé à ta jambe avant et tiens-toi d'une main à un support, ou fais-les au Smith machine."
+    }
+  ],
+  "seances": [
+    {
+      "emoji": "🍑",
+      "type": "bas",
+      "jour": "Lundi",
+      "titre": "Séance 1 · Fessiers (focus)",
+      "focus": "Unilatéral & machines, dos protégé (~60 min)",
+      "note": "",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Étirement des fléchisseurs de hanche (psoas)",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E2",
+          "nom": "Fentes profondes",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E3",
+          "nom": "90/90",
+          "lien": "",
+          "series": "15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E4",
+          "nom": "Squat profond",
+          "lien": "",
+          "series": "15 reps",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E5",
+          "nom": "Abduction élastique aux chevilles (activation)",
+          "lien": "",
+          "series": "3 × 20",
+          "tempo": "",
+          "repos": "0",
+          "notes": "Sans repos, enchaîne les 3 séries"
+        },
+        {
+          "n": "E6",
+          "nom": "Montée en charge sur les fentes bulgares",
+          "lien": "",
+          "series": "1 série au poids du corps + 2 séries légères",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Fentes bulgares focus fessier (haltères)",
+          "lien": "",
+          "series": "4 × 8-10 / jambe",
+          "tempo": "",
+          "repos": "90 s",
+          "notes": "Charge lourde. Descente en 3 secondes"
+        },
+        {
+          "n": "2",
+          "nom": "Presse à cuisses pieds hauts et écartés",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "90 s",
+          "notes": "Pause 1 s en bas. Ne descends pas plus bas que le moment où ton bassin décolle du dossier"
+        },
+        {
+          "n": "3",
+          "nom": "Leg curl assis",
+          "lien": "",
+          "series": "15-12-10-8",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Descente en 3 secondes, augmente la charge à chaque série"
+        },
+        {
+          "n": "4",
+          "nom": "Kickback poulie (ou machine)",
+          "lien": "",
+          "series": "3 × 15 / côté",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Contraction 2 s en haut. Arrête-toi quand la hanche est alignée avec le buste, sans cambrer"
+        },
+        {
+          "n": "5",
+          "nom": "Abduction machine (buste penché en avant)",
+          "lien": "",
+          "series": "3 × 20",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "DROP SET : à la fin de tes 20 reps, baisse la charge et fais un max de reps jusqu'à l'échec, puis rebaisse encore et refais un max de reps jusqu'à l'échec"
+        }
+      ]
+    },
+    {
+      "emoji": "💪",
+      "type": "haut",
+      "jour": "Mardi",
+      "titre": "Séance 2 · Haut du corps A",
+      "focus": "Dos · épaules · biceps (~60 min). Largeur du dos + épaules = taille affinée visuellement.",
+      "note": "CORE, 3 tours (45 s de repos entre les tours) :\nGainage planche : 30-45 s (ventre rentré, fesses serrées, aucune cambrure).\nDead bug : 10 / côté (bas du dos plaqué au sol).\n🚴 Cardio : 20 min LISS sur vélo ou elliptique, 130-140 bpm.",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Mobilité thoracique",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E2",
+          "nom": "Mobilité lombaire",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E3",
+          "nom": "Cat row",
+          "lien": "",
+          "series": "15 reps",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E4",
+          "nom": "Rotation externe des épaules",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E5",
+          "nom": "Band pull",
+          "lien": "",
+          "series": "15 reps",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E6",
+          "nom": "Montée en charge sur le tirage",
+          "lien": "",
+          "series": "1 série légère + 1 série à 50 % de ta charge max",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Tirage vertical (lat pulldown)",
+          "lien": "",
+          "series": "4 × 10-12",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Isométrie 2 s en fin de mouvement"
+        },
+        {
+          "n": "2",
+          "nom": "Rowing poitrine en appui (machine ou banc incliné)",
+          "lien": "",
+          "series": "3 × 10-12",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Poitrine collée au support. Phase excentrique 2 s"
+        },
+        {
+          "n": "3",
+          "nom": "Élévations latérales",
+          "lien": "",
+          "series": "4 × 12-15",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Tempo excentrique 2 s"
+        },
+        {
+          "n": "4",
+          "nom": "Face pull",
+          "lien": "",
+          "series": "3 × 15",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Phase excentrique 2 s"
+        },
+        {
+          "n": "5",
+          "nom": "Curl biceps haltères",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "emoji": "🍑",
+      "type": "bas",
+      "jour": "Jeudi",
+      "titre": "Séance 3 · Ischios / quadriceps + rappel fessier",
+      "focus": "Ischios prioritaires, quad léger (~60 min). Ischios + fessiers prioritaires, quadriceps en léger et en haute répétition, jamais lourd.",
+      "note": "",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Étirement des fléchisseurs de hanche (psoas)",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E2",
+          "nom": "Fentes profondes",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E3",
+          "nom": "90/90",
+          "lien": "",
+          "series": "15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E4",
+          "nom": "Squat profond",
+          "lien": "",
+          "series": "15 reps",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E5",
+          "nom": "Abduction élastique aux chevilles (activation)",
+          "lien": "",
+          "series": "3 × 20",
+          "tempo": "",
+          "repos": "0",
+          "notes": "Sans repos, enchaîne les 3 séries"
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Leg curl assis (ou allongé)",
+          "lien": "",
+          "series": "15-12-10-8",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Descente lente en 3 s, augmente la charge à chaque série. Si tu le fais allongée : coussin sous le bassin, abdos gainés, le bas du dos ne se creuse pas"
+        },
+        {
+          "n": "2",
+          "nom": "Kickback poulie",
+          "lien": "",
+          "series": "4 × 12 / côté",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Isométrie 2 s en haut, sans cambrer"
+        },
+        {
+          "n": "3",
+          "nom": "Fentes bulgares focus fessier",
+          "lien": "",
+          "series": "3 × 15 / jambe",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Version volume, descente contrôlée"
+        },
+        {
+          "n": "4",
+          "nom": "Leg extension léger",
+          "lien": "",
+          "series": "3 × 15-20",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Haute répétition, contrôle : tonifier sans grossir"
+        },
+        {
+          "n": "5",
+          "nom": "Abduction machine",
+          "lien": "",
+          "series": "3 × 20",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Phase excentrique 3 s + DROP SET (comme en séance 1)"
+        }
+      ]
+    },
+    {
+      "emoji": "💪",
+      "type": "haut",
+      "jour": "Vendredi",
+      "titre": "Séance 4 · Haut du corps B",
+      "focus": "Pecs · épaules · triceps (~60 min)",
+      "note": "CORE, 3 tours (45 s de repos entre les tours) :\nCrunch abdos : 15 reps.\nPlanche latérale : 30 s / côté.\n🚴 Cardio : 20 min LISS sur vélo ou elliptique, 130-140 bpm.",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Mobilité thoracique",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E2",
+          "nom": "Mobilité lombaire",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E3",
+          "nom": "Cat row",
+          "lien": "",
+          "series": "15 reps",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E4",
+          "nom": "Rotation externe des épaules",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E5",
+          "nom": "Band pull",
+          "lien": "",
+          "series": "15 reps",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Développé incliné haltères",
+          "lien": "",
+          "series": "4 × 10-12",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Excentrique 2 s. Pieds au sol, dos plaqué au banc"
+        },
+        {
+          "n": "2",
+          "nom": "Développé épaules assise (dossier droit) ou machine",
+          "lien": "",
+          "series": "3 × 10-12",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Excentrique 2 s. Jamais debout, ne décolle pas le dos du dossier"
+        },
+        {
+          "n": "3",
+          "nom": "Élévations latérales",
+          "lien": "",
+          "series": "3 × 15",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": ""
+        },
+        {
+          "n": "4",
+          "nom": "Curl biceps poulie basse",
+          "lien": "",
+          "series": "3 × 12-15",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": ""
+        },
+        {
+          "n": "5a",
+          "nom": "Triceps corde",
+          "lien": "",
+          "series": "3 × 12-15",
+          "tempo": "",
+          "repos": "0",
+          "notes": "SUPER SET : enchaîne avec 5b"
+        },
+        {
+          "n": "5b",
+          "nom": "Extension triceps",
+          "lien": "",
+          "series": "3 × 12-15",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Repos après les deux exercices"
+        }
+      ]
+    },
+    {
+      "emoji": "🍑",
+      "type": "bas",
+      "jour": "Samedi",
+      "titre": "Séance 5 · Fessiers · ischios · mollets",
+      "focus": "~60 min",
+      "note": "🚴 Cardio : 20 min LISS sur vélo ou elliptique.",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Étirement des fléchisseurs de hanche (psoas)",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E2",
+          "nom": "Fentes profondes",
+          "lien": "",
+          "series": "2 × 15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E3",
+          "nom": "90/90",
+          "lien": "",
+          "series": "15 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E4",
+          "nom": "Squat profond",
+          "lien": "",
+          "series": "15 reps",
+          "tempo": "",
+          "repos": "",
+          "notes": ""
+        },
+        {
+          "n": "E5",
+          "nom": "Abduction élastique aux chevilles (activation)",
+          "lien": "",
+          "series": "3 × 20",
+          "tempo": "",
+          "repos": "0",
+          "notes": "Sans repos, enchaîne les 3 séries"
+        },
+        {
+          "n": "E6",
+          "nom": "Marche latérale élastique (activation)",
+          "lien": "",
+          "series": "2 × 20 pas / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Élastique au-dessus des genoux, fesses en arrière"
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Presse à cuisses pieds hauts et écartés (lourd)",
+          "lien": "",
+          "series": "4 × 10",
+          "tempo": "",
+          "repos": "90 s",
+          "notes": "Contrôle de la descente. Ne descends pas plus bas que le moment où ton bassin décolle"
+        },
+        {
+          "n": "2a",
+          "nom": "Leg curl allongé",
+          "lien": "",
+          "series": "3 × 12-15",
+          "tempo": "",
+          "repos": "0",
+          "notes": "SUPER SET : enchaîne avec 2b"
+        },
+        {
+          "n": "2b",
+          "nom": "Kickback poulie",
+          "lien": "",
+          "series": "3 × 12-15",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Repos après les deux exercices"
+        },
+        {
+          "n": "3",
+          "nom": "Step-up sur banc haut (haltères)",
+          "lien": "",
+          "series": "15-12-10-8 / jambe",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Augmente la charge à chaque série. Genou à ~90° sur la marche, pousse dans le talon sans t'aider de la jambe d'appui"
+        },
+        {
+          "n": "4",
+          "nom": "Abduction machine",
+          "lien": "",
+          "series": "3 × 20",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "DROP SET sur la dernière série : à la fin des 20 reps, retire 30 % de la charge et fais un max de reps, puis retire encore 30 % et fais un max de reps jusqu'à l'échec"
+        },
+        {
+          "n": "5",
+          "nom": "Mollets à la presse",
+          "lien": "",
+          "series": "4 × 15",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": ""
+        },
+        {
+          "n": "6",
+          "nom": "Mollets assise",
+          "lien": "",
+          "series": "4 × 15",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": ""
+        }
+      ]
+    }
+  ],
+  "progression": "Retour progressif au hip thrust et au RDL : on n'y revient que lorsque tu n'as plus de douleur au quotidien depuis 7 à 10 jours et que ta routine de mobilité ne te fait plus mal.\n⚠️ Chaque étape se valide avec moi avant de passer à la suivante.",
+  "cycle": [
+    {
+      "semaines": "Étape 1",
+      "objectif": "Test : pont fessier au sol au poids du corps, bassin basculé vers l'arrière, 3 × 15. Aucune douleur pendant l'exercice ni le lendemain : on passe à l'étape 2."
+    },
+    {
+      "semaines": "Étape 2",
+      "objectif": "Reprise du hip thrust à 40-50 % de ton ancienne charge, de préférence à la machine. Côtes basses, menton rentré, arrêt en haut quand la hanche est alignée, sans cambrer. 2 semaines à cette charge, puis +5 à 10 % par semaine."
+    },
+    {
+      "semaines": "Étape 3",
+      "objectif": "Reprise du RDL : soulevé de terre avec kettlebell → RDL aux haltères en descendant jusqu'aux genoux → RDL en amplitude complète."
+    }
+  ],
+  "decharge": "",
+  "pourquoi": "",
+  "alerte": "",
+  "regles": []
+}
