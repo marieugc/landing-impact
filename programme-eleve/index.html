@@ -1609,8 +1609,9 @@ Séance 2 – Mercredi : haut du corps
 
   /* =================================================================
      LIEN DIRECT : …/programme-eleve/?eleve=fanny
-     Charge programmes/programme-fanny.json et le met À LA PLACE du
-     dernier programme enregistré de cette élève (après confirmation).
+     Charge programmes/programme-fanny.json. S'il existe déjà un programme
+     de cette élève avec le même titre, il est remplacé (après confirmation) ;
+     sinon le programme est ajouté à côté de ses autres programmes.
      Les programmes des autres élèves ne bougent pas.
      ================================================================= */
   (function chargerDepuisLien() {
@@ -1624,8 +1625,11 @@ Séance 2 – Mercredi : haut du corps
       .then(d => {
         if (!Array.isArray(d.seances)) throw new Error();
         const p = reparer(Object.assign(copie(PROGRAMME_DEFAUT), d));
-        const memes = bib.programmes.filter(x => sansAccent(x.data.eleve || "") === sansAccent(p.eleve || ""));
-        if (!memes.length) return ajouterProgramme(p, `Programme de ${p.eleve} ajouté à Mes programmes`);
+        // Remplacement seulement si l'élève a déjà un programme qui porte le même titre :
+        // un programme au titre différent (ex. « Semaine à 5 gardes ») est ajouté à côté.
+        const titre = x => sansAccent(x.titre || "").trim();
+        const memes = bib.programmes.filter(x => sansAccent(x.data.eleve || "") === sansAccent(p.eleve || "") && titre(x.data) === titre(p));
+        if (!memes.length) return ajouterProgramme(p, `Programme de ${p.eleve} (« ${p.titre || "sans titre"} ») ajouté à Mes programmes`);
         const cible = memes.sort((a, b) => b.maj - a.maj)[0];
         demander(`Remplacer ton programme de ${p.eleve} (« ${cible.data.titre || "sans titre"} ») par la version à jour ?`, () => {
           cible.data = p; cible.maj = Date.now();
