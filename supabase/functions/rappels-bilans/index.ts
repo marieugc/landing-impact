@@ -162,11 +162,11 @@ export function messageEleve(evenement: string, l: Ligne, coach: string) {
   return null;
 }
 
-async function envoyerA(abonnements: (Abonnement & { id: string })[], message: object) {
+async function envoyerA(abonnements: (Abonnement & { id: string })[], message: object, urgence: 'normal' | 'high' = 'normal') {
   let envoyes = 0, supprimes = 0, erreurs = 0;
   for (const a of abonnements) {
     try {
-      const statut = await envoyerPush(a, message, vapid);
+      const statut = await envoyerPush(a, message, vapid, urgence);
       if (statut === 404 || statut === 410) {
         await rest(`abonnements_push?id=eq.${a.id}`, { method: 'DELETE' });
         supprimes += 1;
@@ -200,7 +200,7 @@ Deno.serve(async (req) => {
     const coachs = await rest('profiles?role=eq.coach&select=id') as { id: string }[];
     if (!coachs.length) return Response.json({ moment: 'coach', envoyes: 0 });
     const abonnements = await rest(`abonnements_push?eleve_id=in.(${coachs.map((c) => c.id).join(',')})&select=id,endpoint,p256dh,auth`);
-    return Response.json({ moment: 'coach', ...(await envoyerA(abonnements, message)) });
+    return Response.json({ moment: 'coach', ...(await envoyerA(abonnements, message, 'high')) });
   }
 
   if (demande === 'eleve') {
@@ -211,7 +211,7 @@ Deno.serve(async (req) => {
     const message = messageEleve(String(corpsRequete.evenement), ligne, coach?.prenom ?? '');
     if (!message) return new Response('Événement inconnu', { status: 400 });
     const abonnements = await rest(`abonnements_push?eleve_id=eq.${eleveId}&select=id,endpoint,p256dh,auth`);
-    return Response.json({ moment: 'eleve', ...(await envoyerA(abonnements, message)) });
+    return Response.json({ moment: 'eleve', ...(await envoyerA(abonnements, message, 'high')) });
   }
   const paris = heureDeParis();
   let moment = demande;

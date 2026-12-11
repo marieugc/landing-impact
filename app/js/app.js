@@ -7,7 +7,7 @@ import { nonLus } from './chat.js';
 import { nouveautes } from './videotheque.js';
 import { nouveauxProgrammes } from './programmes.js';
 import { nouveauxRetours } from './bilans.js';
-import { synchroniserRappels } from './rappels.js';
+import { synchroniserRappels, oublierAppareil } from './rappels.js';
 
 const racine = document.getElementById('app');
 let profil = null;
@@ -290,6 +290,7 @@ setInterval(() => { if (!document.hidden) majPastille(); }, 30000);
 racine.addEventListener('click', async (e) => {
   if (e.target.closest('#installer')) installer();
   if (e.target.closest('#deconnexion')) {
+    await oublierAppareil();
     await api.signOut();
     profil = null;
     location.hash = '';

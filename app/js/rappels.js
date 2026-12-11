@@ -30,22 +30,68 @@ export async function etatRappels() {
   return 'inactif';
 }
 
+// Le téléphone a-t-il été abonné avec la clé actuelle ? (sinon les envois sont refusés en silence)
+function memeCle(abonnement) {
+  const cle = abonnement?.options?.applicationServerKey;
+  if (!cle) return true; // navigateur qui ne la donne pas : on fait confiance
+  const a = new Uint8Array(cle), b = cleEnOctets(VAPID_PUBLIC_KEY);
+  return a.length === b.length && a.every((x, i) => x === b[i]);
+}
+
+async function nouvelAbonnement(reg) {
+  return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cleEnOctets(VAPID_PUBLIC_KEY) });
+}
+
+// Enregistre l'appareil pour ce compte. Si l'adresse est encore rattachée à un autre compte
+// (téléphone partagé, ou compte élève ouvert un jour sur le téléphone de la coach), la base refuse :
+// on demande alors une nouvelle adresse au téléphone, que l'on peut enregistrer pour ce compte.
+async function enregistrer(profil, reg, abonnement) {
+  try {
+    await api.enregistrerAbonnement(profil.id, abonnement.toJSON());
+    return abonnement;
+  } catch (e) {
+    // Hors ligne ou autre souci : on réessaiera à la prochaine ouverture
+    if (!/row-level security|violates/i.test(e.message)) throw e;
+    await abonnement.unsubscribe().catch(() => {});
+    const neuf = await nouvelAbonnement(reg);
+    await api.enregistrerAbonnement(profil.id, neuf.toJSON());
+    return neuf;
+  }
+}
+
+// Adresse valable pour cet appareil : on la recrée si le téléphone l'a perdue ou si la clé a changé
+async function abonnementValide(reg) {
+  let abonnement = await reg.pushManager.getSubscription();
+  if (abonnement && !memeCle(abonnement)) { await abonnement.unsubscribe().catch(() => {}); abonnement = null; }
+  return abonnement || nouvelAbonnement(reg);
+}
+
 export async function activerRappels(profil) {
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') throw new Error("Tu n'as pas autorisé les notifications.");
   const reg = await navigator.serviceWorker.ready;
-  const abonnement = (await reg.pushManager.getSubscription())
-    || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cleEnOctets(VAPID_PUBLIC_KEY) });
-  await api.enregistrerAbonnement(profil.id, abonnement.toJSON());
+  await enregistrer(profil, reg, await abonnementValide(reg));
 }
 
-// À chaque ouverture : si les rappels sont autorisés, on renvoie l'adresse (elle peut changer avec le temps)
+// À chaque ouverture : si les notifications sont autorisées, on vérifie que l'appareil est bien
+// abonné et rattaché à ce compte (le téléphone peut perdre ou changer son adresse avec le temps)
 export async function synchroniserRappels(profil) {
   try {
     if (!pushPossible() || Notification.permission !== 'granted') return;
-    const abonnement = await abonnementActuel();
-    if (abonnement) await api.enregistrerAbonnement(profil.id, abonnement.toJSON());
-  } catch (e) { /* hors ligne : on réessaiera */ }
+    const reg = await navigator.serviceWorker.ready;
+    await enregistrer(profil, reg, await abonnementValide(reg));
+  } catch (e) { /* hors ligne ou refus du téléphone : la carte « Activer » reste affichée */ }
+}
+
+// À la déconnexion : l'appareil ne doit plus recevoir les notifications de ce compte
+export async function oublierAppareil() {
+  try {
+    if (!pushPossible()) return;
+    // getRegistration (et non ready) : la déconnexion ne doit jamais rester bloquée
+    const reg = await navigator.serviceWorker.getRegistration();
+    const abonnement = await reg?.pushManager.getSubscription();
+    if (abonnement) await api.supprimerAbonnement(abonnement.endpoint);
+  } catch (e) { /* hors ligne : rien de grave */ }
 }
 
 // Carte affichée sur l'accueil (élève) ou le tableau de bord (coach) tant que les notifications ne sont pas actives
