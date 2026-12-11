@@ -13,6 +13,7 @@ create table if not exists public.profiles (
   objectif text,
   semaine int not null default 1,
   semaines_total int not null default 12,
+  debut_coaching date, -- date d'entrée en coaching : la semaine affichée se calcule toute seule
   competitrice boolean not null default false,
   message_coach text,
   prochain_bilan date,

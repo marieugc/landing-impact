@@ -82,7 +82,7 @@ Programme d'entraînement personnalisé au style Booty Flow (fond violet néon +
 [`programme-eleve/index.html`](programme-eleve/index.html). Bouton « Modifier le programme » : clique sur un texte
 pour le changer, colle un lien vidéo de démo sous chaque exercice (bouton « ▶ Voir la démo », cliquable aussi dans le PDF), ajoute / supprime / déplace des exercices, supersets (5a + 5b) et séances. « Télécharger en PDF »
 ouvre l'impression (choisir « Enregistrer en PDF », arrière-plans activés). « Sauvegarder (fichier) » / « Ouvrir une
-sauvegarde » pour garder un programme par élève. « Mes programmes » : retrouve, ouvre, duplique ou supprime chaque programme créé (enregistrés dans le navigateur). Lien direct `programme-eleve/?eleve=fanny` : charge `programme-eleve/programmes/programme-fanny.json` à la place du programme de Fanny enregistré (après confirmation). « 📝 Coller l'entraînement » sur chaque séance : colle le texte du jour, la séance et la semaine type sont remises en page. « Nouveau programme (coller un texte) » : colle le texte de l'entraînement tel qu'il est écrit (une séance par paragraphe, un exercice par ligne avec « 4x10 », repos, tempo…) et il est mis en page proprement. « Importer un PDF » lit un programme PDF existant (tableaux
+sauvegarde » pour garder un programme par élève. « Mes programmes » : retrouve, ouvre, duplique ou supprime chaque programme créé (enregistrés dans le navigateur). Lien direct `programme-eleve/?eleve=fanny` : charge `programme-eleve/programmes/programme-fanny.json` : s'il existe déjà un programme de Fanny avec le même titre, il est remplacé (après confirmation), sinon il est ajouté à côté de ses autres programmes (ex. `?eleve=lyvie` ajoute la semaine à 5 gardes de Lyvie sans toucher à son programme habituel). « 📝 Coller l'entraînement » sur chaque séance : colle le texte du jour, la séance et la semaine type sont remises en page. « Nouveau programme (coller un texte) » : colle le texte de l'entraînement tel qu'il est écrit (une séance par paragraphe, un exercice par ligne avec « 4x10 », repos, tempo…) et il est mis en page proprement. « Importer un PDF » lit un programme PDF existant (tableaux
 d'exercices, planning de la semaine, paragraphes) et le met en page ; un PDF exporté par l'outil est relu à l'identique. Exemples générés : `programme-eleve/Programme-Anais-BootyFlow.pdf` et `programme-eleve/Programme-Fanny-BootyFlow.pdf` (sauvegarde à rouvrir dans l'outil : `programme-eleve/programmes/programme-fanny.json`).
 
 ## Dossier BC5 CQP · Jamet Sporting Club 📊
@@ -108,3 +108,21 @@ Tout reste enregistré sur son téléphone tant qu'elle n'a pas envoyé. Si l'en
 - **Espace coach** (connexion avec le compte coach de l'app) : `https://marieugc.github.io/landing-impact/bilan-postural/?coach`
   → liste des bilans reçus, photos et vidéos, réponses, grille de lecture de chaque test, bouton « Copier le lien » pour une nouvelle élève.
 - Les tests (textes, consignes, repères, ce que tu observes) se modifient en haut du `<script>` (`TESTS`).
+
+## Routine dos douce 🌙💜
+
+Routine de mobilité douce (6 exercices, 5-6 min, matin et soir) pour les élèves qui ont mal au bas du dos,
+dans [`routine-dos/index.html`](routine-dos/index.html) : consignes, lien vers la vidéo de chaque exercice,
+cases à cocher avec anneau de progression (remis à zéro chaque jour), onglets Matin / Soir, minuteurs intégrés,
+et règles d'or.
+
+- Lien élève (prénom pré-rempli) : `https://marieugc.github.io/landing-impact/routine-dos/?p=Audrey`
+- Les exercices (textes, dosages, liens vidéo Drive) se modifient en haut du `<script>` (`EX`).
+
+## Pilotage Booty Flow 📈 (outil à part)
+
+Ton outil business, **séparé de l'app de coaching**, dans [`pilotage/`](pilotage/) : saisie du jour en 30 secondes, journal d'appels R1 / R2,
+contenus, tunnel de vente semaine / mois, calcul à l'envers pour 15 000 € par mois, goulot d'étranglement, meilleures semaines,
+analyse par Claude et décisions avec échéance. Connexion avec ton compte coach ; tes élèves n'y ont pas accès.
+Mise en route (SQL, clé API Claude, fonction Supabase) : [`pilotage/README.md`](pilotage/README.md).
+Une fois GitHub Pages activé : `https://marieugc.github.io/landing-impact/pilotage/`

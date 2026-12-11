@@ -193,6 +193,13 @@ Chaque élève active les notifications une fois depuis son accueil (même bouto
 Si ta fonction s'appelle autrement que `rappels-bilans` (par exemple `rappels-bilans-`), mets son
 adresse exacte dans les fichiers SQL avant de les lancer.
 
+### Durée du coaching (jauge « Semaine X sur Y » de l'accueil)
+
+Copie `supabase/debut-coaching.sql` dans SQL Editor, puis Run (une seule fois). Le tableau affiché à la fin
+dit « OK » pour chaque élève mise à jour ; pour une ligne « INTROUVABLE » ou « PLUSIEURS FICHES », ouvre
+sa fiche et renseigne **Entrée en coaching** et **Durée**. Ensuite la semaine avance toute seule, et ton
+tableau de bord t'alerte 14 jours avant la fin de chaque coaching puis quand il est terminé.
+
 ## Étape 7 : Booty Flow App (abonnement Systeme.io à 49,90 €/mois)
 
 Trois formules : **Personnalisé** et **Autonomie** (coaching, bilan chaque semaine ou une fois par mois)

@@ -71,6 +71,13 @@ h1, h2 { margin: 0; font-family: var(--titre); font-weight: 800; }
 }
 .jauge { height: 8px; border-radius: 4px; background: var(--carte-2); overflow: hidden; }
 .jauge div { height: 100%; border-radius: 4px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.coaching-termine { border-color: var(--accent); }
+.coaching-termine .bouton-principal { align-self: flex-start; text-decoration: none; }
+.cellule-semaine { display: flex; flex-direction: column; gap: 4px; }
+.jauge.mini { display: block; height: 5px; max-width: 120px; }
+.jauge.mini span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.fin-coaching .ligne-attente { color: var(--texte); grid-template-columns: 1fr auto; }
+.fin-coaching .ligne-attente .cellule-nom { grid-column: auto; }
 
 /* Boutons */
 .bouton-principal {

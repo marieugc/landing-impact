@@ -2,7 +2,7 @@
 
 // Numéro affiché en bas de l'app : permet de vérifier que le téléphone a bien la dernière version.
 // À augmenter à chaque mise à jour, en même temps que version.json, VERSION dans sw.js et ?v= dans index.html.
-export const VERSION_APP = '34';
+export const VERSION_APP = '38';
 
 // Protège le texte saisi (évite qu'un nom ou un message casse la page)
 export function esc(v) {
@@ -57,6 +57,27 @@ export function dateCourte(v) {
 export function dateAvecJour(v) {
   const d = versDate(v);
   return d ? `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}` : '—';
+}
+// Semaine de coaching en cours, calculée chaque jour à partir de la date d'entrée (debut_coaching).
+// Sans date d'entrée : la semaine notée à la main sur la fiche (ancien fonctionnement).
+export function semaineCoaching(e) {
+  const total = Math.max(1, Number(e.semaines_total) || 12);
+  const debut = versDate(e.debut_coaching);
+  if (!debut) return Math.min(total, Math.max(1, Number(e.semaine) || 1));
+  const aujourdhui = new Date();
+  aujourdhui.setHours(12, 0, 0, 0);
+  const jours = Math.floor((aujourdhui - debut) / 864e5);
+  return Math.min(total, Math.max(1, Math.floor(jours / 7) + 1));
+}
+// Fin du coaching (date d'entrée + durée) : { fin, jours } où jours = nombre de jours restants
+// (0 ou moins : coaching terminé). null si la date d'entrée n'est pas renseignée.
+export function finCoaching(e) {
+  const debut = versDate(e.debut_coaching);
+  if (!debut) return null;
+  const fin = new Date(debut.getTime() + Math.max(1, Number(e.semaines_total) || 12) * 7 * 864e5);
+  const aujourdhui = new Date();
+  aujourdhui.setHours(12, 0, 0, 0);
+  return { fin, jours: Math.round((fin - aujourdhui) / 864e5) };
 }
 export function joursAvant(v) {
   const d = versDate(v);

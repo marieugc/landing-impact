@@ -2,7 +2,7 @@
 import { api, MODE } from './data.js';
 import {
   esc, icone, VERSION_APP, dateCourte, dateAvecJour, joursAvant, bilanEnRetard, departBilans, prochainWeekendBilan, texteWeekendBilan, nombre, ecart, badge,
-  toast, fenetre, fermerFenetre, pendant, courbe, compresserImage
+  toast, fenetre, fermerFenetre, pendant, courbe, compresserImage, semaineCoaching, finCoaching
 } from './ui.js';
 import { retourBilanHtml, brancherRetours, vocalRetour } from './bilans.js';
 import { enregistreurVocal } from './vocal.js';
@@ -88,6 +88,38 @@ function initiale(prenom) {
   return `<span class="initiale" aria-hidden="true">${esc((prenom || '?').charAt(0).toUpperCase())}</span>`;
 }
 
+// Coaching bientôt fini : alerte à partir de 14 jours avant la fin
+const ALERTE_FIN_JOURS = 14;
+function celluleSemaine(e) {
+  const semaine = semaineCoaching(e);
+  const pct = Math.min(100, Math.round((semaine / Math.max(1, e.semaines_total)) * 100));
+  const f = finCoaching(e);
+  const termine = f && f.jours <= 0;
+  const bientot = f && !termine && f.jours <= ALERTE_FIN_JOURS;
+  const couleur = termine || bientot ? ORANGE : null;
+  return `<span class="cellule-semaine">${termine ? `<strong style="color:${ORANGE}">Coaching terminé</strong>` : `Sem. ${semaine} / ${e.semaines_total}`}
+    <span class="jauge mini"><span style="width:${termine ? 100 : pct}%${couleur ? `;background:${couleur};box-shadow:none` : ''}"></span></span>
+    ${bientot ? `<span class="petit" style="color:${ORANGE}">Fin dans ${f.jours} j</span>` : ''}</span>`;
+}
+
+// Carte d'alerte en haut du tableau de bord : coachings terminés et ceux qui finissent bientôt
+function finsDeCoaching(eleves) {
+  const fins = eleves.map((e) => ({ e, f: finCoaching(e) }))
+    .filter(({ e, f }) => f && f.jours <= ALERTE_FIN_JOURS && statutDe(e) !== 'expire')
+    .sort((a, b) => a.f.jours - b.f.jours);
+  if (!fins.length) return '';
+  const terminees = fins.filter(({ f }) => f.jours <= 0).length;
+  return `<section class="carte attente fin-coaching">
+    <div class="surtitre-carte" style="color:${ORANGE}">${icone('cloche', 14, ORANGE)} FIN DE COACHING${terminees ? ` · ${terminees} TERMINÉ${terminees > 1 ? 'S' : ''}` : ''}</div>
+    <p class="petit">Propose-leur la suite (renouvellement, Autonomie ou Booty Flow App). Quand c'est réglé, change sa date d'entrée ou passe son statut en « Expiré » dans sa fiche : l'alerte disparaît.</p>
+    ${fins.map(({ e, f }) => `<a href="#/coach/eleve/${esc(e.id)}" class="ligne-attente">
+      <span class="cellule-nom">${initiale(e.prenom)}<span><strong>${esc(e.prenom)}</strong><br>
+        <span class="petit">${f.jours <= 0 ? `Terminé le ${dateAvecJour(f.fin)}` : `Se termine le ${dateAvecJour(f.fin)} · dans ${f.jours} jour${f.jours > 1 ? 's' : ''}`}</span></span></span>
+      ${f.jours <= 0 ? badge('TERMINÉ', ORANGE) : badge(`J-${f.jours}`, ORANGE)}
+    </a>`).join('')}
+  </section>`;
+}
+
 // ───────────── Tableau de bord : Mes élèves ─────────────
 async function tableau(racine, profil) {
   const [inscrites, aCorriger, bilans] = await Promise.all([
@@ -107,7 +139,7 @@ async function tableau(racine, profil) {
     return `<a href="#/coach/eleve/${esc(e.id)}" class="tableau-ligne">
       <span class="cellule-nom">${initiale(e.prenom)}<strong>${esc(e.prenom)}</strong>${formuleDe(e) === 'autonomie' ? badge('AUTONOMIE', VERT) : ''}${e.competitrice ? badge('COMPÉTITRICE') : ''}${statutDe(e) === 'expire' ? badge('EXPIRÉ', ORANGE) : ''}</span>
       <span class="gris">${esc(e.objectif || '—')}</span>
-      <span>Sem. ${e.semaine} / ${e.semaines_total}</span>
+      ${celluleSemaine(e)}
       <span class="statut" style="color:${couleur}">${statut}</span>
       <span class="gris" aria-hidden="true">${icone('chevron', 20)}</span>
     </a>`;
@@ -130,6 +162,7 @@ async function tableau(racine, profil) {
         <button class="bouton-principal compact" type="submit">VALIDER</button>
       </form>`).join('')}
     </section>` : ''}
+    ${finsDeCoaching(eleves)}
     <div id="zone-rappels"></div>
     <section class="carte tableau">
       <div class="tableau-tete"><span>ÉLÈVE</span><span>OBJECTIF</span><span>SEMAINE</span><span>STATUT</span><span></span></div>
@@ -311,10 +344,17 @@ async function ficheSuivi(zone, e, recharger) {
     </fieldset>` : ''}
     <label>Prénom<input name="prenom" value="${esc(e.prenom)}" required></label>
     ${app ? '' : `<label>Objectif<input name="objectif" value="${esc(e.objectif || '')}" placeholder="Ex. : Galber le bas du corps"></label>
-    <div class="grille-2">
+    ${'debut_coaching' in e ? `<div class="grille-2">
+      <label>Entrée en coaching<input name="debut_coaching" type="date" value="${dateInput(e.debut_coaching)}"></label>
+      <label>Durée<select name="semaines_total">${[[13, '3 mois (13 semaines)'], [26, '6 mois (26 semaines)'], [52, '12 mois (52 semaines)']]
+        .concat([[13, 26, 52].includes(Number(e.semaines_total)) ? null : [Number(e.semaines_total), `${e.semaines_total} semaines`]].filter(Boolean))
+        .map(([v, t]) => `<option value="${v}"${Number(e.semaines_total) === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+    </div>
+    <p class="petit">${e.debut_coaching ? (finCoaching(e).jours <= 0 ? `<strong style="color:${ORANGE}">Coaching terminé le ${dateAvecJour(finCoaching(e).fin)}</strong><br>` : `Aujourd'hui : <strong>semaine ${semaineCoaching(e)} sur ${e.semaines_total}</strong> · fin le ${dateAvecJour(finCoaching(e).fin)}<br>`) : ''}La semaine avance toute seule chaque semaine à partir de la date d'entrée : rien à mettre à jour.</p>`
+    : `<div class="grille-2">
       <label>Semaine actuelle<input name="semaine" type="number" min="1" value="${e.semaine}"></label>
       <label>Sur (semaines)<input name="semaines_total" type="number" min="1" value="${e.semaines_total}"></label>
-    </div>
+    </div>`}
     ${app ? '' : `<p class="petit">${pas === 7 ? 'Bilan chaque week-end' : 'Formule Autonomie : bilan un week-end sur quatre (une fois par mois)'}, à envoyer le samedi ou le dimanche : rien à régler, la date se met à jour toute seule.
       ${prochain ? `<br>Prochain bilan : <strong>${texteWeekendBilan(prochain)}</strong>` : ''}
       ${abonnements === null ? '' : `<br>Rappels sur son téléphone : <strong>${abonnements ? `activés${abonnements > 1 ? ` (${abonnements} appareils)` : ''}` : 'pas encore activés'}</strong>`}
@@ -336,7 +376,7 @@ async function ficheSuivi(zone, e, recharger) {
       ...(baseAJour ? { formule: d.get('formule'), statut_abonnement: d.get('statut_abonnement') } : {}),
       ...(app ? { dernier_paiement: dateOuNull('dernier_paiement'), fin_acces: dateOuNull('fin_acces') } : {
         objectif: d.get('objectif').trim(),
-        semaine: Number(d.get('semaine')) || 1,
+        ...('debut_coaching' in e ? { debut_coaching: d.get('debut_coaching') || null } : { semaine: Number(d.get('semaine')) || 1 }),
         semaines_total: Number(d.get('semaines_total')) || 12,
         prochain_bilan: null, // ancienne date de bilan : plus utilisée (bilan chaque week-end)
         message_coach: d.get('message_coach').trim(),

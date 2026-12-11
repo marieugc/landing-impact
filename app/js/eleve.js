@@ -3,7 +3,7 @@ import { api, MODE } from './data.js';
 import { NOM_COACH, NOM_VIDEOTHEQUE } from './config.js';
 import {
   esc, icone, VERSION_APP, dateCourte, dateAvecJour, joursAvant, prochainWeekendBilan, texteWeekendBilan, departBilans, nombre, ecart, badge,
-  toast, fenetre, fermerFenetre, pendant, courbe
+  toast, fenetre, fermerFenetre, pendant, courbe, semaineCoaching, finCoaching
 } from './ui.js';
 import { conversation } from './chat.js';
 import { curseursHtml, brancherCurseurs, lireCurseurs, etatHtml } from './etat.js';
@@ -74,7 +74,12 @@ async function accueil(racine, profil) {
   const mesBilans = await api.listBilans(profil.id);
   const retoursNouveaux = mesBilans.filter((b) => retourEstNouveau(b, profil.id));
   const departBilan = departBilans(profil, mesBilans);
-  const pct = Math.min(100, Math.round((profil.semaine / Math.max(1, profil.semaines_total)) * 100));
+  const semaine = semaineCoaching(profil);
+  const pct = Math.min(100, Math.round((semaine / Math.max(1, profil.semaines_total)) * 100));
+  // Fin du coaching (date d'entrée + durée renseignées par la coach) : message de fin, rappel les 7 derniers jours
+  const fin = finCoaching(profil);
+  const duree = { 13: '3 mois', 26: '6 mois', 52: '12 mois' }[Number(profil.semaines_total)] || `${profil.semaines_total} semaines`;
+  const coachingTermine = fin && fin.jours <= 0;
 
   racine.innerHTML = page(profil, 'accueil', `
     <img src="img/banniere.jpg" alt="Booty Flow Coaching" class="banniere">
@@ -101,11 +106,18 @@ async function accueil(racine, profil) {
         <strong>${esc(nouvelles[0].titre)}</strong>
         <span class="petit">${nouvelles.length > 1 ? `+ ${nouvelles.length - 1} autre${nouvelles.length > 2 ? 's' : ''} vidéo${nouvelles.length > 2 ? 's' : ''}` : 'Ta coach a ajouté une vidéo'}</span></span>
       ${icone('chevron', 18, 'var(--doux)')}</a>` : ''}
+    ${coachingTermine ? `<section class="carte coaching-termine">
+      <div class="surtitre-carte">FIN DE TON COACHING</div>
+      <div class="titre-carte">Ton coaching de ${duree} est terminé 🎉</div>
+      <p class="petit">Bravo pour tout le travail accompli ! Écris-moi pour qu'on parle de la suite.</p>
+      <a href="#/chat" class="bouton-principal compact">${icone('chat', 16)}ÉCRIRE À MA COACH</a>
+    </section>` : ''}
     <section class="carte">
       <div class="surtitre-carte">TON OBJECTIF</div>
       <div class="titre-carte">${esc(profil.objectif || 'Ta coach définit ton objectif')}</div>
-      <div class="ligne-entre petit"><span>Semaine ${profil.semaine} sur ${profil.semaines_total}</span><strong class="lilas">${pct} %</strong></div>
+      <div class="ligne-entre petit"><span>Semaine ${semaine} sur ${profil.semaines_total}</span><strong class="lilas">${pct} %</strong></div>
       <div class="jauge"><div style="width:${pct}%"></div></div>
+      ${fin && !coachingTermine && fin.jours <= 7 ? `<p class="petit lilas">Plus que ${fin.jours} jour${fin.jours > 1 ? 's' : ''} de coaching : on finit en beauté !</p>` : ''}
     </section>
     <div class="grille-2">
       <a href="#/bilan" class="carte carte-mini">${icone('horloge', 22, 'var(--accent)')}
