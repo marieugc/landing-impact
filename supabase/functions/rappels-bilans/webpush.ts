@@ -64,8 +64,9 @@ export async function chiffrer(abonnement: Abonnement, message: Uint8Array): Pro
   return concat(sel, taille, new Uint8Array([asPublic.length]), asPublic, chiffre);
 }
 
-// Envoie la notification ; renvoie le code HTTP (404 / 410 : abonnement expiré, à supprimer)
-export async function envoyerPush(abonnement: Abonnement, donnees: unknown, vapid: Vapid): Promise<number> {
+// Envoie la notification ; renvoie le code HTTP (404 / 410 : abonnement expiré, à supprimer).
+// Urgence « high » : livrée tout de suite, même téléphone en veille ou en économie d'énergie.
+export async function envoyerPush(abonnement: Abonnement, donnees: unknown, vapid: Vapid, urgence: 'normal' | 'high' = 'normal'): Promise<number> {
   const corps = await chiffrer(abonnement, enc.encode(JSON.stringify(donnees)));
   const reponse = await fetch(abonnement.endpoint, {
     method: 'POST',
@@ -74,7 +75,7 @@ export async function envoyerPush(abonnement: Abonnement, donnees: unknown, vapi
       'Content-Encoding': 'aes128gcm',
       'Content-Type': 'application/octet-stream',
       TTL: String(24 * 3600),
-      Urgency: 'normal'
+      Urgency: urgence
     },
     body: corps
   });
