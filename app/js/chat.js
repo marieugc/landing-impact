@@ -9,7 +9,18 @@ const RAFRAICHISSEMENT = 5000; // on regarde s'il y a de nouveaux messages toute
 const DUREE_MAX = 180; // un vocal dure 3 minutes maximum
 
 let minuterie = null;
-const urlsAudio = new Map(); // évite de redemander le lien d'un vocal à chaque rafraîchissement
+// Liens des vocaux déjà demandés, pour ne pas les redemander toutes les 5 s. Un lien n'est valable
+// qu'une heure : on le garde 45 minutes au plus, puis on en redemande un neuf.
+const urlsAudio = new Map(); // chemin → { url, expire }
+const VALIDITE_LIEN = 45 * 60 * 1000;
+async function lienAudio(chemin, neuf = false) {
+  const connu = urlsAudio.get(chemin);
+  if (!neuf && connu && connu.expire > Date.now()) return connu.url;
+  const url = await api.mediaUrl(chemin);
+  if (url) urlsAudio.set(chemin, { url, expire: Date.now() + VALIDITE_LIEN });
+  else urlsAudio.delete(chemin); // échec : on réessaiera au prochain rafraîchissement
+  return url;
+}
 
 function heure(iso) {
   const d = new Date(iso);
@@ -49,15 +60,26 @@ function bulle(m, moiCoach) {
 async function brancherAudios(fil) {
   for (const audio of fil.querySelectorAll('audio[data-audio]')) {
     const chemin = audio.dataset.audio;
-    if (!urlsAudio.has(chemin)) urlsAudio.set(chemin, await api.mediaUrl(chemin));
-    const url = urlsAudio.get(chemin);
-    if (url) audio.src = url;
-    else audio.replaceWith(Object.assign(document.createElement('small'), {
+    const url = await lienAudio(chemin);
+    if (url) {
+      audio.src = url;
+      // Lien expiré ou refusé : on en redemande un neuf une fois, puis on relance la lecture
+      audio.addEventListener('error', async () => {
+        if (audio.dataset.reessai) return;
+        audio.dataset.reessai = '1';
+        const neuf = await lienAudio(chemin, true);
+        if (neuf) { audio.src = neuf; audio.load(); }
+      });
+    } else audio.replaceWith(Object.assign(document.createElement('small'), {
       textContent: MODE === 'demo' ? 'Vocal non conservé en démo' : 'Vocal indisponible'
     }));
   }
 }
 
+// Un vocal est en cours d'écoute : on ne redessine pas la conversation (ça couperait le son)
+function lectureEnCours(fil) {
+  return [...fil.querySelectorAll('audio')].some((a) => !a.paused && !a.ended);
+}
 
 export function arreterChat() {
   clearInterval(minuterie);
@@ -96,6 +118,7 @@ export async function conversation(zone, { eleveId, moiCoach, titre, sousTitre =
     const messages = await api.listMessages(eleveId);
     const nouvelle = messages.map((m) => `${m.id}${m.lu ? 1 : 0}`).join();
     if (nouvelle === signature) return;
+    if (!forcerBas && lectureEnCours(fil)) return; // on réessaiera au prochain rafraîchissement
     const etaitEnBas = fil.scrollHeight - fil.scrollTop - fil.clientHeight < 80;
     signature = nouvelle;
     fil.innerHTML = messages.length
