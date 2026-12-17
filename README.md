@@ -112,11 +112,12 @@ Tout reste enregistré sur son téléphone tant qu'elle n'a pas envoyé. Si l'en
 ## Bilan de fin de coaching d'Audrey 💜
 
 Bilan interactif de fin de suivi d'Audrey (pas la compétitrice, entrée le 21 juin 2026), dans
-[`bilans/audrey-fin-coaching/index.html`](bilans/audrey-fin-coaching/index.html) : son point de départ (appel du 18 juin),
+[`bilans/audrey-fin-coaching/index.html`](bilans/audrey-fin-coaching/index.html) :
 son avant / après de profil annoté (4 changements à toucher) et un rappel : perte de gras et peau améliorée, mais le volume du fessier prend du temps, donc priorité à l'entraînement en volume sur le fessier, sa progression en charges **chargée en direct depuis l'app** (première charge comparée à la meilleure, exercice par exercice),
 la frise du coaching, le point sur sa contracture (feu vert / orange / rouge, lien vers la routine dos)
 et un onboarding en 5 étapes pour continuer seule (dos protégé, retour au hip thrust par paliers, progression,
 nutrition végane, rituel de suivi) avec cases à cocher et « Mon point du mois » enregistrés sur son téléphone.
+À la fin : le mot de la coach et le cadeau de 3 mois de coaching offerts (suite à sa contracture au dos).
 
 - Lien élève : `https://marieugc.github.io/landing-impact/bilans/audrey-fin-coaching/`
   (Audrey se connecte avec les identifiants de son app ; avec ton compte coach, tu vois ses chiffres aussi).
