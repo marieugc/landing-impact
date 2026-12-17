@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilan de fin de coaching · Audrey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap">
+<style>
+  /* Bilan de fin de coaching : même univers que les autres bilans Booty Flow (fond nuit, néon violet réservé aux chiffres clés). */
+  :root {
+    --nuit: #0E0420; --nuit-2: #160830; --carte: #1D0D3A; --carte-2: #261148;
+    --bord: rgba(180, 92, 255, .26); --neon: #B45CFF; --neon-clair: #D8A8FF; --rose: #E25CFF;
+    --texte: #F3ECFF; --texte-doux: #C2B2DE; --texte-pale: #9786B5;
+    --vert: #5BE3A5; --ambre: #FFC46B; --rouge: #FF7A8A;
+    --lueur: 0 0 0 1px rgba(180, 92, 255, .45), 0 0 22px rgba(180, 92, 255, .4), 0 0 60px -10px rgba(226, 92, 255, .45);
+    --titre: "Playfair Display", Georgia, "Times New Roman", serif;
+    --corps: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --rayon: 20px; --ease: cubic-bezier(.22, .9, .32, 1);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0; background: var(--nuit);
+    background-image: radial-gradient(90% 40% at 100% 0%, rgba(180, 92, 255, .22), transparent 60%),
+                      radial-gradient(70% 40% at 0% 45%, rgba(226, 92, 255, .10), transparent 60%);
+    color: var(--texte); font-family: var(--corps); font-size: 16.5px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .page {
+    max-width: 920px; margin: 0 auto; padding-block: 28px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid; gap: 72px;
+  }
+  .page > *, .bloc > * { min-width: 0; }
+  h1, h2, h3 { font-family: var(--titre); text-wrap: balance; margin: 0; line-height: 1.12; }
+  h2 { font-size: clamp(28px, 5vw, 40px); }
+  h3 { font-size: 21px; }
+  h1 em, h2 em { color: var(--neon-clair); font-style: italic; text-shadow: 0 0 18px rgba(180, 92, 255, .7); }
+  p { margin: 0; }
+  a { color: var(--neon-clair); }
+  .surtitre { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
+  .bloc { display: grid; gap: 22px; }
+  .bloc > header { display: grid; gap: 10px; }
+  .chapeau { color: var(--texte-doux); max-width: 64ch; }
+  .petit { font-size: 14px; color: var(--texte-pale); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- En-tête ---------- */
+  .marque { font-family: var(--titre); font-style: italic; font-size: 22px; color: var(--neon-clair); text-shadow: 0 0 16px rgba(180, 92, 255, .6); }
+  .heros { display: grid; gap: 22px; }
+  .heros h1 { font-size: clamp(38px, 8vw, 64px); font-weight: 800; }
+  .fiche { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fiche span { padding: 6px 14px; border-radius: 999px; background: var(--carte); border: 1px solid var(--bord); font-size: 14px; color: var(--texte-doux); }
+  .fiche strong { color: var(--texte); font-weight: 700; }
+
+  /* ---------- Sommaire collant ---------- */
+  .sommaire {
+    position: sticky; top: 0; z-index: 20; margin: -40px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) -40px;
+    padding: 10px max(16px, env(safe-area-inset-left, 0px)); background: rgba(14, 4, 32, .86);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--bord);
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  }
+  .sommaire::-webkit-scrollbar { display: none; }
+  .sommaire a {
+    flex: none; text-decoration: none; color: var(--texte-doux); font-size: 14px; font-weight: 500;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--bord); min-height: 40px; display: inline-flex; align-items: center;
+  }
+  .sommaire a.actif { background: var(--neon); border-color: var(--neon); color: #16052b; font-weight: 700; }
+
+  /* ---------- Cartes génériques ---------- */
+  .carte { background: linear-gradient(180deg, var(--carte-2), var(--carte)); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 22px; display: grid; gap: 12px; }
+  .grille-2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .grille-3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .liste { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .liste li { position: relative; padding-left: 26px; color: var(--texte-doux); }
+  .liste li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+  .liste strong { color: var(--texte); }
+  .citation { margin: 0; padding: 16px 18px; border-left: 3px solid var(--neon); background: rgba(180, 92, 255, .08); border-radius: 0 14px 14px 0; font-family: var(--titre); font-style: italic; font-size: 18px; color: var(--texte); }
+  .citation + .citation { margin-top: 10px; }
+  .pastille { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(180, 92, 255, .16); color: var(--neon-clair); }
+
+  /* ---------- Progression en direct ---------- */
+  .connexion { max-width: 460px; }
+  .connexion form { display: grid; gap: 12px; }
+  .champ { display: grid; gap: 6px; font-size: 14px; color: var(--texte-doux); }
+  .champ input, .champ select, .champ textarea {
+    background: var(--nuit-2); border: 1px solid var(--bord); border-radius: 12px; padding: 12px 14px; min-height: 46px; color: var(--texte); font-size: 16px;
+  }
+  .bouton {
+    min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--neon); background: var(--neon); color: #16052b;
+    font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+  }
+  .bouton.discret { background: transparent; color: var(--neon-clair); border-color: var(--bord); }
+  .erreur { color: var(--rouge); font-size: 14px; }
+  .bandeau-demo { padding: 10px 14px; border-radius: 12px; background: rgba(255, 196, 107, .12); border: 1px solid rgba(255, 196, 107, .4); color: var(--ambre); font-size: 14px; }
+  .chiffres { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+  .chiffre { background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: 18px; display: grid; gap: 4px; }
+  .chiffre .valeur { font-family: var(--titre); font-weight: 800; font-size: 34px; line-height: 1.1; color: var(--neon-clair); text-shadow: 0 0 18px rgba(180, 92, 255, .55); font-variant-numeric: tabular-nums; }
+  .chiffre .libelle { font-weight: 700; }
+  .chiffre .detail { font-size: 14px; color: var(--texte-pale); }
+  .graphique { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+  .graphique text { fill: var(--texte-pale); font-size: 12px; font-family: var(--corps); }
+  .infobulle { min-height: 24px; font-size: 14px; color: var(--texte-doux); }
+  .infobulle strong { color: var(--texte); }
+  table.mesures { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  table.mesures th, table.mesures td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--bord); }
+  table.mesures th:first-child, table.mesures td:first-child { text-align: left; }
+  table.mesures thead th { font-size: 13px; color: var(--texte-pale); font-weight: 500; }
+  .moins { color: var(--vert); font-weight: 700; }
+  .plus { color: var(--ambre); font-weight: 700; }
+  .barres { display: grid; gap: 14px; }
+  .barre { display: grid; gap: 6px; }
+  .barre .tete { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+  .barre .piste { position: relative; height: 10px; border-radius: 99px; background: rgba(180, 92, 255, .12); }
+  .barre .piste span { position: absolute; inset: 0 auto 0 0; border-radius: 99px; }
+  .barre .avant { background: rgba(194, 178, 222, .45); }
+  .barre .apres { background: var(--neon); box-shadow: 0 0 12px rgba(180, 92, 255, .6); height: 4px; top: 3px; }
+  .legende { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--texte-pale); }
+  .legende i { display: inline-block; width: 18px; height: 8px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+  .charges { display: grid; gap: 10px; }
+  .charge { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--bord); }
+  .charge .nom { font-weight: 700; }
+  .charge .gain { font-family: var(--titre); font-weight: 800; font-size: 22px; color: var(--neon-clair); font-variant-numeric: tabular-nums; }
+  .charge .de { grid-column: 1 / -1; font-size: 14px; color: var(--texte-pale); }
+
+  /* Comparateur photo */
+  .onglets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .onglets button { min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--bord); background: var(--carte); color: var(--texte-doux); font-weight: 500; }
+  .onglets button[aria-pressed="true"] { background: var(--neon); border-color: var(--neon); color: #16052b; font-weight: 700; box-shadow: 0 0 18px rgba(180, 92, 255, .5); }
+  .comparateur { position: relative; width: min(100%, 460px); aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--nuit-2); box-shadow: var(--lueur); justify-self: center; user-select: none; touch-action: pan-y; }
+  .comparateur img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .comparateur .apres-img { clip-path: inset(0 0 0 var(--coupe, 50%)); }
+  .comparateur .poignee { position: absolute; top: 0; bottom: 0; left: var(--coupe, 50%); width: 2px; background: #fff; box-shadow: 0 0 12px var(--neon); transform: translateX(-1px); pointer-events: none; }
+  .comparateur .poignee::after { content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; background: var(--neon); color: #16052b; display: grid; place-items: center; font-weight: 700; }
+  .comparateur .etiquette { position: absolute; bottom: 10px; padding: 4px 10px; border-radius: 99px; background: rgba(14, 4, 32, .78); font-size: 13px; }
+  .comparateur input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+
+  /* ---------- Frise du coaching ---------- */
+  .frise { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .frise li { position: relative; padding: 0 0 22px 34px; }
+  .frise li::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: -8px; width: 2px; background: var(--bord); }
+  .frise li:last-child::before { display: none; }
+  .frise li::after { content: ""; position: absolute; left: 3px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--nuit); border: 2px solid var(--neon); }
+  .frise li.fort::after { background: var(--neon); box-shadow: 0 0 14px var(--neon); }
+  .frise li.alerte::after { border-color: var(--ambre); background: var(--ambre); box-shadow: 0 0 14px rgba(255, 196, 107, .7); }
+  .frise .quand { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--neon); }
+  .frise li.alerte .quand { color: var(--ambre); }
+  .frise h3 { font-size: 19px; margin: 2px 0 4px; }
+  .frise p { color: var(--texte-doux); }
+
+  /* Accordéons */
+  details.acc { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; }
+  details.acc + details.acc { margin-top: 10px; }
+  details.acc summary { list-style: none; cursor: pointer; padding: 16px 18px; min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc summary::after { content: "+"; font-size: 22px; color: var(--neon); transition: transform .3s var(--ease); }
+  details.acc[open] summary::after { transform: rotate(45deg); }
+  details.acc .contenu { padding: 0 18px 18px; display: grid; gap: 10px; color: var(--texte-doux); }
+
+  /* ---------- Feu du dos ---------- */
+  .feux { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .feux button { text-align: left; padding: 16px; border-radius: 16px; border: 1px solid var(--bord); background: var(--carte); display: grid; gap: 4px; min-height: 64px; }
+  .feux button strong { font-size: 16px; }
+  .feux button span { font-size: 14px; color: var(--texte-pale); }
+  .feux button[aria-pressed="true"][data-feu="vert"] { border-color: var(--vert); box-shadow: 0 0 0 1px var(--vert), 0 0 22px rgba(91, 227, 165, .3); }
+  .feux button[aria-pressed="true"][data-feu="orange"] { border-color: var(--ambre); box-shadow: 0 0 0 1px var(--ambre), 0 0 22px rgba(255, 196, 107, .3); }
+  .feux button[aria-pressed="true"][data-feu="rouge"] { border-color: var(--rouge); box-shadow: 0 0 0 1px var(--rouge), 0 0 22px rgba(255, 122, 138, .3); }
+  .reponse-feu { min-height: 1px; }
+  .reponse-feu .carte { border-color: var(--bord); }
+
+  /* ---------- Onboarding ---------- */
+  .progression-onb { display: flex; align-items: center; gap: 16px; }
+  .anneau { position: relative; width: 84px; height: 84px; flex: none; }
+  .anneau svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .anneau .n { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--titre); font-weight: 800; font-size: 22px; }
+  .etapes { display: grid; gap: 14px; }
+  .etape { background: linear-gradient(180deg, var(--carte-2), var(--carte)); border: 1px solid var(--bord); border-radius: var(--rayon); overflow: hidden; }
+  .etape > button.tete-etape { width: 100%; text-align: left; background: none; border: 0; padding: 18px 20px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+  .etape .num { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--neon); display: grid; place-items: center; font-weight: 700; color: var(--neon-clair); }
+  .etape.finie .num { background: var(--neon); color: #16052b; box-shadow: 0 0 16px rgba(180, 92, 255, .6); }
+  .etape .titre-etape { display: grid; gap: 2px; }
+  .etape .titre-etape strong { font-family: var(--titre); font-size: 20px; }
+  .etape .titre-etape span { font-size: 14px; color: var(--texte-pale); }
+  .etape .fleche { color: var(--neon); font-size: 22px; transition: transform .3s var(--ease); }
+  .etape[data-ouverte="true"] .fleche { transform: rotate(180deg); }
+  .etape .corps { display: none; padding: 0 20px 20px; gap: 14px; }
+  .etape[data-ouverte="true"] .corps { display: grid; }
+  .etape .corps p, .etape .corps li { color: var(--texte-doux); }
+  .cases { display: grid; gap: 8px; }
+  .cases label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border-radius: 14px; background: rgba(14, 4, 32, .45); border: 1px solid transparent; cursor: pointer; }
+  .cases label:has(input:checked) { border-color: rgba(180, 92, 255, .5); }
+  .cases input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 1px 0 0; border-radius: 7px; border: 2px solid var(--neon); display: grid; place-items: center; cursor: pointer; }
+  .cases input:checked { background: var(--neon); }
+  .cases input:checked::after { content: "✓"; color: #16052b; font-weight: 800; font-size: 15px; }
+  .cases label:has(input:checked) span { color: var(--texte-pale); text-decoration: line-through; text-decoration-color: rgba(180, 92, 255, .6); }
+  .cle { padding: 12px 14px; border-radius: 14px; background: rgba(91, 227, 165, .08); border: 1px solid rgba(91, 227, 165, .35); color: var(--texte); font-size: 15px; }
+  .cle strong { color: var(--vert); }
+  .paliers { display: grid; gap: 10px; }
+  .palier { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 14px; border-radius: 14px; background: rgba(14, 4, 32, .45); }
+  .palier b { font-family: var(--titre); color: var(--neon-clair); font-size: 18px; }
+  .semaine-type { display: grid; gap: 6px; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .jour { border-radius: 12px; padding: 10px 4px; text-align: center; background: var(--nuit-2); border: 1px solid var(--bord); font-size: 12px; display: grid; gap: 4px; }
+  .jour b { font-size: 13px; color: var(--texte); }
+  .jour.bas { background: rgba(180, 92, 255, .22); border-color: var(--neon); }
+  .jour.haut { background: rgba(226, 92, 255, .12); }
+  .jour span { color: var(--texte-doux); }
+
+  /* Mon point du mois */
+  .point-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); align-items: end; }
+  .point-form .large { grid-column: 1 / -1; }
+  .historique { display: grid; gap: 8px; }
+  .historique .ligne { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(14, 4, 32, .45); font-size: 14px; }
+  .historique .ligne button { background: none; border: 0; color: var(--texte-pale); min-width: 40px; min-height: 40px; font-size: 18px; }
+
+  /* Mot de la coach */
+  .mot { background: radial-gradient(120% 120% at 0% 0%, rgba(180, 92, 255, .25), transparent 60%), var(--carte); border: 1px solid var(--bord); border-radius: 26px; padding: clamp(22px, 5vw, 40px); display: grid; gap: 16px; box-shadow: var(--lueur); }
+  .mot p { font-size: 17.5px; color: var(--texte); }
+  .mot .signature { font-family: var(--titre); font-style: italic; color: var(--neon-clair); font-size: 20px; }
+  footer { text-align: center; color: var(--texte-pale); font-size: 13px; }
+
+  .apparait { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .apparait.vu { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .apparait { opacity: 1; transform: none; transition: none; } }
+  @media (max-width: 520px) { .semaine-type { grid-template-columns: repeat(4, minmax(0, 1fr)); } .carte { padding: 18px; } }
+  @media print {
+    .sommaire, .connexion, .onglets, #point-mois-form, .feux { display: none !important; }
+    body { background: #fff; color: #111; } .apparait { opacity: 1; transform: none; }
+    .etape .corps { display: grid !important; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="heros">
+    <div class="marque">Booty Flow Coaching</div>
+    <div class="surtitre">Bilan de fin de coaching · juin → décembre 2026</div>
+    <h1>Audrey, <em>6 mois</em> pour passer du salon à la salle</h1>
+    <p class="chapeau">Tu es arrivée en juin avec une frustration claire : t'entraîner tous les jours sans voir le résultat. Voici ce qu'on a construit ensemble, où tu en es aujourd'hui, et ton plan pour continuer seule, en sécurité pour ton dos.</p>
+    <div class="fiche">
+      <span>Départ <strong>21 juin</strong></span>
+      <span>Fin <strong>20 décembre</strong></span>
+      <span><strong>26</strong> semaines</span>
+      <span>Alimentation <strong>végane</strong></span>
+      <span><strong>5</strong> séances par semaine</span>
+    </div>
+  </header>
+
+  <nav class="sommaire" aria-label="Sommaire">
+    <a href="#depart">Ton départ</a>
+    <a href="#progression">Ta progression</a>
+    <a href="#coaching">Ton coaching</a>
+    <a href="#dos">Ton dos</a>
+    <a href="#suite">Ta suite</a>
+    <a href="#mot">Le mot de ta coach</a>
+  </nav>
+
+  <!-- ============ 1. DÉPART ============ -->
+  <section class="bloc apparait" id="depart">
+    <header>
+      <div class="surtitre">1 · Le point de départ</div>
+      <h2>Ce que tu m'as dit <em>en juin</em></h2>
+      <p class="chapeau">Lors de notre premier appel, le 18 juin, tu m'as décrit ta situation avec beaucoup d'honnêteté. C'est le point de comparaison de tout ce bilan.</p>
+    </header>
+    <div>
+      <blockquote class="citation">« Je fais du sport tous les jours et je trouve que je n'ai pas les résultats à la hauteur. »</blockquote>
+      <blockquote class="citation">« J'ai plus progressé l'endurance musculaire que… je n'ai pas eu de volume là où j'aurais voulu. »</blockquote>
+      <blockquote class="citation">« J'aimerais bien avoir des fesses plus rebondies, une silhouette plus athlétique, plus galbée. »</blockquote>
+    </div>
+    <div class="grille-2">
+      <article class="carte">
+        <span class="pastille">Ta situation</span>
+        <ul class="liste">
+          <li>Sport <strong>à la maison</strong>, 30 à 40 minutes le matin, en suivant les programmes d'une application.</li>
+          <li>Du matériel limité : <strong>des haltères de 8 kg</strong>.</li>
+          <li>Une sèche déjà faite seule, <strong>sans voir de dessin musculaire</strong>, puis 2 kg repris en revenant à une alimentation équilibrée.</li>
+          <li>Des essais en salle où tu sentais <strong>surtout les cuisses</strong>, jamais les fessiers.</li>
+          <li>Une alimentation <strong>végane</strong> et un emploi du temps qui change selon les jours.</li>
+        </ul>
+      </article>
+      <article class="carte">
+        <span class="pastille">Tes objectifs</span>
+        <ul class="liste">
+          <li><strong>Des fessiers plus rebondis</strong>, sans grossir les cuisses.</li>
+          <li><strong>Un ventre plus plat</strong>, que tu n'avais jamais réussi à obtenir.</li>
+          <li>Une silhouette <strong>athlétique et harmonieuse</strong>, haut du corps compris.</li>
+          <li>Pas une perte de poids : tu voulais <strong>sculpter</strong>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 2. PROGRESSION (données de l'app) ============ -->
+  <section class="bloc apparait" id="progression">
+    <header>
+      <div class="surtitre">2 · Ta progression</div>
+      <h2>Tes 6 mois <em>en chiffres</em></h2>
+      <p class="chapeau">Ces chiffres viennent directement de tes bilans hebdomadaires et de ton carnet de charges dans l'app Booty Flow : poids, mensurations, ressenti de la semaine, charges et photos.</p>
+    </header>
+    <div id="donnees" aria-live="polite">
+      <p class="petit">Chargement de tes bilans…</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. COACHING ============ -->
+  <section class="bloc apparait" id="coaching">
+    <header>
+      <div class="surtitre">3 · Ton coaching</div>
+      <h2>Ce qu'on a <em>construit ensemble</em></h2>
+      <p class="chapeau">Six mois, ce n'est pas seulement un programme : c'est une méthode que tu gardes. Voici les grandes étapes, puis ce que tu sais faire aujourd'hui.</p>
+    </header>
+
+    <ol class="frise">
+      <li class="fort">
+        <div class="quand">21 juin</div>
+        <h3>Le départ</h3>
+        <p>Photos de départ, pesée à jeun, analyse de ta structure physique. Un programme construit pour la salle et un plan alimentaire végan précis, du matin au soir, avec les quantités.</p>
+      </li>
+      <li>
+        <div class="quand">Semaine 1</div>
+        <h3>La correction des mouvements</h3>
+        <p>Placement des pieds, position des hanches, réglage des machines : on est partis sur une base propre, pour que ce soient enfin tes fessiers qui travaillent et pas tes cuisses.</p>
+      </li>
+      <li>
+        <div class="quand">Été et automne</div>
+        <h3>La surcharge progressive</h3>
+        <p>Des haltères de 8 kg à de vraies charges en salle. Un bilan chaque semaine : poids, mensurations, photos, énergie, sommeil, et des ajustements de l'entraînement ou de l'assiette à chaque fois que c'était nécessaire.</p>
+      </li>
+      <li class="alerte">
+        <div class="quand">Fin novembre</div>
+        <h3>La contracture au bas du dos</h3>
+        <p>Une gêne apparue sur un hip thrust. Rien de grave : une contracture musculaire. On a réagi tout de suite avec une routine de mobilité douce, matin et soir.</p>
+      </li>
+      <li>
+        <div class="quand">5 décembre</div>
+        <h3>La version « dos protégé »</h3>
+        <p>Hip thrust, RDL et soulevé de terre jambes tendues mis en pause. Les fentes bulgares deviennent ton exercice principal, tout se charge aux haltères, à la machine ou à la poulie : tes fessiers continuent de travailler sans charger ton dos.</p>
+      </li>
+      <li class="fort">
+        <div class="quand">20 décembre</div>
+        <h3>La fin du suivi… et le début de ton autonomie</h3>
+        <p>Tu repars avec un programme adapté, ta routine dos et le plan de reprise détaillé plus bas.</p>
+      </li>
+    </ol>
+
+    <div>
+      <h3 style="margin-bottom:12px">Ce que tu sais faire aujourd'hui</h3>
+      <details class="acc">
+        <summary>La charge fait le galbe, pas la répétition</summary>
+        <div class="contenu">
+          <p>Le volume vient de la tension mécanique et de la surcharge progressive. C'est pour ça que 30 minutes par jour avec 8 kg te faisaient progresser en endurance, pas en volume.</p>
+          <p>Ta règle : quand tu fais le haut de la fourchette de répétitions sur toutes tes séries, proprement, tu augmentes la charge.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Choisir les bons exercices pour les fessiers</summary>
+        <div class="contenu">
+          <p>Le squat travaille tout le bas du corps, il ne cible pas les fessiers. Pour eux : fentes bulgares focus fessier, kickback, abduction, presse pieds hauts et écartés, puis le hip thrust quand ton dos sera prêt.</p>
+          <p>C'est ce qui permet de développer les fessiers sans grossir les cuisses, ton objectif de départ.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Une technique propre avant la charge</summary>
+        <div class="contenu">
+          <p>Côtes basses, ventre gainé, jamais de cambrure en fin de mouvement. La contracture de novembre nous l'a rappelé : la charge ne passe qu'après le placement.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Manger végan et construire du muscle</summary>
+        <div class="contenu">
+          <p>Des protéines à chaque repas, des glucides placés autour des séances, des quantités précises plutôt que « au feeling ». Ton plan alimentaire reste ta base : c'est lui que tu ajustes, pas une nouvelle diète trouvée ailleurs.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Écouter ton corps et le dire</summary>
+        <div class="contenu">
+          <p>Tu as signalé ta douleur au dos rapidement, et c'est ce qui a permis de réagir avant que ça ne s'installe. Garde ce réflexe : une gêne se gère, une gêne ignorée s'aggrave.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ 4. DOS ============ -->
+  <section class="bloc apparait" id="dos">
+    <header>
+      <div class="surtitre">4 · Ton dos</div>
+      <h2>Une contracture, <em>pas une blessure</em></h2>
+      <p class="chapeau">Une contracture, c'est un muscle qui se crispe pour protéger la zone. Il n'est pas abîmé : il a besoin de mouvement doux, de temps et de charges qui ne le sollicitent pas. C'est exactement le rôle de ta routine et de ta version « dos protégé ».</p>
+    </header>
+
+    <div class="grille-2">
+      <article class="carte">
+        <span class="pastille">Chaque jour</span>
+        <h3>Ta routine dos douce</h3>
+        <p class="petit" style="color:var(--texte-doux)">5 à 6 minutes, matin et soir : respiration ventrale, bascule du bassin, essuie-glace des genoux, genou vers la poitrine, chat-vache, étirement dorsal.</p>
+        <a class="bouton" href="../../routine-dos/?p=Audrey">Ouvrir ma routine dos</a>
+      </article>
+      <article class="carte">
+        <span class="pastille">Pendant les séances</span>
+        <h3>La règle de douleur</h3>
+        <ul class="liste">
+          <li>Une gêne de <strong>3 sur 10 maximum</strong> pendant l'exercice.</li>
+          <li>Elle doit avoir <strong>disparu le lendemain matin</strong>.</li>
+          <li>Au-delà : tu baisses la charge ou tu arrêtes l'exercice.</li>
+          <li>Pas de barre sur les épaules pour l'instant : haltères, machines, poulies.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="carte">
+      <h3>Aujourd'hui, mon dos…</h3>
+      <p class="petit">Choisis ce qui te correspond, je te dis quoi faire.</p>
+      <div class="feux" role="group" aria-label="État de mon dos aujourd'hui">
+        <button type="button" data-feu="vert" aria-pressed="false"><strong>🟢 Je ne sens rien</strong><span>Ni dans la journée, ni le matin au réveil</span></button>
+        <button type="button" data-feu="orange" aria-pressed="false"><strong>🟠 Je sens une gêne</strong><span>Légère, qui varie, 3/10 au plus</span></button>
+        <button type="button" data-feu="rouge" aria-pressed="false"><strong>🔴 J'ai mal</strong><span>Plus de 3/10, ou qui ne passe pas</span></button>
+      </div>
+      <div class="reponse-feu" id="reponse-feu"></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SUITE / ONBOARDING ============ -->
+  <section class="bloc apparait" id="suite">
+    <header>
+      <div class="surtitre">5 · Ton onboarding pour la suite</div>
+      <h2>Continuer <em>seule</em>, étape par étape</h2>
+      <p class="chapeau">Le suivi s'arrête, ta progression non. Suis ces étapes dans l'ordre : ouvre-les une à une et coche au fur et à mesure. Tes coches restent enregistrées sur ton téléphone.</p>
+    </header>
+
+    <div class="progression-onb">
+      <div class="anneau" aria-hidden="true">
+        <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(180,92,255,.16)" stroke-width="8"/><circle id="arc-onb" cx="42" cy="42" r="36" fill="none" stroke="#B45CFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" style="transition:stroke-dashoffset .6s cubic-bezier(.22,.9,.32,1)"/></svg>
+        <div class="n" id="pct-onb">0 %</div>
+      </div>
+      <p id="texte-onb" class="chapeau">Commence par l'étape 1 : on protège ton dos avant tout.</p>
+    </div>
+
+    <div class="etapes" id="etapes"></div>
+
+    <div class="carte" id="point-mois">
+      <span class="pastille">Ton outil</span>
+      <h3>Mon point du mois</h3>
+      <p class="petit" style="color:var(--texte-doux)">Une fois par mois, le même jour, note ces 4 repères. C'est ton bilan à toi : il te dit s'il faut ajuster, sans attendre que la balance te fasse douter.</p>
+      <form class="point-form" id="point-mois-form">
+        <label class="champ">Date<input type="date" name="date" required></label>
+        <label class="champ">Poids moyen de la semaine (kg)<input type="number" name="poids" step="0.1" min="30" max="200" inputmode="decimal"></label>
+        <label class="champ">Tour de taille (cm)<input type="number" name="taille" step="0.5" min="30" max="200" inputmode="decimal"></label>
+        <label class="champ">Dos (sur 10)<input type="number" name="dos" min="0" max="10" step="1" inputmode="numeric" placeholder="0 = aucune gêne"></label>
+        <label class="champ large">Ce qui a progressé ce mois-ci (charges, ressenti, photos)<input type="text" name="note" maxlength="200"></label>
+        <button class="bouton" type="submit">Enregistrer mon point</button>
+      </form>
+      <div id="conseil-mois"></div>
+      <div class="historique" id="historique"></div>
+    </div>
+
+    <div class="carte">
+      <span class="pastille">Si tu veux garder un cadre</span>
+      <h3>Tu n'es pas obligée de tout porter seule</h3>
+      <ul class="liste">
+        <li><strong>Une question, un doute, une douleur qui revient :</strong> écris-moi, je te réponds.</li>
+        <li><strong>Booty Flow App :</strong> des programmes de salle, un plan alimentaire qui s'ajuste tout seul à tes pesées, et un bilan chaque mois. Un cadre plus léger qu'un coaching, pour continuer à progresser à ton rythme.</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="bouton" href="https://www.bootyflow.com/app" target="_blank" rel="noopener">Découvrir Booty Flow App</a>
+        <a class="bouton discret" href="../../app/#/chat">Écrire à ma coach</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. MOT ============ -->
+  <section class="bloc apparait" id="mot">
+    <div class="mot">
+      <div class="surtitre">Le mot de ta coach</div>
+      <p>Audrey, en juin tu t'entraînais tous les jours, avec beaucoup de volonté et peu de retour. Tu as accepté de tout changer : retourner en salle, apprendre les mouvements, charger, suivre un plan précis et envoyer tes bilans chaque semaine. Ce n'était pas rien, avec un emploi du temps qui bouge et une alimentation végane à structurer.</p>
+      <p id="phrase-donnees" hidden></p>
+      <p>La contracture de novembre ne doit pas effacer tout ce que tu as construit. Ton dos a besoin de quelques semaines de patience, pas d'un arrêt. Suis ta routine, respecte les étapes de reprise, et tu retrouveras ton hip thrust en ayant gardé tous tes acquis.</p>
+      <p>Tu sais maintenant comment on construit un fessier. Je suis fière du chemin parcouru, et ma porte reste ouverte.</p>
+      <p class="signature">Marie, Booty Flow Coaching</p>
+    </div>
+  </section>
+
+  <footer>Bilan personnel et confidentiel, réalisé pour Audrey · Booty Flow Coaching</footer>
+</main>
+
+<script type="module">
+/* ─────────────────────────────────────────────────────────────
+   Réglages
+   - Les données de progression sont lues dans l'app Booty Flow (Supabase) :
+     Audrey les voit si elle est connectée à son compte ; la coach les voit avec son compte coach
+     (l'élève est retrouvée par son prénom, hors compétitrice).
+   - ?demo : aperçu avec des données d'exemple, clairement signalées.
+   ───────────────────────────────────────────────────────────── */
+const SUPABASE_URL = 'https://ubenkqedyjrdeyetzzet.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_4IdY5QqBjknxKgKMOaAdJw_5J9VGJaR';
+const PRENOM = 'audrey';
+const DEBUT = '2026-06-21';
+const FIN = '2026-12-20';
+const CLE = 'bootyflow-bilan-audrey-fin';
+const DEMO = new URLSearchParams(location.search).has('demo');
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nb = (v, d = 1) => Number(v).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: d });
+const signe = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + nb(Math.abs(v), d);
+const dateFr = (d, long = false) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' });
+const valide = (v) => v !== null && v !== undefined && v !== '' && !Number.isNaN(Number(v));
+
+/* ---------- Stockage local (coches, point du mois) ---------- */
+function lire() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch { return {}; } }
+function ecrire(patch) { try { localStorage.setItem(CLE, JSON.stringify({ ...lire(), ...patch })); } catch { /* stockage indisponible */ } }
+
+/* ═════════════════ 1. Données de l'app ═════════════════ */
+let sb = null;
+async function client() {
+  if (!sb) {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+  return sb;
+}
+
+const zone = $('#donnees');
+
+async function demarrer() {
+  if (DEMO) return afficher(donneesDemo(), true);
+  try {
+    const c = await client();
+    const { data } = await c.auth.getSession();
+    if (!data.session) return formulaireConnexion();
+    await chargerEtAfficher();
+  } catch (e) {
+    zone.innerHTML = `<p class="erreur">Impossible de charger tes bilans pour le moment (${esc(e.message)}). Vérifie ta connexion et recharge la page.</p>`;
+  }
+}
+
+function formulaireConnexion(message = '') {
+  zone.innerHTML = `
+    <div class="carte connexion">
+      <span class="pastille">Accès privé</span>
+      <h3>Connecte-toi pour voir tes chiffres</h3>
+      <p class="petit" style="color:var(--texte-doux)">Avec la même adresse et le même mot de passe que ton app Booty Flow. Tes bilans restent privés : toi seule et ta coach pouvez les voir.</p>
+      <form id="form-connexion">
+        <label class="champ">Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
+        <label class="champ">Mot de passe<input type="password" name="mdp" autocomplete="current-password" required></label>
+        <button class="bouton" type="submit">Voir ma progression</button>
+        <p class="erreur" id="erreur-connexion">${esc(message)}</p>
+      </form>
+    </div>`;
+  $('#form-connexion').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const f = new FormData(ev.target);
+    const bouton = ev.target.querySelector('button');
+    bouton.disabled = true; bouton.textContent = 'Connexion…';
+    const { error } = await (await client()).auth.signInWithPassword({ email: String(f.get('email')).trim(), password: String(f.get('mdp')) });
+    if (error) return formulaireConnexion(error.message === 'Invalid login credentials' ? 'Adresse ou mot de passe incorrect.' : error.message);
+    chargerEtAfficher();
+  });
+}
+
+async function chargerEtAfficher(eleveChoisie) {
+  zone.innerHTML = '<p class="petit">Chargement de tes bilans…</p>';
+  const c = await client();
+  const { data: { user } } = await c.auth.getUser();
+  const { data: estCoach } = await c.rpc('est_coach');
+  let eleve;
+  if (estCoach) {
+    const { data: eleves, error } = await c.from('profiles').select('id, prenom, competitrice, debut_coaching').eq('role', 'eleve');
+    if (error) throw error;
+    const sansAccent = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const candidates = (eleves || []).filter((e) => sansAccent(e.prenom).startsWith(PRENOM));
+    eleve = candidates.find((e) => e.id === eleveChoisie)
+      || candidates.find((e) => !e.competitrice && e.debut_coaching === DEBUT)
+      || candidates.find((e) => !e.competitrice) || candidates[0];
+    if (!eleve) { zone.innerHTML = '<p class="erreur">Aucune élève « Audrey » trouvée dans l\'app.</p>'; return; }
+    eleve._choix = candidates;
+  } else {
+    eleve = { id: user.id };
+  }
+  const [bilans, charges] = await Promise.all([
+    c.from('bilans').select('*').eq('eleve_id', eleve.id).order('date'),
+    c.from('charges').select('*').eq('eleve_id', eleve.id).order('date')
+  ]);
+  if (bilans.error) throw bilans.error;
+  if (charges.error) throw charges.error;
+  afficher({ bilans: bilans.data || [], charges: charges.data || [], coach: !!estCoach, eleve }, false);
+}
+
+async function urlPhoto(chemin) {
+  if (!chemin) return null;
+  if (/^(https?:|data:|blob:)/.test(chemin)) return chemin;
+  const { data } = await (await client()).storage.from('medias').createSignedUrl(chemin, 3600);
+  return data?.signedUrl || null;
+}
+
+/* ---------- Rendu ---------- */
+function afficher({ bilans, charges, coach, eleve }, demo) {
+  const pesees = bilans.filter((b) => valide(b.poids)).map((b) => ({ date: b.date, poids: Number(b.poids) }));
+  const html = [];
+  if (demo) html.push('<p class="bandeau-demo">Aperçu avec des données d\'exemple : ce ne sont pas les vrais chiffres d\'Audrey.</p>');
+  if (coach && eleve?._choix?.length > 1) {
+    html.push(`<label class="champ" style="max-width:360px">Élève affichée (vue coach)
+      <select id="choix-eleve">${eleve._choix.map((e) => `<option value="${e.id}" ${e.id === eleve.id ? 'selected' : ''}>${esc(e.prenom)}${e.competitrice ? ' (compétitrice)' : ''}${e.debut_coaching ? ' · entrée le ' + dateFr(e.debut_coaching) : ''}</option>`).join('')}</select></label>`);
+  }
+  if (!bilans.length && !charges.length) {
+    html.push('<div class="carte"><h3>Aucun bilan trouvé</h3><p class="petit">Tes bilans hebdomadaires n\'apparaissent pas sur ce compte. Vérifie que tu es connectée avec l\'adresse de ton app Booty Flow.</p></div>');
+    zone.innerHTML = html.join('');
+    brancherChoix();
+    return;
+  }
+
+  /* Chiffres clés */
+  const tuiles = [];
+  tuiles.push(tuile(String(bilans.length), 'bilans envoyés', `du ${dateFr(bilans[0]?.date || DEBUT)} au ${dateFr(bilans.at(-1)?.date || FIN)}`));
+  if (pesees.length >= 2) {
+    const d = pesees.at(-1).poids - pesees[0].poids;
+    tuiles.push(tuile(`${signe(d)} kg`, 'poids', `${nb(pesees[0].poids)} → ${nb(pesees.at(-1).poids)} kg`));
+  }
+  const mesures = [['taille', 'Tour de taille'], ['hanches', 'Hanches / fessiers'], ['cuisse', 'Cuisse']];
+  const deltas = {};
+  for (const [cle, nom] of mesures) {
+    const serie = bilans.filter((b) => valide(b[cle]));
+    if (serie.length >= 2) {
+      deltas[cle] = { debut: Number(serie[0][cle]), fin: Number(serie.at(-1)[cle]), d1: serie[0].date, d2: serie.at(-1).date };
+      deltas[cle].delta = deltas[cle].fin - deltas[cle].debut;
+    }
+  }
+  if (deltas.taille) tuiles.push(tuile(`${signe(deltas.taille.delta)} cm`, 'tour de taille', `${nb(deltas.taille.debut)} → ${nb(deltas.taille.fin)} cm`));
+  const prog = progressionCharges(charges);
+  if (prog.length) {
+    const meilleur = prog[0];
+    tuiles.push(tuile(`+${nb(meilleur.gainPct, 0)} %`, 'meilleure progression', `${esc(meilleur.exercice)} : ${nb(meilleur.premier)} → ${nb(meilleur.max)} kg`));
+  }
+  html.push(`<div class="chiffres">${tuiles.join('')}</div>`);
+
+  /* Lecture */
+  const lecture = lectureCoach(pesees, deltas);
+  if (lecture) html.push(`<div class="carte"><span class="pastille">Ma lecture</span>${lecture}</div>`);
+
+  /* Courbe de poids */
+  if (pesees.length >= 2) {
+    html.push(`<div class="carte"><h3>Ton poids semaine après semaine</h3>
+      <p class="petit">Touche la courbe pour voir chaque pesée.</p>
+      ${courbe(pesees)}
+      <p class="infobulle" id="info-courbe">&nbsp;</p></div>`);
+  }
+
+  /* Mensurations */
+  const lignes = mesures.filter(([cle]) => deltas[cle]).map(([cle, nom]) => {
+    const d = deltas[cle].delta;
+    return `<tr><td>${nom}</td><td>${nb(deltas[cle].debut)} cm</td><td>${nb(deltas[cle].fin)} cm</td><td class="${d === 0 ? '' : (cle === 'hanches' ? d > 0 : d < 0) ? 'moins' : 'plus'}">${signe(d)} cm</td></tr>`;
+  });
+  if (lignes.length) {
+    const ref = Object.values(deltas)[0];
+    html.push(`<div class="carte"><h3>Tes mensurations</h3>
+      <table class="mesures"><thead><tr><th>Mesure</th><th>${dateFr(ref.d1)}</th><th>${dateFr(ref.d2)}</th><th>Écart</th></tr></thead><tbody>${lignes.join('')}</tbody></table>
+      <p class="petit">Pour tes fessiers, une hausse du tour de hanches avec une taille stable ou en baisse, c'est exactement ce qu'on cherche.</p></div>`);
+  }
+
+  /* Ressenti */
+  const etat = comparerEtat(bilans);
+  if (etat) html.push(etat);
+
+  /* Charges */
+  if (prog.length) {
+    html.push(`<div class="carte"><h3>Tes charges</h3>
+      <p class="petit">Ta première charge notée et ta meilleure, exercice par exercice. Souviens-toi de tes haltères de 8 kg en juin.</p>
+      <div class="charges">${prog.slice(0, 8).map((p) => `
+        <div class="charge"><span class="nom">${esc(p.exercice)}</span><span class="gain">${p.gainPct > 0 ? '+' + nb(p.gainPct, 0) + ' %' : '='}</span>
+        <span class="de">${nb(p.premier)} kg le ${dateFr(p.d1)} → ${nb(p.max)} kg le ${dateFr(p.d2)}</span></div>`).join('')}</div></div>`);
+  }
+
+  /* Photos */
+  const avecPhotos = bilans.filter((b) => b.photo_face || b.photo_profil || b.photo_dos);
+  if (avecPhotos.length >= 2) {
+    html.push(`<div class="carte" id="carte-photos"><h3>Avant / après</h3>
+      <p class="petit">Choisis l'angle, puis fais glisser le curseur : à gauche ta première photo, à droite la plus récente.</p>
+      <div class="onglets" role="group" aria-label="Angle de la photo">
+        <button type="button" data-angle="face" aria-pressed="true">Face</button>
+        <button type="button" data-angle="profil" aria-pressed="false">Profil</button>
+        <button type="button" data-angle="dos" aria-pressed="false">Dos</button>
+      </div>
+      <div class="comparateur" id="comparateur"><p class="petit" style="padding:20px">Chargement des photos…</p></div>
+      <p class="petit">Les photos ne sont pas toujours prises avec le même cadrage ni la même lumière : regarde les formes et les proportions.</p></div>`);
+  }
+
+  zone.innerHTML = html.join('');
+  brancherChoix();
+  brancherCourbe(pesees);
+  if (avecPhotos.length >= 2) brancherPhotos(avecPhotos, demo);
+
+  /* Phrase personnalisée dans le mot de la coach */
+  const p = $('#phrase-donnees');
+  const morceaux = [`${bilans.length} bilans envoyés`];
+  if (prog.length) morceaux.push(`des charges en hausse sur ${prog.filter((x) => x.gainPct > 0).length} exercices`);
+  if (deltas.hanches && deltas.hanches.delta > 0) morceaux.push(`${signe(deltas.hanches.delta)} cm de tour de hanches`);
+  if (deltas.taille && deltas.taille.delta < 0) morceaux.push(`${signe(deltas.taille.delta)} cm de tour de taille`);
+  p.textContent = `Les chiffres le montrent : ${morceaux.join(', ')}. C'est le résultat de ta régularité.`;
+  p.hidden = false;
+}
+
+function brancherChoix() {
+  const s = $('#choix-eleve');
+  if (s) s.addEventListener('change', () => chargerEtAfficher(s.value));
+}
+
+function tuile(valeur, libelle, detail) {
+  return `<div class="chiffre"><span class="valeur">${valeur}</span><span class="libelle">${libelle}</span><span class="detail">${detail}</span></div>`;
+}
+
+function lectureCoach(pesees, deltas) {
+  const phrases = [];
+  const dp = pesees.length >= 2 ? pesees.at(-1).poids - pesees[0].poids : null;
+  const dt = deltas.taille?.delta;
+  const dh = deltas.hanches?.delta;
+  if (dp !== null) {
+    if (Math.abs(dp) < 1) phrases.push(`Ton poids est resté quasiment stable (${signe(dp)} kg). Pour un objectif de recomposition, c'est un bon signe : on ne cherchait pas à maigrir, mais à changer la forme.`);
+    else if (dp > 0) phrases.push(`Ton poids a augmenté de ${nb(dp)} kg. Avec de vraies charges et un plan alimentaire qui nourrit le muscle, c'est cohérent : ${dt !== undefined && dt <= 0.5 ? 'ton tour de taille, lui, n\'a pas suivi, donc ce poids est surtout allé au bon endroit.' : 'regarde surtout les photos et le tour de taille pour juger.'}`);
+    else phrases.push(`Tu as perdu ${nb(Math.abs(dp))} kg tout en chargeant plus lourd : tu as gagné en densité sans perdre ce que tu construisais.`);
+  }
+  if (dt !== undefined && dt < 0) phrases.push(`Ton tour de taille a baissé de ${nb(Math.abs(dt))} cm : ton ventre, l'un de tes objectifs de départ, s'est affiné.`);
+  if (dh !== undefined && dh > 0) phrases.push(`Ton tour de hanches a gagné ${nb(dh)} cm : c'est le volume fessier que tu n'arrivais pas à construire à la maison.`);
+  return phrases.map((t) => `<p>${t}</p>`).join('');
+}
+
+function comparerEtat(bilans) {
+  const champs = [['energie', 'Énergie'], ['sommeil', 'Sommeil'], ['recuperation', 'Récupération'], ['motivation', 'Motivation']];
+  const notes = bilans.filter((b) => champs.some(([c]) => valide(b[c])));
+  if (notes.length < 4) return '';
+  const tiers = Math.max(2, Math.floor(notes.length / 3));
+  const moy = (liste, c) => { const v = liste.map((b) => b[c]).filter(valide).map(Number); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const debut = notes.slice(0, tiers), fin = notes.slice(-tiers);
+  const barres = champs.map(([c, nom]) => {
+    const a = moy(debut, c), b = moy(fin, c);
+    if (a === null || b === null) return '';
+    return `<div class="barre"><div class="tete"><span>${nom}</span><span>${nb(a)} → <strong>${nb(b)}</strong> / 10</span></div>
+      <div class="piste"><span class="avant" style="width:${a * 10}%"></span><span class="apres" style="width:${b * 10}%"></span></div></div>`;
+  }).join('');
+  if (!barres) return '';
+  return `<div class="carte"><h3>Ton ressenti de la semaine</h3>
+    <p class="petit">Moyenne de tes ${tiers} premiers bilans comparée à tes ${tiers} derniers.</p>
+    <div class="legende"><span><i style="background:rgba(194,178,222,.45)"></i>Début du coaching</span><span><i style="background:#B45CFF"></i>Fin du coaching</span></div>
+    <div class="barres">${barres}</div></div>`;
+}
+
+function progressionCharges(charges) {
+  const parExo = new Map();
+  for (const ch of charges) {
+    if (!valide(ch.poids) || !ch.exercice) continue;
+    const cle = ch.exercice.trim();
+    if (!parExo.has(cle)) parExo.set(cle, []);
+    parExo.get(cle).push(ch);
+  }
+  const res = [];
+  for (const [exercice, liste] of parExo) {
+    if (liste.length < 2) continue;
+    liste.sort((a, b) => a.date.localeCompare(b.date));
+    const premier = Number(liste[0].poids);
+    const meilleure = liste.reduce((m, x) => (Number(x.poids) > Number(m.poids) ? x : m), liste[0]);
+    if (!premier) continue;
+    res.push({ exercice, premier, max: Number(meilleure.poids), d1: liste[0].date, d2: meilleure.date, gainPct: ((Number(meilleure.poids) - premier) / premier) * 100, n: liste.length });
+  }
+  return res.sort((a, b) => b.gainPct - a.gainPct);
+}
+
+/* Courbe de poids (SVG) */
+function courbe(pesees) {
+  const L = 640, H = 240, m = { g: 40, d: 14, h: 14, b: 28 };
+  const t0 = Date.parse(pesees[0].date), t1 = Date.parse(pesees.at(-1).date) || t0 + 1;
+  const vals = pesees.map((p) => p.poids);
+  const min = Math.floor(Math.min(...vals) - 0.5), max = Math.ceil(Math.max(...vals) + 0.5);
+  const x = (d) => m.g + ((Date.parse(d) - t0) / Math.max(1, t1 - t0)) * (L - m.g - m.d);
+  const y = (v) => m.h + (1 - (v - min) / Math.max(0.1, max - min)) * (H - m.h - m.b);
+  const pts = pesees.map((p) => [x(p.date), y(p.poids)]);
+  const ligne = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const aire = ligne + ` L ${pts.at(-1)[0].toFixed(1)} ${H - m.b} L ${pts[0][0].toFixed(1)} ${H - m.b} Z`;
+  const pas = Math.max(1, Math.ceil((max - min) / 4));
+  let grille = '';
+  for (let v = min; v <= max; v += pas) grille += `<line x1="${m.g}" x2="${L - m.d}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(180,92,255,.14)"/><text x="${m.g - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  const mois = [];
+  const d = new Date(pesees[0].date + 'T12:00:00'); d.setDate(1); d.setMonth(d.getMonth() + 1);
+  while (d.getTime() <= t1) { mois.push(d.toISOString().slice(0, 10)); d.setMonth(d.getMonth() + 1); }
+  const etiquettes = mois.map((j) => `<text x="${x(j)}" y="${H - 8}" text-anchor="middle">${new Date(j + 'T12:00:00').toLocaleDateString('fr-FR', { month: 'short' })}</text>`).join('');
+  return `<svg class="graphique" id="courbe" viewBox="0 0 ${L} ${H}" role="img" aria-label="Courbe de poids de ${nb(pesees[0].poids)} à ${nb(pesees.at(-1).poids)} kilos">
+    <defs><linearGradient id="deg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B45CFF" stop-opacity=".35"/><stop offset="1" stop-color="#B45CFF" stop-opacity="0"/></linearGradient></defs>
+    ${grille}${etiquettes}
+    <path d="${aire}" fill="url(#deg)"/>
+    <path d="${ligne}" fill="none" stroke="#B45CFF" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(180,92,255,.7))"/>
+    ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === 0 || i === pts.length - 1 ? 5 : 3}" fill="${i === 0 || i === pts.length - 1 ? '#D8A8FF' : '#B45CFF'}"/>`).join('')}
+    <line id="repere" x1="0" x2="0" y1="${m.h}" y2="${H - m.b}" stroke="#D8A8FF" stroke-dasharray="3 3" opacity="0"/>
+    <circle id="point-actif" r="7" fill="none" stroke="#fff" stroke-width="2" opacity="0"/>
+    <rect x="${m.g}" y="0" width="${L - m.g - m.d}" height="${H}" fill="transparent" id="zone-courbe"/>
+  </svg>`;
+}
+
+function brancherCourbe(pesees) {
+  const svg = $('#courbe');
+  if (!svg) return;
+  const info = $('#info-courbe'), repere = $('#repere'), actif = $('#point-actif');
+  const cercles = [...svg.querySelectorAll('circle')].slice(0, pesees.length);
+  const montrer = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const px = ((ev.clientX - r.left) / r.width) * 640;
+    let i = 0, best = Infinity;
+    cercles.forEach((c, k) => { const dx = Math.abs(Number(c.getAttribute('cx')) - px); if (dx < best) { best = dx; i = k; } });
+    const c = cercles[i];
+    repere.setAttribute('x1', c.getAttribute('cx')); repere.setAttribute('x2', c.getAttribute('cx')); repere.setAttribute('opacity', '1');
+    actif.setAttribute('cx', c.getAttribute('cx')); actif.setAttribute('cy', c.getAttribute('cy')); actif.setAttribute('opacity', '1');
+    const ecart = pesees[i].poids - pesees[0].poids;
+    info.innerHTML = `<strong>${dateFr(pesees[i].date, true)}</strong> · ${nb(pesees[i].poids)} kg${i ? ` (${signe(ecart)} kg depuis le départ)` : ' (départ)'}`;
+  };
+  svg.addEventListener('pointermove', montrer);
+  svg.addEventListener('pointerdown', montrer);
+}
+
+async function brancherPhotos(liste, demo) {
+  const carte = $('#carte-photos'), boite = $('#comparateur');
+  const premiere = (angle) => liste.find((b) => b['photo_' + angle]);
+  const derniere = (angle) => [...liste].reverse().find((b) => b['photo_' + angle]);
+  const montrer = async (angle) => {
+    carte.querySelectorAll('[data-angle]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.angle === angle)));
+    const a = premiere(angle), b = derniere(angle);
+    if (!a || !b || a === b) { boite.innerHTML = '<p class="petit" style="padding:20px">Pas assez de photos sous cet angle.</p>'; return; }
+    const [ua, ub] = demo ? [a['photo_' + angle], b['photo_' + angle]] : await Promise.all([urlPhoto(a['photo_' + angle]), urlPhoto(b['photo_' + angle])]);
+    boite.innerHTML = `<img src="${esc(ua)}" alt="Photo ${angle} du ${dateFr(a.date, true)}">
+      <img class="apres-img" src="${esc(ub)}" alt="Photo ${angle} du ${dateFr(b.date, true)}">
+      <span class="poignee"></span>
+      <span class="etiquette" style="left:10px">${dateFr(a.date)}${valide(a.poids) ? ' · ' + nb(a.poids) + ' kg' : ''}</span>
+      <span class="etiquette" style="right:10px">${dateFr(b.date)}${valide(b.poids) ? ' · ' + nb(b.poids) + ' kg' : ''}</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Glisser pour comparer avant et après">`;
+    const curseur = boite.querySelector('input');
+    curseur.addEventListener('input', () => boite.style.setProperty('--coupe', curseur.value + '%'));
+    boite.style.setProperty('--coupe', '50%');
+  };
+  carte.querySelectorAll('[data-angle]').forEach((b) => b.addEventListener('click', () => montrer(b.dataset.angle)));
+  const angleDispo = ['face', 'profil', 'dos'].find((a) => premiere(a) && premiere(a) !== derniere(a)) || 'face';
+  montrer(angleDispo);
+}
+
+/* Données d'exemple (?demo uniquement) */
+function donneesDemo() {
+  const bilans = [];
+  const photo = (teinte, txt) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="${teinte}"/><text x="150" y="200" font-size="28" fill="#fff" text-anchor="middle" font-family="sans-serif">${txt}</text></svg>`);
+  for (let s = 0; s < 26; s++) {
+    const d = new Date(DEBUT + 'T12:00:00'); d.setDate(d.getDate() + s * 7);
+    bilans.push({
+      date: d.toISOString().slice(0, 10), poids: +(61 + Math.sin(s / 3) * 0.4 + s * 0.04).toFixed(1),
+      taille: s % 4 === 0 ? +(72 - s * 0.08).toFixed(1) : null, hanches: s % 4 === 0 ? +(96 + s * 0.1).toFixed(1) : null, cuisse: s % 4 === 0 ? 55 : null,
+      energie: 6 + Math.round(s / 12), sommeil: 6 + (s % 3 ? 1 : 0), recuperation: 5 + Math.round(s / 10), motivation: 8,
+      photo_face: s === 0 || s === 25 ? photo(s ? '#5b2a8f' : '#3a1d5c', s ? 'Exemple · après' : 'Exemple · avant') : null
+    });
+  }
+  const charges = [['Fentes bulgares', 8, 18], ['Presse à cuisses', 40, 110], ['Hip thrust', 20, 70], ['Leg curl assis', 15, 32]]
+    .flatMap(([exercice, a, b]) => [{ exercice, date: '2026-06-24', poids: a }, { exercice, date: '2026-11-20', poids: b }]);
+  return { bilans, charges, coach: false };
+}
+
+demarrer();
+
+/* ═════════════════ 2. Feu du dos ═════════════════ */
+const REPONSES_FEU = {
+  vert: `<div class="carte"><h3>🟢 Parfait, on avance</h3><ul class="liste">
+    <li>Continue ta routine dos matin et soir, même quand tout va bien : c'est elle qui évite la rechute.</li>
+    <li>Si c'est ton <strong>7<sup>e</sup> à 10<sup>e</sup> jour sans aucune douleur</strong> au quotidien, tu peux faire le test de l'étape 2 du plan ci-dessous.</li></ul></div>`,
+  orange: `<div class="carte"><h3>🟠 On garde le cap, sans forcer</h3><ul class="liste">
+    <li>Fais ta routine dos, lentement, sans chercher l'amplitude.</li>
+    <li>Garde la version « dos protégé » et baisse la charge sur les exercices où tu sens la gêne.</li>
+    <li>Le lendemain matin, la gêne doit être partie. Sinon, passe au rouge.</li></ul></div>`,
+  rouge: `<div class="carte"><h3>🔴 On lève le pied</h3><ul class="liste">
+    <li>Pas de séance bas du corps aujourd'hui. Marche et routine dos douce uniquement.</li>
+    <li>Si la douleur <strong>descend dans la jambe</strong>, s'accompagne de <strong>fourmillements</strong>, ou ne s'améliore pas en <strong>2 à 3 semaines</strong> : consulte ton médecin ou un kiné, et préviens-moi.</li></ul></div>`
+};
+document.querySelectorAll('[data-feu]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-feu]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $('#reponse-feu').innerHTML = REPONSES_FEU[b.dataset.feu];
+}));
+
+/* ═════════════════ 3. Onboarding ═════════════════ */
+const SEMAINE = [['Lun', 'bas', 'Fessiers'], ['Mar', 'haut', 'Haut A'], ['Mer', '', 'Repos'], ['Jeu', 'bas', 'Ischios'], ['Ven', 'haut', 'Haut B'], ['Sam', 'bas', 'Fessiers'], ['Dim', '', 'Repos']];
+const ETAPES = [
+  {
+    titre: 'Protéger ton dos', quand: 'Semaines 1 à 3 · dès maintenant',
+    texte: `<p>Tu gardes ton programme « dos protégé » : 5 séances d'une heure, aucune charge sur le dos, fentes bulgares en exercice principal.</p>
+      <div class="semaine-type">${SEMAINE.map(([j, t, s]) => `<div class="jour ${t}"><b>${j}</b><span>${s}</span></div>`).join('')}</div>
+      <p class="petit">Les jours peuvent glisser selon ton planning, garde cet ordre. Cardio : 15 à 20 minutes après la séance, à allure tranquille.</p>`,
+    cases: ['Je fais ma routine dos le matin', 'Je fais ma routine dos le soir', 'Je suis mes 5 séances « dos protégé » sans barre sur le dos', 'Je respecte la règle des 3/10 et je baisse la charge si besoin'],
+    cle: '<strong>Tu passes à l\'étape 2</strong> quand tu n\'as plus aucune douleur au quotidien depuis 7 à 10 jours et que ta routine ne te fait plus mal.'
+  },
+  {
+    titre: 'Revenir au hip thrust', quand: 'Quand ton dos est prêt · environ 2 à 4 semaines',
+    texte: `<p>Le hip thrust n'est pas interdit : il revient, mais par paliers. Chaque palier se valide par l'absence de douleur <strong>pendant</strong> l'exercice <strong>et le lendemain matin</strong>.</p>
+      <div class="paliers">
+        <div class="palier"><b>1</b><p><strong>Le test.</strong> Pont fessier au sol au poids du corps, bassin basculé vers l'arrière, 3 × 15. Aucune douleur pendant ni le lendemain : palier validé.</p></div>
+        <div class="palier"><b>2</b><p><strong>La reprise.</strong> Hip thrust à 40-50 % de ton ancienne charge, de préférence à la machine. Côtes basses, menton rentré, tu t'arrêtes en haut quand la hanche est alignée, sans cambrer. 2 semaines à cette charge, puis +5 à 10 % par semaine.</p></div>
+        <div class="palier"><b>3</b><p><strong>Le RDL.</strong> Soulevé de terre avec kettlebell → RDL aux haltères en descendant jusqu'aux genoux → RDL en amplitude complète. Un palier de plus seulement si le précédent est indolore depuis une semaine.</p></div>
+      </div>`,
+    cases: ['Palier 1 validé : pont fessier au sol sans douleur', 'Palier 2 : hip thrust à 40-50 % pendant 2 semaines', 'Palier 2 : je remonte de 5 à 10 % par semaine', 'Palier 3 : RDL repris progressivement'],
+    cle: '<strong>Si une douleur revient</strong> : tu redescends d\'un palier pendant une semaine, sans culpabiliser. Ce n\'est pas un échec, c\'est la méthode.'
+  },
+  {
+    titre: 'Progresser en autonomie', quand: 'En continu',
+    texte: `<ul class="liste">
+        <li><strong>La double progression :</strong> tu restes sur une charge tant que tu n'as pas fait le haut de la fourchette sur toutes les séries. Quand c'est fait, proprement, tu ajoutes 1 à 2,5 kg.</li>
+        <li><strong>Note tes charges</strong> à chaque séance : sans carnet, pas de surcharge progressive.</li>
+        <li><strong>Une semaine plus légère toutes les 6 à 8 semaines :</strong> mêmes exercices, mêmes charges, moitié moins de séries. Tu repars plus forte.</li>
+        <li><strong>Garde la priorité fessiers :</strong> 3 séances bas du corps, 2 haut du corps. Le quadriceps reste en léger et en haute répétition.</li>
+      </ul>`,
+    cases: ['Je note mes charges à chaque séance', 'Je cale ma semaine légère dans 6 à 8 semaines', 'Je filme une série par mois pour vérifier ma technique'],
+    cle: '<strong>Le bon repère :</strong> si tes charges montent d\'un mois sur l\'autre avec une technique propre, tu progresses.'
+  },
+  {
+    titre: 'Ton assiette en autonomie', quand: 'En continu',
+    texte: `<ul class="liste">
+        <li><strong>Ton plan alimentaire actuel reste ta base.</strong> Tu ne repars pas de zéro avec une nouvelle diète.</li>
+        <li><strong>Des protéines à chaque repas :</strong> tofu, tempeh, seitan, légumineuses, protéine végétale en poudre.</li>
+        <li><strong>Des glucides autour des séances</strong> pour garder la force et le volume.</li>
+        <li><strong>Pour ajuster</strong>, regarde ton point du mois. Tour de taille qui monte deux mois de suite : retire 20 à 30 g de glucides par jour. Énergie et charges qui baissent : rajoute 20 à 30 g autour des séances.</li>
+        <li><strong>Un seul changement à la fois</strong>, puis tu attends 2 semaines avant de juger.</li>
+      </ul>`,
+    cases: ['Je garde mon plan alimentaire comme base', 'J\'ai des protéines à chaque repas', 'Je fais un seul ajustement à la fois'],
+    cle: '<strong>Ton objectif n\'est pas de maigrir</strong> : un poids stable avec une taille stable et des charges qui montent, c\'est une réussite.'
+  },
+  {
+    titre: 'Ton rituel de suivi', quand: 'Chaque semaine et chaque mois',
+    texte: `<ul class="liste">
+        <li><strong>Chaque semaine :</strong> pèse-toi 3 matins à jeun et ne regarde que la moyenne.</li>
+        <li><strong>Toutes les 4 semaines :</strong> photos face, profil, dos, même lumière et même cadrage que pendant le coaching, et tour de taille, hanches et cuisse.</li>
+        <li><strong>Une fois par mois :</strong> remplis « Mon point du mois » juste en dessous.</li>
+      </ul>`,
+    cases: ['Je me pèse 3 matins par semaine', 'J\'ai noté la date de mes prochaines photos', 'J\'ai rempli mon premier point du mois'],
+    cle: '<strong>Ne juge jamais sur une pesée isolée :</strong> eau, cycle, sel et stress font bouger la balance d\'un jour à l\'autre.'
+  }
+];
+
+function dessinerEtapes() {
+  const etat = lire();
+  const coches = etat.coches || {};
+  const ouvertes = etat.ouvertes || { 0: true };
+  $('#etapes').innerHTML = ETAPES.map((e, i) => {
+    const finie = e.cases.every((_, k) => coches[`${i}-${k}`]);
+    return `<article class="etape${finie ? ' finie' : ''}" data-ouverte="${!!ouvertes[i]}">
+      <button type="button" class="tete-etape" data-etape="${i}" aria-expanded="${!!ouvertes[i]}" aria-controls="corps-${i}">
+        <span class="num">${finie ? '✓' : i + 1}</span>
+        <span class="titre-etape"><strong>${e.titre}</strong><span>${e.quand}</span></span>
+        <span class="fleche" aria-hidden="true">⌄</span>
+      </button>
+      <div class="corps" id="corps-${i}">${e.texte}
+        <div class="cases">${e.cases.map((c, k) => `<label><input type="checkbox" data-case="${i}-${k}" ${coches[`${i}-${k}`] ? 'checked' : ''}><span>${c}</span></label>`).join('')}</div>
+        <p class="cle">${e.cle}</p>
+      </div></article>`;
+  }).join('');
+  majAnneau();
+}
+
+function majAnneau() {
+  const coches = lire().coches || {};
+  const total = ETAPES.reduce((n, e) => n + e.cases.length, 0);
+  const faits = Object.values(coches).filter(Boolean).length;
+  const pct = Math.round((faits / total) * 100);
+  $('#arc-onb').style.strokeDashoffset = String(226.2 * (1 - pct / 100));
+  $('#pct-onb').textContent = pct + ' %';
+  const premiere = ETAPES.findIndex((e, i) => !e.cases.every((_, k) => coches[`${i}-${k}`]));
+  $('#texte-onb').textContent = premiere === -1 ? 'Tout est coché : tu as toutes les clés pour continuer seule. Bravo 💜'
+    : premiere === 0 ? 'Commence par l\'étape 1 : on protège ton dos avant tout.'
+    : `Étape en cours : ${ETAPES[premiere].titre.toLowerCase()}.`;
+}
+
+$('#etapes').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-etape]');
+  if (!b) return;
+  const i = b.dataset.etape;
+  const ouvertes = lire().ouvertes || { 0: true };
+  ouvertes[i] = !ouvertes[i];
+  ecrire({ ouvertes });
+  const art = b.closest('.etape');
+  art.dataset.ouverte = String(!!ouvertes[i]);
+  b.setAttribute('aria-expanded', String(!!ouvertes[i]));
+});
+$('#etapes').addEventListener('change', (ev) => {
+  const c = ev.target.closest('[data-case]');
+  if (!c) return;
+  const coches = lire().coches || {};
+  coches[c.dataset.case] = c.checked;
+  ecrire({ coches });
+  const i = Number(c.dataset.case.split('-')[0]);
+  const art = c.closest('.etape');
+  const finie = ETAPES[i].cases.every((_, k) => coches[`${i}-${k}`]);
+  art.classList.toggle('finie', finie);
+  art.querySelector('.num').textContent = finie ? '✓' : String(i + 1);
+  majAnneau();
+});
+dessinerEtapes();
+
+/* ═════════════════ 4. Mon point du mois ═════════════════ */
+const form = $('#point-mois-form');
+form.date.value = new Date().toISOString().slice(0, 10);
+
+function conseil(points) {
+  if (!points.length) return '';
+  const dernier = points.at(-1), avant = points.at(-2);
+  const msgs = [];
+  if (valide(dernier.dos) && Number(dernier.dos) > 3) msgs.push('🔴 Ton dos est au-dessus de 3/10 : reviens à la version « dos protégé » et à ta routine matin et soir. Si ça ne s\'améliore pas en 2 à 3 semaines, consulte et préviens-moi.');
+  else if (valide(dernier.dos) && Number(dernier.dos) > 0) msgs.push('🟠 Une petite gêne au dos : reste au palier où tu es, sans monter la charge ce mois-ci.');
+  if (avant && valide(dernier.taille) && valide(avant.taille)) {
+    const dt = dernier.taille - avant.taille;
+    if (dt >= 1) msgs.push(`Ton tour de taille a pris ${nb(dt)} cm en un mois. Si ça se confirme le mois prochain, retire 20 à 30 g de glucides par jour.`);
+    else if (dt <= -1) msgs.push(`Ton tour de taille a baissé de ${nb(Math.abs(dt))} cm : continue comme ça.`);
+    else msgs.push('Ton tour de taille est stable : avec des charges qui montent, c\'est de la recomposition. Continue.');
+  }
+  if (avant && valide(dernier.poids) && valide(avant.poids)) {
+    const dp = dernier.poids - avant.poids;
+    if (Math.abs(dp) >= 1) msgs.push(`Ton poids moyen a bougé de ${signe(dp)} kg en un mois : regarde-le avec ton tour de taille et tes photos avant de changer quoi que ce soit.`);
+  }
+  if (!avant) msgs.push('Premier point enregistré 💜 Le prochain, dans 4 semaines, te montrera ta tendance.');
+  return `<div class="carte" style="background:rgba(14,4,32,.45)">${msgs.map((m) => `<p>${m}</p>`).join('')}</div>`;
+}
+
+function dessinerPoints() {
+  const points = (lire().points || []).sort((a, b) => a.date.localeCompare(b.date));
+  $('#conseil-mois').innerHTML = conseil(points);
+  $('#historique').innerHTML = [...points].reverse().map((p) => `
+    <div class="ligne"><strong>${dateFr(p.date)}</strong>
+      <span>${[valide(p.poids) ? nb(p.poids) + ' kg' : '', valide(p.taille) ? 'taille ' + nb(p.taille) + ' cm' : '', valide(p.dos) ? 'dos ' + p.dos + '/10' : '', p.note ? esc(p.note) : ''].filter(Boolean).join(' · ')}</span>
+      <button type="button" data-suppr="${esc(p.id)}" aria-label="Supprimer le point du ${dateFr(p.date)}">✕</button></div>`).join('');
+}
+form.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const f = new FormData(form);
+  const point = { id: Date.now().toString(36), date: f.get('date') };
+  for (const k of ['poids', 'taille', 'dos']) if (f.get(k) !== '') point[k] = Number(f.get(k));
+  if (f.get('note')) point.note = String(f.get('note')).trim();
+  ecrire({ points: [...(lire().points || []), point] });
+  form.reset(); form.date.value = new Date().toISOString().slice(0, 10);
+  dessinerPoints();
+});
+$('#historique').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-suppr]');
+  if (!b) return;
+  ecrire({ points: (lire().points || []).filter((p) => p.id !== b.dataset.suppr) });
+  dessinerPoints();
+});
+dessinerPoints();
+
+/* ═════════════════ 5. Sommaire actif et apparitions ═════════════════ */
+const liens = [...document.querySelectorAll('.sommaire a')];
+const sections = liens.map((a) => $(a.getAttribute('href')));
+const obs = new IntersectionObserver((entrees) => {
+  entrees.forEach((e) => { if (e.isIntersecting) e.target.classList.add('vu'); });
+  const visible = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).at(-1);
+  liens.forEach((a) => a.classList.toggle('actif', visible && a.getAttribute('href') === '#' + visible.id));
+}, { threshold: [0, 0.15] });
+document.querySelectorAll('.apparait').forEach((el) => obs.observe(el));
+addEventListener('scroll', () => {
+  const visible = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).at(-1);
+  liens.forEach((a) => a.classList.toggle('actif', !!visible && a.getAttribute('href') === '#' + visible.id));
+}, { passive: true });
+</script>
+</body>
+</html>

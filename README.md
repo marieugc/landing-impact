@@ -109,6 +109,19 @@ Tout reste enregistré sur son téléphone tant qu'elle n'a pas envoyé. Si l'en
   → liste des bilans reçus, photos et vidéos, réponses, grille de lecture de chaque test, bouton « Copier le lien » pour une nouvelle élève.
 - Les tests (textes, consignes, repères, ce que tu observes) se modifient en haut du `<script>` (`TESTS`).
 
+## Bilan de fin de coaching d'Audrey 💜
+
+Bilan interactif de fin de suivi d'Audrey (pas la compétitrice, entrée le 21 juin 2026), dans
+[`bilans/audrey-fin-coaching/index.html`](bilans/audrey-fin-coaching/index.html) : son point de départ (appel du 18 juin),
+sa progression **chargée en direct depuis l'app** (poids, mensurations, ressenti, charges, comparateur photo avant / après),
+la frise du coaching, le point sur sa contracture (feu vert / orange / rouge, lien vers la routine dos)
+et un onboarding en 5 étapes pour continuer seule (dos protégé, retour au hip thrust par paliers, progression,
+nutrition végane, rituel de suivi) avec cases à cocher et « Mon point du mois » enregistrés sur son téléphone.
+
+- Lien élève : `https://marieugc.github.io/landing-impact/bilans/audrey-fin-coaching/`
+  (Audrey se connecte avec les identifiants de son app ; avec ton compte coach, tu vois ses chiffres aussi).
+- Aperçu avec des données d'exemple : ajoute `?demo` à la fin du lien.
+
 ## Routine dos douce 🌙💜
 
 Routine de mobilité douce (6 exercices, 5-6 min, matin et soir) pour les élèves qui ont mal au bas du dos,
