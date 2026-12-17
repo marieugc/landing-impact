@@ -74,7 +74,7 @@
   .sommaire a.actif { background: var(--neon); border-color: var(--neon); color: #16052b; font-weight: 700; }
 
   /* ---------- Cartes génériques ---------- */
-  .carte { background: linear-gradient(180deg, var(--carte-2), var(--carte)); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 22px; display: grid; gap: 12px; }
+  .carte { background: linear-gradient(180deg, var(--carte-2), var(--carte)); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 22px; display: grid; gap: 12px; align-content: start; }
   .grille-2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
   .grille-3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
   .liste { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
@@ -83,7 +83,7 @@
   .liste strong { color: var(--texte); }
   .citation { margin: 0; padding: 16px 18px; border-left: 3px solid var(--neon); background: rgba(180, 92, 255, .08); border-radius: 0 14px 14px 0; font-family: var(--titre); font-style: italic; font-size: 18px; color: var(--texte); }
   .citation + .citation { margin-top: 10px; }
-  .pastille { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(180, 92, 255, .16); color: var(--neon-clair); }
+  .pastille { justify-self: start; display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(180, 92, 255, .16); color: var(--neon-clair); }
 
   /* ---------- Progression en direct ---------- */
   .connexion { max-width: 460px; }
@@ -331,7 +331,7 @@
     <header>
       <div class="surtitre">2 · Ta progression</div>
       <h2>Ce qui a <em>changé</em></h2>
-      <p class="chapeau">D'abord ce que montrent tes photos, puis les chiffres de tes bilans hebdomadaires et de ton carnet de charges dans l'app Booty Flow.</p>
+      <p class="chapeau">D'abord ce que montrent tes photos, puis ta progression en charges, tirée de ton carnet de charges dans l'app Booty Flow.</p>
     </header>
     <div class="avap">
       <figure class="photo-annotee" style="margin:0">
@@ -364,7 +364,7 @@
     </div>
 
     <div id="donnees" aria-live="polite">
-      <p class="petit">Chargement de tes bilans…</p>
+      <p class="petit">Chargement de tes charges…</p>
     </div>
   </section>
 
@@ -373,7 +373,7 @@
     <header>
       <div class="surtitre">3 · Ton coaching</div>
       <h2>Ce qu'on a <em>construit ensemble</em></h2>
-      <p class="chapeau">Six mois, ce n'est pas seulement un programme : c'est une méthode que tu gardes. Voici les grandes étapes, puis ce que tu sais faire aujourd'hui.</p>
+      <p class="chapeau">Six mois, ce n'est pas seulement un programme : c'est une méthode que tu gardes. Voici les grandes étapes.</p>
     </header>
 
     <ol class="frise">
@@ -408,49 +408,6 @@
         <p>Tu repars avec un programme adapté, ta routine dos et le plan de reprise détaillé plus bas.</p>
       </li>
     </ol>
-
-    <div>
-      <h3 style="margin-bottom:12px">Ce que tu sais faire aujourd'hui</h3>
-      <details class="acc">
-        <summary>La charge fait le galbe, pas la répétition</summary>
-        <div class="contenu">
-          <p>Le volume vient de la tension mécanique et de la surcharge progressive. C'est pour ça que 30 minutes par jour avec 8 kg te faisaient progresser en endurance, pas en volume.</p>
-          <p>Ta règle : quand tu fais le haut de la fourchette de répétitions sur toutes tes séries, proprement, tu augmentes la charge.</p>
-        </div>
-      </details>
-      <details class="acc">
-        <summary>Le gras part plus vite que le muscle ne se construit</summary>
-        <div class="contenu">
-          <p>Tu l'as vu sur tes photos : le gras est parti, la peau s'est améliorée, mais la masse du fessier prend son temps. C'est normal, même avec un entraînement pensé pour l'hypertrophie.</p>
-          <p>Ce qui fait la différence, ce n'est pas une séance parfaite : c'est un volume d'entraînement élevé sur le fessier, maintenu pendant des mois, avec des charges qui montent un peu, encore et encore.</p>
-        </div>
-      </details>
-      <details class="acc">
-        <summary>Choisir les bons exercices pour les fessiers</summary>
-        <div class="contenu">
-          <p>Le squat travaille tout le bas du corps, il ne cible pas les fessiers. Pour eux : fentes bulgares focus fessier, kickback, abduction, presse pieds hauts et écartés, puis le hip thrust quand ton dos sera prêt.</p>
-          <p>C'est ce qui permet de développer les fessiers sans grossir les cuisses, ton objectif de départ.</p>
-        </div>
-      </details>
-      <details class="acc">
-        <summary>Une technique propre avant la charge</summary>
-        <div class="contenu">
-          <p>Côtes basses, ventre gainé, jamais de cambrure en fin de mouvement. La contracture de novembre nous l'a rappelé : la charge ne passe qu'après le placement.</p>
-        </div>
-      </details>
-      <details class="acc">
-        <summary>Manger végan et construire du muscle</summary>
-        <div class="contenu">
-          <p>Des protéines à chaque repas, des glucides placés autour des séances, des quantités précises plutôt que « au feeling ». Ton plan alimentaire reste ta base : c'est lui que tu ajustes, pas une nouvelle diète trouvée ailleurs.</p>
-        </div>
-      </details>
-      <details class="acc">
-        <summary>Écouter ton corps et le dire</summary>
-        <div class="contenu">
-          <p>Tu as signalé ta douleur au dos rapidement, et c'est ce qui a permis de réagir avant que ça ne s'installe. Garde ce réflexe : une gêne se gère, une gêne ignorée s'aggrave.</p>
-        </div>
-      </details>
-    </div>
   </section>
 
   <!-- ============ 4. DOS ============ -->
@@ -603,7 +560,7 @@ async function demarrer() {
     if (!data.session) return formulaireConnexion();
     await chargerEtAfficher();
   } catch (e) {
-    zone.innerHTML = `<p class="erreur">Impossible de charger tes bilans pour le moment (${esc(e.message)}). Vérifie ta connexion et recharge la page.</p>`;
+    zone.innerHTML = `<p class="erreur">Impossible de charger tes charges pour le moment (${esc(e.message)}). Vérifie ta connexion et recharge la page.</p>`;
   }
 }
 
@@ -611,8 +568,8 @@ function formulaireConnexion(message = '') {
   zone.innerHTML = `
     <div class="carte connexion">
       <span class="pastille">Accès privé</span>
-      <h3>Connecte-toi pour voir tes chiffres</h3>
-      <p class="petit" style="color:var(--texte-doux)">Avec la même adresse et le même mot de passe que ton app Booty Flow. Tes bilans restent privés : toi seule et ta coach pouvez les voir.</p>
+      <h3>Connecte-toi pour voir tes charges</h3>
+      <p class="petit" style="color:var(--texte-doux)">Avec la même adresse et le même mot de passe que ton app Booty Flow. Tes données restent privées : toi seule et ta coach pouvez les voir.</p>
       <form id="form-connexion">
         <label class="champ">Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
         <label class="champ">Mot de passe<input type="password" name="mdp" autocomplete="current-password" required></label>
@@ -632,7 +589,7 @@ function formulaireConnexion(message = '') {
 }
 
 async function chargerEtAfficher(eleveChoisie) {
-  zone.innerHTML = '<p class="petit">Chargement de tes bilans…</p>';
+  zone.innerHTML = '<p class="petit">Chargement de tes charges…</p>';
   const c = await client();
   const { data: { user } } = await c.auth.getUser();
   const { data: estCoach } = await c.rpc('est_coach');
@@ -650,126 +607,45 @@ async function chargerEtAfficher(eleveChoisie) {
   } else {
     eleve = { id: user.id };
   }
-  const [bilans, charges] = await Promise.all([
-    c.from('bilans').select('*').eq('eleve_id', eleve.id).order('date'),
-    c.from('charges').select('*').eq('eleve_id', eleve.id).order('date')
-  ]);
-  if (bilans.error) throw bilans.error;
+  const charges = await c.from('charges').select('*').eq('eleve_id', eleve.id).order('date');
   if (charges.error) throw charges.error;
-  afficher({ bilans: bilans.data || [], charges: charges.data || [], coach: !!estCoach, eleve }, false);
+  afficher({ charges: charges.data || [], coach: !!estCoach, eleve }, false);
 }
 
-async function urlPhoto(chemin) {
-  if (!chemin) return null;
-  if (/^(https?:|data:|blob:)/.test(chemin)) return chemin;
-  const { data } = await (await client()).storage.from('medias').createSignedUrl(chemin, 3600);
-  return data?.signedUrl || null;
-}
-
-/* ---------- Rendu ---------- */
-function afficher({ bilans, charges, coach, eleve }, demo) {
-  const pesees = bilans.filter((b) => valide(b.poids)).map((b) => ({ date: b.date, poids: Number(b.poids) }));
+/* ---------- Rendu : uniquement la progression en charges ---------- */
+function afficher({ charges, coach, eleve }, demo) {
   const html = [];
   if (demo) html.push('<p class="bandeau-demo">Aperçu avec des données d\'exemple : ce ne sont pas les vrais chiffres d\'Audrey.</p>');
   if (coach && eleve?._choix?.length > 1) {
     html.push(`<label class="champ" style="max-width:360px">Élève affichée (vue coach)
       <select id="choix-eleve">${eleve._choix.map((e) => `<option value="${e.id}" ${e.id === eleve.id ? 'selected' : ''}>${esc(e.prenom)}${e.competitrice ? ' (compétitrice)' : ''}${e.debut_coaching ? ' · entrée le ' + dateFr(e.debut_coaching) : ''}</option>`).join('')}</select></label>`);
   }
-  if (!bilans.length && !charges.length) {
-    html.push('<div class="carte"><h3>Aucun bilan trouvé</h3><p class="petit">Tes bilans hebdomadaires n\'apparaissent pas sur ce compte. Vérifie que tu es connectée avec l\'adresse de ton app Booty Flow.</p></div>');
+  const prog = progressionCharges(charges).filter((x) => x.gainPct > 0);
+  if (!prog.length) {
+    html.push('<div class="carte"><h3>Ton carnet de charges</h3><p class="petit">Aucune progression de charge trouvée sur ce compte. Vérifie que tu es connectée avec l\'adresse de ton app Booty Flow.</p></div>');
     zone.innerHTML = html.join('');
     brancherChoix();
     return;
   }
-
-  /* Chiffres clés */
-  const tuiles = [];
-  tuiles.push(tuile(String(bilans.length), 'bilans envoyés', `du ${dateFr(bilans[0]?.date || DEBUT)} au ${dateFr(bilans.at(-1)?.date || FIN)}`));
-  if (pesees.length >= 2) {
-    const d = pesees.at(-1).poids - pesees[0].poids;
-    tuiles.push(tuile(`${signe(d)} kg`, 'poids', `${nb(pesees[0].poids)} → ${nb(pesees.at(-1).poids)} kg`));
-  }
-  const mesures = [['taille', 'Tour de taille'], ['hanches', 'Hanches / fessiers'], ['cuisse', 'Cuisse']];
-  const deltas = {};
-  for (const [cle, nom] of mesures) {
-    const serie = bilans.filter((b) => valide(b[cle]));
-    if (serie.length >= 2) {
-      deltas[cle] = { debut: Number(serie[0][cle]), fin: Number(serie.at(-1)[cle]), d1: serie[0].date, d2: serie.at(-1).date };
-      deltas[cle].delta = deltas[cle].fin - deltas[cle].debut;
-    }
-  }
-  if (deltas.taille) tuiles.push(tuile(`${signe(deltas.taille.delta)} cm`, 'tour de taille', `${nb(deltas.taille.debut)} → ${nb(deltas.taille.fin)} cm`));
-  const prog = progressionCharges(charges);
-  if (prog.length) {
-    const meilleur = prog[0];
-    tuiles.push(tuile(`+${nb(meilleur.gainPct, 0)} %`, 'meilleure progression', `${esc(meilleur.exercice)} : ${nb(meilleur.premier)} → ${nb(meilleur.max)} kg`));
-  }
-  html.push(`<div class="chiffres">${tuiles.join('')}</div>`);
-
-  /* Lecture */
-  const lecture = lectureCoach(pesees, deltas);
-  if (lecture) html.push(`<div class="carte"><span class="pastille">Ma lecture</span>${lecture}</div>`);
-
-  /* Courbe de poids */
-  if (pesees.length >= 2) {
-    html.push(`<div class="carte"><h3>Ton poids semaine après semaine</h3>
-      <p class="petit">Touche la courbe pour voir chaque pesée.</p>
-      ${courbe(pesees)}
-      <p class="infobulle" id="info-courbe">&nbsp;</p></div>`);
-  }
-
-  /* Mensurations */
-  const lignes = mesures.filter(([cle]) => deltas[cle]).map(([cle, nom]) => {
-    const d = deltas[cle].delta;
-    return `<tr><td>${nom}</td><td>${nb(deltas[cle].debut)} cm</td><td>${nb(deltas[cle].fin)} cm</td><td class="${d === 0 ? '' : (cle === 'hanches' ? d > 0 : d < 0) ? 'moins' : 'plus'}">${signe(d)} cm</td></tr>`;
-  });
-  if (lignes.length) {
-    const ref = Object.values(deltas)[0];
-    html.push(`<div class="carte"><h3>Tes mensurations</h3>
-      <table class="mesures"><thead><tr><th>Mesure</th><th>${dateFr(ref.d1)}</th><th>${dateFr(ref.d2)}</th><th>Écart</th></tr></thead><tbody>${lignes.join('')}</tbody></table>
-      <p class="petit">Pour la suite, le repère à suivre : un tour de hanches qui monte petit à petit pendant que la taille reste stable.</p></div>`);
-  }
-
-  /* Ressenti */
-  const etat = comparerEtat(bilans);
-  if (etat) html.push(etat);
-
-  /* Charges */
-  if (prog.length) {
-    html.push(`<div class="carte"><h3>Tes charges</h3>
-      <p class="petit">Ta première charge notée et ta meilleure, exercice par exercice. Souviens-toi de tes haltères de 8 kg en juin.</p>
-      <div class="charges">${prog.slice(0, 8).map((p) => `
-        <div class="charge"><span class="nom">${esc(p.exercice)}</span><span class="gain">${p.gainPct > 0 ? '+' + nb(p.gainPct, 0) + ' %' : '='}</span>
+  const meilleur = prog[0];
+  html.push(`<div class="chiffres">
+    ${tuile(String(prog.length), prog.length > 1 ? 'exercices en progression' : 'exercice en progression', 'ta première charge notée comparée à ta meilleure')}
+    ${tuile(`+${nb(meilleur.gainPct, 0)} %`, 'meilleure progression', `${esc(meilleur.exercice)} : ${nb(meilleur.premier)} → ${nb(meilleur.max)} kg`)}
+  </div>`);
+  html.push(`<div class="carte"><h3>Tes charges, exercice par exercice</h3>
+    <p class="petit">En juin, tu t'entraînais avec des haltères de 8 kg. Voici ta première charge notée et ta meilleure.</p>
+    <div class="legende"><span><i style="background:rgba(194,178,222,.45)"></i>Première charge</span><span><i style="background:#B45CFF"></i>Meilleure charge</span></div>
+    <div class="charges">${prog.slice(0, 12).map((p) => `
+      <div class="charge"><span class="nom">${esc(p.exercice)}</span><span class="gain">+${nb(p.gainPct, 0)} %</span>
+        <div class="barre" style="grid-column:1/-1"><div class="piste"><span class="avant" style="width:${(p.premier / p.max) * 100}%"></span><span class="apres" style="width:100%"></span></div></div>
         <span class="de">${nb(p.premier)} kg le ${dateFr(p.d1)} → ${nb(p.max)} kg le ${dateFr(p.d2)}</span></div>`).join('')}</div></div>`);
-  }
-
-  /* Photos */
-  const avecPhotos = bilans.filter((b) => b.photo_face || b.photo_profil || b.photo_dos);
-  if (avecPhotos.length >= 2) {
-    html.push(`<div class="carte" id="carte-photos"><h3>Tes photos de bilan</h3>
-      <p class="petit">Choisis l'angle, puis fais glisser le curseur : à gauche ta première photo, à droite la plus récente.</p>
-      <div class="onglets" role="group" aria-label="Angle de la photo">
-        <button type="button" data-angle="face" aria-pressed="true">Face</button>
-        <button type="button" data-angle="profil" aria-pressed="false">Profil</button>
-        <button type="button" data-angle="dos" aria-pressed="false">Dos</button>
-      </div>
-      <div class="comparateur" id="comparateur"><p class="petit" style="padding:20px">Chargement des photos…</p></div>
-      <p class="petit">Les photos ne sont pas toujours prises avec le même cadrage ni la même lumière : regarde les formes et les proportions.</p></div>`);
-  }
-
   zone.innerHTML = html.join('');
   brancherChoix();
-  brancherCourbe(pesees);
-  if (avecPhotos.length >= 2) brancherPhotos(avecPhotos, demo);
 
   /* Phrase personnalisée dans le mot de la coach */
-  const p = $('#phrase-donnees');
-  const morceaux = [`${bilans.length} bilans envoyés`];
-  if (prog.length) morceaux.push(`des charges en hausse sur ${prog.filter((x) => x.gainPct > 0).length} exercices`);
-  if (deltas.hanches && deltas.hanches.delta > 0) morceaux.push(`${signe(deltas.hanches.delta)} cm de tour de hanches`);
-  if (deltas.taille && deltas.taille.delta < 0) morceaux.push(`${signe(deltas.taille.delta)} cm de tour de taille`);
-  p.textContent = `Les chiffres le montrent : ${morceaux.join(', ')}. C'est le résultat de ta régularité.`;
-  p.hidden = false;
+  const phrase = $('#phrase-donnees');
+  phrase.textContent = `Tes charges le montrent : tu as progressé sur ${prog.length} exercice${prog.length > 1 ? 's' : ''}, jusqu'à +${nb(meilleur.gainPct, 0)} % sur ${meilleur.exercice}. C'est le résultat de ta régularité.`;
+  phrase.hidden = false;
 }
 
 function brancherChoix() {
@@ -779,41 +655,6 @@ function brancherChoix() {
 
 function tuile(valeur, libelle, detail) {
   return `<div class="chiffre"><span class="valeur">${valeur}</span><span class="libelle">${libelle}</span><span class="detail">${detail}</span></div>`;
-}
-
-function lectureCoach(pesees, deltas) {
-  const phrases = [];
-  const dp = pesees.length >= 2 ? pesees.at(-1).poids - pesees[0].poids : null;
-  const dt = deltas.taille?.delta;
-  const dh = deltas.hanches?.delta;
-  if (dp !== null) {
-    if (Math.abs(dp) < 1) phrases.push(`Ton poids est resté quasiment stable (${signe(dp)} kg). Pour un objectif de recomposition, c'est un bon signe : on ne cherchait pas à maigrir, mais à changer la forme.`);
-    else if (dp > 0) phrases.push(`Ton poids a augmenté de ${nb(dp)} kg. Avec de vraies charges et un plan alimentaire qui nourrit le muscle, c'est cohérent : ${dt !== undefined && dt <= 0.5 ? 'ton tour de taille, lui, n\'a pas suivi, ce qui est bon signe.' : 'regarde surtout les photos et le tour de taille pour juger.'}`);
-    else phrases.push(`Tu as perdu ${nb(Math.abs(dp))} kg tout en chargeant plus lourd : tu as gagné en densité sans perdre ce que tu construisais.`);
-  }
-  if (dt !== undefined && dt < 0) phrases.push(`Ton tour de taille a baissé de ${nb(Math.abs(dt))} cm : ton ventre, l'un de tes objectifs de départ, s'est affiné.`);
-  if (dh !== undefined && dh > 0) phrases.push(`Ton tour de hanches a bougé de ${signe(dh)} cm. Le vrai volume sur le fessier, lui, demande encore du temps : c'est ta priorité pour la suite.`);
-  return phrases.map((t) => `<p>${t}</p>`).join('');
-}
-
-function comparerEtat(bilans) {
-  const champs = [['energie', 'Énergie'], ['sommeil', 'Sommeil'], ['recuperation', 'Récupération'], ['motivation', 'Motivation']];
-  const notes = bilans.filter((b) => champs.some(([c]) => valide(b[c])));
-  if (notes.length < 4) return '';
-  const tiers = Math.max(2, Math.floor(notes.length / 3));
-  const moy = (liste, c) => { const v = liste.map((b) => b[c]).filter(valide).map(Number); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-  const debut = notes.slice(0, tiers), fin = notes.slice(-tiers);
-  const barres = champs.map(([c, nom]) => {
-    const a = moy(debut, c), b = moy(fin, c);
-    if (a === null || b === null) return '';
-    return `<div class="barre"><div class="tete"><span>${nom}</span><span>${nb(a)} → <strong>${nb(b)}</strong> / 10</span></div>
-      <div class="piste"><span class="avant" style="width:${a * 10}%"></span><span class="apres" style="width:${b * 10}%"></span></div></div>`;
-  }).join('');
-  if (!barres) return '';
-  return `<div class="carte"><h3>Ton ressenti de la semaine</h3>
-    <p class="petit">Moyenne de tes ${tiers} premiers bilans comparée à tes ${tiers} derniers.</p>
-    <div class="legende"><span><i style="background:rgba(194,178,222,.45)"></i>Début du coaching</span><span><i style="background:#B45CFF"></i>Fin du coaching</span></div>
-    <div class="barres">${barres}</div></div>`;
 }
 
 function progressionCharges(charges) {
@@ -836,96 +677,11 @@ function progressionCharges(charges) {
   return res.sort((a, b) => b.gainPct - a.gainPct);
 }
 
-/* Courbe de poids (SVG) */
-function courbe(pesees) {
-  const L = 640, H = 240, m = { g: 40, d: 14, h: 14, b: 28 };
-  const t0 = Date.parse(pesees[0].date), t1 = Date.parse(pesees.at(-1).date) || t0 + 1;
-  const vals = pesees.map((p) => p.poids);
-  const min = Math.floor(Math.min(...vals) - 0.5), max = Math.ceil(Math.max(...vals) + 0.5);
-  const x = (d) => m.g + ((Date.parse(d) - t0) / Math.max(1, t1 - t0)) * (L - m.g - m.d);
-  const y = (v) => m.h + (1 - (v - min) / Math.max(0.1, max - min)) * (H - m.h - m.b);
-  const pts = pesees.map((p) => [x(p.date), y(p.poids)]);
-  const ligne = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-  const aire = ligne + ` L ${pts.at(-1)[0].toFixed(1)} ${H - m.b} L ${pts[0][0].toFixed(1)} ${H - m.b} Z`;
-  const pas = Math.max(1, Math.ceil((max - min) / 4));
-  let grille = '';
-  for (let v = min; v <= max; v += pas) grille += `<line x1="${m.g}" x2="${L - m.d}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(180,92,255,.14)"/><text x="${m.g - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
-  const mois = [];
-  const d = new Date(pesees[0].date + 'T12:00:00'); d.setDate(1); d.setMonth(d.getMonth() + 1);
-  while (d.getTime() <= t1) { mois.push(d.toISOString().slice(0, 10)); d.setMonth(d.getMonth() + 1); }
-  const etiquettes = mois.map((j) => `<text x="${x(j)}" y="${H - 8}" text-anchor="middle">${new Date(j + 'T12:00:00').toLocaleDateString('fr-FR', { month: 'short' })}</text>`).join('');
-  return `<svg class="graphique" id="courbe" viewBox="0 0 ${L} ${H}" role="img" aria-label="Courbe de poids de ${nb(pesees[0].poids)} à ${nb(pesees.at(-1).poids)} kilos">
-    <defs><linearGradient id="deg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B45CFF" stop-opacity=".35"/><stop offset="1" stop-color="#B45CFF" stop-opacity="0"/></linearGradient></defs>
-    ${grille}${etiquettes}
-    <path d="${aire}" fill="url(#deg)"/>
-    <path d="${ligne}" fill="none" stroke="#B45CFF" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(180,92,255,.7))"/>
-    ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === 0 || i === pts.length - 1 ? 5 : 3}" fill="${i === 0 || i === pts.length - 1 ? '#D8A8FF' : '#B45CFF'}"/>`).join('')}
-    <line id="repere" x1="0" x2="0" y1="${m.h}" y2="${H - m.b}" stroke="#D8A8FF" stroke-dasharray="3 3" opacity="0"/>
-    <circle id="point-actif" r="7" fill="none" stroke="#fff" stroke-width="2" opacity="0"/>
-    <rect x="${m.g}" y="0" width="${L - m.g - m.d}" height="${H}" fill="transparent" id="zone-courbe"/>
-  </svg>`;
-}
-
-function brancherCourbe(pesees) {
-  const svg = $('#courbe');
-  if (!svg) return;
-  const info = $('#info-courbe'), repere = $('#repere'), actif = $('#point-actif');
-  const cercles = [...svg.querySelectorAll('circle')].slice(0, pesees.length);
-  const montrer = (ev) => {
-    const r = svg.getBoundingClientRect();
-    const px = ((ev.clientX - r.left) / r.width) * 640;
-    let i = 0, best = Infinity;
-    cercles.forEach((c, k) => { const dx = Math.abs(Number(c.getAttribute('cx')) - px); if (dx < best) { best = dx; i = k; } });
-    const c = cercles[i];
-    repere.setAttribute('x1', c.getAttribute('cx')); repere.setAttribute('x2', c.getAttribute('cx')); repere.setAttribute('opacity', '1');
-    actif.setAttribute('cx', c.getAttribute('cx')); actif.setAttribute('cy', c.getAttribute('cy')); actif.setAttribute('opacity', '1');
-    const ecart = pesees[i].poids - pesees[0].poids;
-    info.innerHTML = `<strong>${dateFr(pesees[i].date, true)}</strong> · ${nb(pesees[i].poids)} kg${i ? ` (${signe(ecart)} kg depuis le départ)` : ' (départ)'}`;
-  };
-  svg.addEventListener('pointermove', montrer);
-  svg.addEventListener('pointerdown', montrer);
-}
-
-async function brancherPhotos(liste, demo) {
-  const carte = $('#carte-photos'), boite = $('#comparateur');
-  const premiere = (angle) => liste.find((b) => b['photo_' + angle]);
-  const derniere = (angle) => [...liste].reverse().find((b) => b['photo_' + angle]);
-  const montrer = async (angle) => {
-    carte.querySelectorAll('[data-angle]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.angle === angle)));
-    const a = premiere(angle), b = derniere(angle);
-    if (!a || !b || a === b) { boite.innerHTML = '<p class="petit" style="padding:20px">Pas assez de photos sous cet angle.</p>'; return; }
-    const [ua, ub] = demo ? [a['photo_' + angle], b['photo_' + angle]] : await Promise.all([urlPhoto(a['photo_' + angle]), urlPhoto(b['photo_' + angle])]);
-    boite.innerHTML = `<img src="${esc(ua)}" alt="Photo ${angle} du ${dateFr(a.date, true)}">
-      <img class="apres-img" src="${esc(ub)}" alt="Photo ${angle} du ${dateFr(b.date, true)}">
-      <span class="poignee"></span>
-      <span class="etiquette" style="left:10px">${dateFr(a.date)}${valide(a.poids) ? ' · ' + nb(a.poids) + ' kg' : ''}</span>
-      <span class="etiquette" style="right:10px">${dateFr(b.date)}${valide(b.poids) ? ' · ' + nb(b.poids) + ' kg' : ''}</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Glisser pour comparer avant et après">`;
-    const curseur = boite.querySelector('input');
-    curseur.addEventListener('input', () => boite.style.setProperty('--coupe', curseur.value + '%'));
-    boite.style.setProperty('--coupe', '50%');
-  };
-  carte.querySelectorAll('[data-angle]').forEach((b) => b.addEventListener('click', () => montrer(b.dataset.angle)));
-  const angleDispo = ['face', 'profil', 'dos'].find((a) => premiere(a) && premiere(a) !== derniere(a)) || 'face';
-  montrer(angleDispo);
-}
-
 /* Données d'exemple (?demo uniquement) */
 function donneesDemo() {
-  const bilans = [];
-  const photo = (teinte, txt) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="${teinte}"/><text x="150" y="200" font-size="28" fill="#fff" text-anchor="middle" font-family="sans-serif">${txt}</text></svg>`);
-  for (let s = 0; s < 26; s++) {
-    const d = new Date(DEBUT + 'T12:00:00'); d.setDate(d.getDate() + s * 7);
-    bilans.push({
-      date: d.toISOString().slice(0, 10), poids: +(61 + Math.sin(s / 3) * 0.4 + s * 0.04).toFixed(1),
-      taille: s % 4 === 0 ? +(72 - s * 0.08).toFixed(1) : null, hanches: s % 4 === 0 ? +(96 + s * 0.1).toFixed(1) : null, cuisse: s % 4 === 0 ? 55 : null,
-      energie: 6 + Math.round(s / 12), sommeil: 6 + (s % 3 ? 1 : 0), recuperation: 5 + Math.round(s / 10), motivation: 8,
-      photo_face: s === 0 || s === 25 ? photo(s ? '#5b2a8f' : '#3a1d5c', s ? 'Exemple · après' : 'Exemple · avant') : null
-    });
-  }
-  const charges = [['Fentes bulgares', 8, 18], ['Presse à cuisses', 40, 110], ['Hip thrust', 20, 70], ['Leg curl assis', 15, 32]]
+  const charges = [['Fentes bulgares', 8, 18], ['Presse à cuisses', 40, 110], ['Kickback poulie', 10, 17.5], ['Leg curl assis', 15, 32]]
     .flatMap(([exercice, a, b]) => [{ exercice, date: '2026-06-24', poids: a }, { exercice, date: '2026-11-20', poids: b }]);
-  return { bilans, charges, coach: false };
+  return { charges, coach: false };
 }
 
 demarrer();
