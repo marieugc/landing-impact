@@ -252,6 +252,12 @@
   .mot { background: radial-gradient(120% 120% at 0% 0%, rgba(180, 92, 255, .25), transparent 60%), var(--carte); border: 1px solid var(--bord); border-radius: 26px; padding: clamp(22px, 5vw, 40px); display: grid; gap: 16px; box-shadow: var(--lueur); }
   .mot p { font-size: 17.5px; color: var(--texte); }
   .mot .signature { font-family: var(--titre); font-style: italic; color: var(--neon-clair); font-size: 20px; }
+  .cadeau { position: relative; overflow: hidden; text-align: center; justify-items: center; display: grid; gap: 16px; padding: clamp(26px, 6vw, 48px); border-radius: 26px; border: 1px solid var(--neon);
+    background: radial-gradient(120% 100% at 50% 0%, rgba(226, 92, 255, .35), transparent 65%), linear-gradient(180deg, var(--carte-2), var(--carte)); box-shadow: var(--lueur); }
+  .cadeau h2 { font-size: clamp(32px, 6vw, 48px); }
+  .cadeau p { max-width: 58ch; font-size: 17.5px; color: var(--texte-doux); }
+  .cadeau p strong { color: var(--texte); }
+  .cadeau::before { content: "🎁"; font-size: 44px; line-height: 1; filter: drop-shadow(0 0 16px rgba(226, 92, 255, .7)); }
   footer { text-align: center; color: var(--texte-pale); font-size: 13px; }
 
   .apparait { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
@@ -272,7 +278,7 @@
     <div class="marque">Booty Flow Coaching</div>
     <div class="surtitre">Bilan de fin de coaching · juin → décembre 2026</div>
     <h1>Audrey, <em>6 mois</em> pour passer du salon à la salle</h1>
-    <p class="chapeau">Tu es arrivée en juin avec une frustration claire : t'entraîner tous les jours sans voir le résultat. Voici ce qu'on a construit ensemble, où tu en es aujourd'hui, et ton plan pour continuer seule, en sécurité pour ton dos.</p>
+    <p class="chapeau">Voici ce qu'on a construit ensemble pendant ces 6 mois, ce qui a changé, et ton plan pour la suite, en sécurité pour ton dos.</p>
     <div class="fiche">
       <span>Départ <strong>21 juin</strong></span>
       <span>Fin <strong>20 décembre</strong></span>
@@ -283,53 +289,18 @@
   </header>
 
   <nav class="sommaire" aria-label="Sommaire">
-    <a href="#depart">Ton départ</a>
     <a href="#progression">Ta progression</a>
     <a href="#coaching">Ton coaching</a>
     <a href="#dos">Ton dos</a>
     <a href="#suite">Ta suite</a>
     <a href="#mot">Le mot de ta coach</a>
+    <a href="#cadeau">Ton cadeau</a>
   </nav>
-
-  <!-- ============ 1. DÉPART ============ -->
-  <section class="bloc apparait" id="depart">
-    <header>
-      <div class="surtitre">1 · Le point de départ</div>
-      <h2>Ce que tu m'as dit <em>en juin</em></h2>
-      <p class="chapeau">Lors de notre premier appel, le 18 juin, tu m'as décrit ta situation avec beaucoup d'honnêteté. C'est le point de comparaison de tout ce bilan.</p>
-    </header>
-    <div>
-      <blockquote class="citation">« Je fais du sport tous les jours et je trouve que je n'ai pas les résultats à la hauteur. »</blockquote>
-      <blockquote class="citation">« J'ai plus progressé l'endurance musculaire que… je n'ai pas eu de volume là où j'aurais voulu. »</blockquote>
-      <blockquote class="citation">« J'aimerais bien avoir des fesses plus rebondies, une silhouette plus athlétique, plus galbée. »</blockquote>
-    </div>
-    <div class="grille-2">
-      <article class="carte">
-        <span class="pastille">Ta situation</span>
-        <ul class="liste">
-          <li>Sport <strong>à la maison</strong>, 30 à 40 minutes le matin, en suivant les programmes d'une application.</li>
-          <li>Du matériel limité : <strong>des haltères de 8 kg</strong>.</li>
-          <li>Une sèche déjà faite seule, <strong>sans voir de dessin musculaire</strong>, puis 2 kg repris en revenant à une alimentation équilibrée.</li>
-          <li>Des essais en salle où tu sentais <strong>surtout les cuisses</strong>, jamais les fessiers.</li>
-          <li>Une alimentation <strong>végane</strong> et un emploi du temps qui change selon les jours.</li>
-        </ul>
-      </article>
-      <article class="carte">
-        <span class="pastille">Tes objectifs</span>
-        <ul class="liste">
-          <li><strong>Des fessiers plus rebondis</strong>, sans grossir les cuisses.</li>
-          <li><strong>Un ventre plus plat</strong>, que tu n'avais jamais réussi à obtenir.</li>
-          <li>Une silhouette <strong>athlétique et harmonieuse</strong>, haut du corps compris.</li>
-          <li>Pas une perte de poids : tu voulais <strong>sculpter</strong>.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
 
   <!-- ============ 2. PROGRESSION (données de l'app) ============ -->
   <section class="bloc apparait" id="progression">
     <header>
-      <div class="surtitre">2 · Ta progression</div>
+      <div class="surtitre">1 · Ta progression</div>
       <h2>Ce qui a <em>changé</em></h2>
       <p class="chapeau">D'abord ce que montrent tes photos, puis ta progression en charges, tirée de ton carnet de charges dans l'app Booty Flow.</p>
     </header>
@@ -371,7 +342,7 @@
   <!-- ============ 3. COACHING ============ -->
   <section class="bloc apparait" id="coaching">
     <header>
-      <div class="surtitre">3 · Ton coaching</div>
+      <div class="surtitre">2 · Ton coaching</div>
       <h2>Ce qu'on a <em>construit ensemble</em></h2>
       <p class="chapeau">Six mois, ce n'est pas seulement un programme : c'est une méthode que tu gardes. Voici les grandes étapes.</p>
     </header>
@@ -404,8 +375,8 @@
       </li>
       <li class="fort">
         <div class="quand">20 décembre</div>
-        <h3>La fin du suivi… et le début de ton autonomie</h3>
-        <p>Tu repars avec un programme adapté, ta routine dos et le plan de reprise détaillé plus bas.</p>
+        <h3>La fin des 6 mois… et la suite ensemble</h3>
+        <p>Tu as un programme adapté, ta routine dos et le plan de reprise détaillé plus bas. Et une surprise t'attend à la fin de ce bilan.</p>
       </li>
     </ol>
   </section>
@@ -413,7 +384,7 @@
   <!-- ============ 4. DOS ============ -->
   <section class="bloc apparait" id="dos">
     <header>
-      <div class="surtitre">4 · Ton dos</div>
+      <div class="surtitre">3 · Ton dos</div>
       <h2>Une contracture, <em>pas une blessure</em></h2>
       <p class="chapeau">Une contracture, c'est un muscle qui se crispe pour protéger la zone. Il n'est pas abîmé : il a besoin de mouvement doux, de temps et de charges qui ne le sollicitent pas. C'est exactement le rôle de ta routine et de ta version « dos protégé ».</p>
     </header>
@@ -452,9 +423,9 @@
   <!-- ============ 5. SUITE / ONBOARDING ============ -->
   <section class="bloc apparait" id="suite">
     <header>
-      <div class="surtitre">5 · Ton onboarding pour la suite</div>
-      <h2>Continuer <em>seule</em>, étape par étape</h2>
-      <p class="chapeau">Le suivi s'arrête, ta progression non. Suis ces étapes dans l'ordre : ouvre-les une à une et coche au fur et à mesure. Tes coches restent enregistrées sur ton téléphone.</p>
+      <div class="surtitre">4 · Ton plan pour la suite</div>
+      <h2>Ta suite, <em>étape par étape</em></h2>
+      <p class="chapeau">Suis ces étapes dans l'ordre : ouvre-les une à une et coche au fur et à mesure. Tes coches restent enregistrées sur ton téléphone.</p>
     </header>
 
     <div class="progression-onb">
@@ -482,31 +453,31 @@
       <div id="conseil-mois"></div>
       <div class="historique" id="historique"></div>
     </div>
-
-    <div class="carte">
-      <span class="pastille">Si tu veux garder un cadre</span>
-      <h3>Tu n'es pas obligée de tout porter seule</h3>
-      <ul class="liste">
-        <li><strong>Une question, un doute, une douleur qui revient :</strong> écris-moi, je te réponds.</li>
-        <li><strong>Booty Flow App :</strong> des programmes de salle, un plan alimentaire qui s'ajuste tout seul à tes pesées, et un bilan chaque mois. Un cadre plus léger qu'un coaching, pour continuer à progresser à ton rythme.</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="bouton" href="https://www.bootyflow.com/app" target="_blank" rel="noopener">Découvrir Booty Flow App</a>
-        <a class="bouton discret" href="../../app/#/chat">Écrire à ma coach</a>
-      </div>
-    </div>
   </section>
 
   <!-- ============ 6. MOT ============ -->
   <section class="bloc apparait" id="mot">
     <div class="mot">
       <div class="surtitre">Le mot de ta coach</div>
-      <p>Audrey, en juin tu t'entraînais tous les jours, avec beaucoup de volonté et peu de retour. Tu as accepté de tout changer : retourner en salle, apprendre les mouvements, charger, suivre un plan précis et envoyer tes bilans chaque semaine. Ce n'était pas rien, avec un emploi du temps qui bouge et une alimentation végane à structurer.</p>
+      <p>Audrey, en juin tu as accepté de tout changer : retourner en salle, apprendre les mouvements, charger, suivre un plan précis et envoyer tes bilans chaque semaine. Ce n'était pas rien, avec un emploi du temps qui bouge et une alimentation végane à structurer.</p>
       <p id="phrase-donnees" hidden></p>
       <p>Regarde ta photo de profil : tu as perdu du gras, ton ventre est enfin plat et ta peau est bien plus lisse. Je vais être honnête avec toi : sur le fessier, la progression est encore très faible, malgré des entraînements conçus pour l'hypertrophie. C'est le muscle qui veut ça. La suite, c'est donc de continuer à t'entraîner en volume sur le fessier, sans lâcher, pendant les mois qui viennent.</p>
       <p>La contracture de novembre ne doit pas effacer tout ce que tu as construit. Ton dos a besoin de quelques semaines de patience, pas d'un arrêt. Suis ta routine, respecte les étapes de reprise, et tu retrouveras ton hip thrust en ayant gardé tous tes acquis.</p>
-      <p>Tu sais maintenant comment on construit un fessier. Je suis fière du chemin parcouru, et ma porte reste ouverte.</p>
+      <p>Je suis fière du chemin parcouru, et je n'ai pas envie de te laisser repartir comme ça.</p>
       <p class="signature">Marie, Booty Flow Coaching</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. CADEAU ============ -->
+  <section class="bloc apparait" id="cadeau">
+    <div class="cadeau">
+      <div class="surtitre">Mon cadeau pour toi</div>
+      <h2>Je t'offre <em>3 mois</em> de coaching</h2>
+      <p>Tu t'es fait mal au dos en plein coaching, et ça ne t'a pas permis de progresser comme tu le méritais. Ce n'est pas juste que ta progression s'arrête là-dessus.</p>
+      <p>Alors je t'offre <strong>3 mois de coaching gratuits</strong>, avec le même suivi : ton programme, tes ajustements, tes bilans et moi sur WhatsApp. Le temps de remettre ton dos d'aplomb, de retrouver ton hip thrust et de construire enfin le volume sur ton fessier.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="bouton" href="../../app/#/chat">Je dis oui à mes 3 mois</a>
+      </div>
     </div>
   </section>
 
@@ -797,7 +768,7 @@ function majAnneau() {
   $('#arc-onb').style.strokeDashoffset = String(226.2 * (1 - pct / 100));
   $('#pct-onb').textContent = pct + ' %';
   const premiere = ETAPES.findIndex((e, i) => !e.cases.every((_, k) => coches[`${i}-${k}`]));
-  $('#texte-onb').textContent = premiere === -1 ? 'Tout est coché : tu as toutes les clés pour continuer seule. Bravo 💜'
+  $('#texte-onb').textContent = premiere === -1 ? 'Tout est coché : tu as toutes les clés pour la suite. Bravo 💜'
     : premiere === 0 ? 'Commence par l\'étape 1 : on protège ton dos avant tout.'
     : `Étape en cours : ${ETAPES[premiere].titre.toLowerCase()}.`;
 }
@@ -884,7 +855,7 @@ const sections = liens.map((a) => $(a.getAttribute('href')));
 const obs = new IntersectionObserver((entrees) => {
   entrees.forEach((e) => { if (e.isIntersecting) e.target.classList.add('vu'); });
   const visible = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).at(-1);
-  liens.forEach((a) => a.classList.toggle('actif', visible && a.getAttribute('href') === '#' + visible.id));
+  liens.forEach((a) => a.classList.toggle('actif', !!visible && a.getAttribute('href') === '#' + visible.id));
 }, { threshold: [0, 0.15] });
 document.querySelectorAll('.apparait').forEach((el) => obs.observe(el));
 addEventListener('scroll', () => {
