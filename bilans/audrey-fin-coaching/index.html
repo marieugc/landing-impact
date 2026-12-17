@@ -141,6 +141,36 @@
   .comparateur .etiquette { position: absolute; bottom: 10px; padding: 4px 10px; border-radius: 99px; background: rgba(14, 4, 32, .78); font-size: 13px; }
   .comparateur input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
 
+  /* ---------- Avant / après annoté ---------- */
+  .avap { display: grid; gap: 18px; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 760px) { .avap { grid-template-columns: minmax(0, 1fr); } }
+  .photo-annotee { position: relative; border-radius: 18px; overflow: hidden; box-shadow: var(--lueur); background: var(--nuit-2); }
+  .photo-annotee img { display: block; width: 100%; height: auto; }
+  .photo-annotee .tag { position: absolute; top: 10px; padding: 4px 12px; border-radius: 99px; background: rgba(14, 4, 32, .8); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .point-photo {
+    position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 2px solid #fff;
+    background: var(--neon); color: #16052b; font-weight: 800; font-size: 15px; display: grid; place-items: center;
+    box-shadow: 0 0 0 6px rgba(180, 92, 255, .3), 0 0 18px rgba(180, 92, 255, .8); animation: pulse 2.4s infinite;
+  }
+  .point-photo[aria-pressed="true"] { background: #fff; animation: none; box-shadow: 0 0 0 6px rgba(255, 255, 255, .35), 0 0 22px #fff; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 11px rgba(180, 92, 255, .12), 0 0 18px rgba(180, 92, 255, .8); } }
+  @media (prefers-reduced-motion: reduce) { .point-photo { animation: none; } }
+  .changements { display: grid; gap: 10px; }
+  .changement { text-align: left; width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--bord); background: var(--carte); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+  .changement .n { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: rgba(180, 92, 255, .2); color: var(--neon-clair); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .changement strong { font-size: 16px; }
+  .changement span:last-child { font-size: 14.5px; color: var(--texte-doux); display: none; }
+  .changement[aria-pressed="true"] { border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon), 0 0 22px rgba(180, 92, 255, .25); }
+  .changement[aria-pressed="true"] .n { background: var(--neon); color: #16052b; }
+  .changement[aria-pressed="true"] span:last-child { display: block; }
+  .temps { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 620px) { .temps { grid-template-columns: minmax(0, 1fr); } }
+  .temps div { padding: 14px; border-radius: 14px; background: rgba(14, 4, 32, .45); border: 1px solid var(--bord); display: grid; gap: 4px; }
+  .temps div.fait { border-color: rgba(91, 227, 165, .45); }
+  .temps b { font-family: var(--titre); font-size: 18px; color: var(--neon-clair); }
+  .temps div.fait b { color: var(--vert); }
+  .temps span { font-size: 14px; color: var(--texte-doux); }
+
   /* ---------- Frise du coaching ---------- */
   .frise { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
   .frise li { position: relative; padding: 0 0 22px 34px; }
@@ -300,9 +330,39 @@
   <section class="bloc apparait" id="progression">
     <header>
       <div class="surtitre">2 · Ta progression</div>
-      <h2>Tes 6 mois <em>en chiffres</em></h2>
-      <p class="chapeau">Ces chiffres viennent directement de tes bilans hebdomadaires et de ton carnet de charges dans l'app Booty Flow : poids, mensurations, ressenti de la semaine, charges et photos.</p>
+      <h2>Ce qui a <em>changé</em></h2>
+      <p class="chapeau">D'abord ce que montrent tes photos, puis les chiffres de tes bilans hebdomadaires et de ton carnet de charges dans l'app Booty Flow.</p>
     </header>
+    <div class="avap">
+      <figure class="photo-annotee" style="margin:0">
+        <img src="avant-apres.webp" width="960" height="1200" alt="Audrey de profil : à gauche au début du coaching en juin, à droite en décembre, ventre plus plat, taille plus fine et peau plus lisse">
+        <span class="tag" style="left:10px">Juin</span>
+        <span class="tag" style="right:10px">Décembre</span>
+        <button type="button" class="point-photo" data-chgt="0" style="left:74%;top:33%" aria-pressed="false" aria-label="Changement 1 : le ventre">1</button>
+        <button type="button" class="point-photo" data-chgt="1" style="left:91%;top:44%" aria-pressed="false" aria-label="Changement 2 : la taille et le bas du dos">2</button>
+        <button type="button" class="point-photo" data-chgt="2" style="left:86%;top:60%" aria-pressed="false" aria-label="Changement 3 : le fessier, le volume reste à construire">3</button>
+        <button type="button" class="point-photo" data-chgt="3" style="left:77%;top:77%" aria-pressed="false" aria-label="Changement 4 : les cuisses">4</button>
+      </figure>
+      <div class="changements">
+        <p class="petit">Touche un numéro sur la photo, ou un point ci-dessous.</p>
+        <button type="button" class="changement" data-chgt="0" aria-pressed="false"><span class="n">1</span><strong>Ton ventre, enfin plus plat</strong><span>L'objectif que tu n'avais jamais atteint : le ventre ne ressort plus de profil, et on commence à voir le dessin des abdominaux et des obliques.</span></button>
+        <button type="button" class="changement" data-chgt="1" aria-pressed="false"><span class="n">2</span><strong>Moins de gras sur la taille</strong><span>Le bas du dos et le haut des hanches se sont affinés : le petit bourrelet au-dessus de la culotte a disparu. C'est de la perte de gras, bien visible.</span></button>
+        <button type="button" class="changement" data-chgt="2" aria-pressed="false"><span class="n">3</span><strong>Le fessier : le volume reste à construire</strong><span>Soyons honnêtes : sur le fessier, la progression est encore très faible. La masse musculaire met du temps à venir, même avec des entraînements conçus pour l'hypertrophie. Il va te falloir du temps, et c'est LA priorité de la suite : continuer à t'entraîner en volume sur le fessier.</span></button>
+        <button type="button" class="changement" data-chgt="3" aria-pressed="false"><span class="n">4</span><strong>Une peau de bien meilleure qualité</strong><span>La peau de l'arrière des cuisses et du fessier est plus lisse, avec beaucoup moins de capitons, et tes cuisses n'ont pas grossi : exactement ce que tu voulais.</span></button>
+      </div>
+    </div>
+
+    <div class="carte">
+      <span class="pastille">À garder en tête</span>
+      <h3>Le muscle, ça se construit dans le temps</h3>
+      <p style="color:var(--texte-doux)">En 6 mois, tu as perdu du gras et amélioré la qualité de ta peau : ventre, taille, cuisses, tout est plus net. Sur le fessier, en revanche, la progression est encore très faible : la masse musculaire met du temps à venir, même avec des entraînements conçus pour l'hypertrophie. Ce n'est pas un échec : le muscle se construit beaucoup plus lentement que le gras ne part. La seule façon d'y arriver, c'est de <strong style="color:var(--texte)">continuer à t'entraîner en volume sur le fessier</strong>, avec des charges qui montent, pendant des mois.</p>
+      <div class="temps">
+        <div class="fait"><b>✓ Ces 6 mois</b><span>Perte de gras, peau plus lisse, technique apprise, charges en hausse : la base est posée.</span></div>
+        <div><b>Les 6 prochains mois</b><span>Protéger ton dos, retrouver le hip thrust, et garder un gros volume d'entraînement sur le fessier.</span></div>
+        <div><b>La suite</b><span>La masse s'additionne mois après mois. Chaque série et chaque kilo ajouté sur tes exercices fessiers finit par se voir.</span></div>
+      </div>
+    </div>
+
     <div id="donnees" aria-live="polite">
       <p class="petit">Chargement de tes bilans…</p>
     </div>
@@ -356,6 +416,13 @@
         <div class="contenu">
           <p>Le volume vient de la tension mécanique et de la surcharge progressive. C'est pour ça que 30 minutes par jour avec 8 kg te faisaient progresser en endurance, pas en volume.</p>
           <p>Ta règle : quand tu fais le haut de la fourchette de répétitions sur toutes tes séries, proprement, tu augmentes la charge.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Le gras part plus vite que le muscle ne se construit</summary>
+        <div class="contenu">
+          <p>Tu l'as vu sur tes photos : le gras est parti, la peau s'est améliorée, mais la masse du fessier prend son temps. C'est normal, même avec un entraînement pensé pour l'hypertrophie.</p>
+          <p>Ce qui fait la différence, ce n'est pas une séance parfaite : c'est un volume d'entraînement élevé sur le fessier, maintenu pendant des mois, avec des charges qui montent un peu, encore et encore.</p>
         </div>
       </details>
       <details class="acc">
@@ -479,6 +546,7 @@
       <div class="surtitre">Le mot de ta coach</div>
       <p>Audrey, en juin tu t'entraînais tous les jours, avec beaucoup de volonté et peu de retour. Tu as accepté de tout changer : retourner en salle, apprendre les mouvements, charger, suivre un plan précis et envoyer tes bilans chaque semaine. Ce n'était pas rien, avec un emploi du temps qui bouge et une alimentation végane à structurer.</p>
       <p id="phrase-donnees" hidden></p>
+      <p>Regarde ta photo de profil : tu as perdu du gras, ton ventre est enfin plat et ta peau est bien plus lisse. Je vais être honnête avec toi : sur le fessier, la progression est encore très faible, malgré des entraînements conçus pour l'hypertrophie. C'est le muscle qui veut ça. La suite, c'est donc de continuer à t'entraîner en volume sur le fessier, sans lâcher, pendant les mois qui viennent.</p>
       <p>La contracture de novembre ne doit pas effacer tout ce que tu as construit. Ton dos a besoin de quelques semaines de patience, pas d'un arrêt. Suis ta routine, respecte les étapes de reprise, et tu retrouveras ton hip thrust en ayant gardé tous tes acquis.</p>
       <p>Tu sais maintenant comment on construit un fessier. Je suis fière du chemin parcouru, et ma porte reste ouverte.</p>
       <p class="signature">Marie, Booty Flow Coaching</p>
@@ -659,7 +727,7 @@ function afficher({ bilans, charges, coach, eleve }, demo) {
     const ref = Object.values(deltas)[0];
     html.push(`<div class="carte"><h3>Tes mensurations</h3>
       <table class="mesures"><thead><tr><th>Mesure</th><th>${dateFr(ref.d1)}</th><th>${dateFr(ref.d2)}</th><th>Écart</th></tr></thead><tbody>${lignes.join('')}</tbody></table>
-      <p class="petit">Pour tes fessiers, une hausse du tour de hanches avec une taille stable ou en baisse, c'est exactement ce qu'on cherche.</p></div>`);
+      <p class="petit">Pour la suite, le repère à suivre : un tour de hanches qui monte petit à petit pendant que la taille reste stable.</p></div>`);
   }
 
   /* Ressenti */
@@ -678,7 +746,7 @@ function afficher({ bilans, charges, coach, eleve }, demo) {
   /* Photos */
   const avecPhotos = bilans.filter((b) => b.photo_face || b.photo_profil || b.photo_dos);
   if (avecPhotos.length >= 2) {
-    html.push(`<div class="carte" id="carte-photos"><h3>Avant / après</h3>
+    html.push(`<div class="carte" id="carte-photos"><h3>Tes photos de bilan</h3>
       <p class="petit">Choisis l'angle, puis fais glisser le curseur : à gauche ta première photo, à droite la plus récente.</p>
       <div class="onglets" role="group" aria-label="Angle de la photo">
         <button type="button" data-angle="face" aria-pressed="true">Face</button>
@@ -720,11 +788,11 @@ function lectureCoach(pesees, deltas) {
   const dh = deltas.hanches?.delta;
   if (dp !== null) {
     if (Math.abs(dp) < 1) phrases.push(`Ton poids est resté quasiment stable (${signe(dp)} kg). Pour un objectif de recomposition, c'est un bon signe : on ne cherchait pas à maigrir, mais à changer la forme.`);
-    else if (dp > 0) phrases.push(`Ton poids a augmenté de ${nb(dp)} kg. Avec de vraies charges et un plan alimentaire qui nourrit le muscle, c'est cohérent : ${dt !== undefined && dt <= 0.5 ? 'ton tour de taille, lui, n\'a pas suivi, donc ce poids est surtout allé au bon endroit.' : 'regarde surtout les photos et le tour de taille pour juger.'}`);
+    else if (dp > 0) phrases.push(`Ton poids a augmenté de ${nb(dp)} kg. Avec de vraies charges et un plan alimentaire qui nourrit le muscle, c'est cohérent : ${dt !== undefined && dt <= 0.5 ? 'ton tour de taille, lui, n\'a pas suivi, ce qui est bon signe.' : 'regarde surtout les photos et le tour de taille pour juger.'}`);
     else phrases.push(`Tu as perdu ${nb(Math.abs(dp))} kg tout en chargeant plus lourd : tu as gagné en densité sans perdre ce que tu construisais.`);
   }
   if (dt !== undefined && dt < 0) phrases.push(`Ton tour de taille a baissé de ${nb(Math.abs(dt))} cm : ton ventre, l'un de tes objectifs de départ, s'est affiné.`);
-  if (dh !== undefined && dh > 0) phrases.push(`Ton tour de hanches a gagné ${nb(dh)} cm : c'est le volume fessier que tu n'arrivais pas à construire à la maison.`);
+  if (dh !== undefined && dh > 0) phrases.push(`Ton tour de hanches a bougé de ${signe(dh)} cm. Le vrai volume sur le fessier, lui, demande encore du temps : c'est ta priorité pour la suite.`);
   return phrases.map((t) => `<p>${t}</p>`).join('');
 }
 
@@ -862,6 +930,13 @@ function donneesDemo() {
 
 demarrer();
 
+/* ═════════════════ Avant / après annoté ═════════════════ */
+function choisirChangement(i) {
+  document.querySelectorAll('[data-chgt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chgt === i)));
+}
+document.querySelectorAll('[data-chgt]').forEach((b) => b.addEventListener('click', () => choisirChangement(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.chgt)));
+choisirChangement('0');
+
 /* ═════════════════ 2. Feu du dos ═════════════════ */
 const REPONSES_FEU = {
   vert: `<div class="carte"><h3>🟢 Parfait, on avance</h3><ul class="liste">
@@ -903,15 +978,16 @@ const ETAPES = [
     cle: '<strong>Si une douleur revient</strong> : tu redescends d\'un palier pendant une semaine, sans culpabiliser. Ce n\'est pas un échec, c\'est la méthode.'
   },
   {
-    titre: 'Progresser en autonomie', quand: 'En continu',
+    titre: 'Construire le volume du fessier', quand: 'En continu · ta priorité',
     texte: `<ul class="liste">
         <li><strong>La double progression :</strong> tu restes sur une charge tant que tu n'as pas fait le haut de la fourchette sur toutes les séries. Quand c'est fait, proprement, tu ajoutes 1 à 2,5 kg.</li>
         <li><strong>Note tes charges</strong> à chaque séance : sans carnet, pas de surcharge progressive.</li>
         <li><strong>Une semaine plus légère toutes les 6 à 8 semaines :</strong> mêmes exercices, mêmes charges, moitié moins de séries. Tu repars plus forte.</li>
-        <li><strong>Garde la priorité fessiers :</strong> 3 séances bas du corps, 2 haut du corps. Le quadriceps reste en léger et en haute répétition.</li>
+        <li><strong>Le volume sur le fessier, c'est ta priorité n°1 :</strong> 3 séances bas du corps sur 5, et dans chacune, un vrai volume de séries pour les fessiers (fentes bulgares, kickback, abduction, presse pieds hauts, puis hip thrust quand ton dos est prêt). Tu ne réduis pas le nombre de séries fessiers, même quand tu manques de temps : tu raccourcis plutôt le haut du corps ou le cardio.</li>
+        <li><strong>Le quadriceps reste secondaire :</strong> en léger et en haute répétition, pour ne pas grossir les cuisses.</li>
       </ul>`,
-    cases: ['Je note mes charges à chaque séance', 'Je cale ma semaine légère dans 6 à 8 semaines', 'Je filme une série par mois pour vérifier ma technique'],
-    cle: '<strong>Le bon repère :</strong> si tes charges montent d\'un mois sur l\'autre avec une technique propre, tu progresses.'
+    cases: ['Je garde mes 3 séances fessiers chaque semaine', 'Je ne coupe jamais les séries fessiers', 'Je note mes charges à chaque séance', 'Je cale ma semaine légère dans 6 à 8 semaines', 'Je filme une série par mois pour vérifier ma technique'],
+    cle: '<strong>Le bon repère :</strong> si tes charges fessiers montent d\'un mois sur l\'autre avec une technique propre, le volume suit, même s\'il se voit avec un temps de retard.'
   },
   {
     titre: 'Ton assiette en autonomie', quand: 'En continu',
