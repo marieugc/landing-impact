@@ -113,7 +113,7 @@ Tout reste enregistré sur son téléphone tant qu'elle n'a pas envoyé. Si l'en
 
 Bilan interactif de fin de suivi d'Audrey (pas la compétitrice, entrée le 21 juin 2026), dans
 [`bilans/audrey-fin-coaching/index.html`](bilans/audrey-fin-coaching/index.html) : son point de départ (appel du 18 juin),
-son avant / après de profil annoté (4 changements à toucher) et un rappel sur le temps qu'il faut pour construire du muscle, sa progression **chargée en direct depuis l'app** (poids, mensurations, ressenti, charges, comparateur photo avant / après),
+son avant / après de profil annoté (4 changements à toucher) et un rappel : perte de gras et peau améliorée, mais le volume du fessier prend du temps, donc priorité à l'entraînement en volume sur le fessier, sa progression **chargée en direct depuis l'app** (poids, mensurations, ressenti, charges, comparateur photo avant / après),
 la frise du coaching, le point sur sa contracture (feu vert / orange / rouge, lien vers la routine dos)
 et un onboarding en 5 étapes pour continuer seule (dos protégé, retour au hip thrust par paliers, progression,
 nutrition végane, rituel de suivi) avec cases à cocher et « Mon point du mois » enregistrés sur son téléphone.
