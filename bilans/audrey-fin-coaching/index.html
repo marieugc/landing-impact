@@ -141,6 +141,36 @@
   .comparateur .etiquette { position: absolute; bottom: 10px; padding: 4px 10px; border-radius: 99px; background: rgba(14, 4, 32, .78); font-size: 13px; }
   .comparateur input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
 
+  /* ---------- Avant / après annoté ---------- */
+  .avap { display: grid; gap: 18px; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 760px) { .avap { grid-template-columns: minmax(0, 1fr); } }
+  .photo-annotee { position: relative; border-radius: 18px; overflow: hidden; box-shadow: var(--lueur); background: var(--nuit-2); }
+  .photo-annotee img { display: block; width: 100%; height: auto; }
+  .photo-annotee .tag { position: absolute; top: 10px; padding: 4px 12px; border-radius: 99px; background: rgba(14, 4, 32, .8); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .point-photo {
+    position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 2px solid #fff;
+    background: var(--neon); color: #16052b; font-weight: 800; font-size: 15px; display: grid; place-items: center;
+    box-shadow: 0 0 0 6px rgba(180, 92, 255, .3), 0 0 18px rgba(180, 92, 255, .8); animation: pulse 2.4s infinite;
+  }
+  .point-photo[aria-pressed="true"] { background: #fff; animation: none; box-shadow: 0 0 0 6px rgba(255, 255, 255, .35), 0 0 22px #fff; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 11px rgba(180, 92, 255, .12), 0 0 18px rgba(180, 92, 255, .8); } }
+  @media (prefers-reduced-motion: reduce) { .point-photo { animation: none; } }
+  .changements { display: grid; gap: 10px; }
+  .changement { text-align: left; width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--bord); background: var(--carte); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+  .changement .n { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: rgba(180, 92, 255, .2); color: var(--neon-clair); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .changement strong { font-size: 16px; }
+  .changement span:last-child { font-size: 14.5px; color: var(--texte-doux); display: none; }
+  .changement[aria-pressed="true"] { border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon), 0 0 22px rgba(180, 92, 255, .25); }
+  .changement[aria-pressed="true"] .n { background: var(--neon); color: #16052b; }
+  .changement[aria-pressed="true"] span:last-child { display: block; }
+  .temps { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 620px) { .temps { grid-template-columns: minmax(0, 1fr); } }
+  .temps div { padding: 14px; border-radius: 14px; background: rgba(14, 4, 32, .45); border: 1px solid var(--bord); display: grid; gap: 4px; }
+  .temps div.fait { border-color: rgba(91, 227, 165, .45); }
+  .temps b { font-family: var(--titre); font-size: 18px; color: var(--neon-clair); }
+  .temps div.fait b { color: var(--vert); }
+  .temps span { font-size: 14px; color: var(--texte-doux); }
+
   /* ---------- Frise du coaching ---------- */
   .frise { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
   .frise li { position: relative; padding: 0 0 22px 34px; }
@@ -300,9 +330,39 @@
   <section class="bloc apparait" id="progression">
     <header>
       <div class="surtitre">2 · Ta progression</div>
-      <h2>Tes 6 mois <em>en chiffres</em></h2>
-      <p class="chapeau">Ces chiffres viennent directement de tes bilans hebdomadaires et de ton carnet de charges dans l'app Booty Flow : poids, mensurations, ressenti de la semaine, charges et photos.</p>
+      <h2>Ce qui a <em>changé</em></h2>
+      <p class="chapeau">D'abord ce que montrent tes photos, puis les chiffres de tes bilans hebdomadaires et de ton carnet de charges dans l'app Booty Flow.</p>
     </header>
+    <div class="avap">
+      <figure class="photo-annotee" style="margin:0">
+        <img src="avant-apres.webp" width="960" height="1200" alt="Audrey de profil : à gauche au début du coaching en juin, à droite en décembre, ventre plus plat et fessier plus rond">
+        <span class="tag" style="left:10px">Juin</span>
+        <span class="tag" style="right:10px">Décembre</span>
+        <button type="button" class="point-photo" data-chgt="0" style="left:74%;top:33%" aria-pressed="false" aria-label="Changement 1 : le ventre">1</button>
+        <button type="button" class="point-photo" data-chgt="1" style="left:91%;top:44%" aria-pressed="false" aria-label="Changement 2 : la taille et le bas du dos">2</button>
+        <button type="button" class="point-photo" data-chgt="2" style="left:86%;top:60%" aria-pressed="false" aria-label="Changement 3 : le fessier">3</button>
+        <button type="button" class="point-photo" data-chgt="3" style="left:77%;top:77%" aria-pressed="false" aria-label="Changement 4 : les cuisses">4</button>
+      </figure>
+      <div class="changements">
+        <p class="petit">Touche un numéro sur la photo, ou un point ci-dessous.</p>
+        <button type="button" class="changement" data-chgt="0" aria-pressed="false"><span class="n">1</span><strong>Ton ventre, enfin plus plat</strong><span>L'objectif que tu n'avais jamais atteint : le ventre ne ressort plus de profil, et on commence à voir le dessin des abdominaux et des obliques.</span></button>
+        <button type="button" class="changement" data-chgt="1" aria-pressed="false"><span class="n">2</span><strong>Une taille plus fine</strong><span>Le bas du dos et le haut des hanches se sont affinés : le petit bourrelet au-dessus de la culotte a disparu, la ligne entre la taille et le fessier est plus nette.</span></button>
+        <button type="button" class="changement" data-chgt="2" aria-pressed="false"><span class="n">3</span><strong>Un fessier plus rond et plus haut</strong><span>Le fessier est plus ferme et mieux dessiné, avec une forme plus ronde en haut. C'est le début du volume que tu cherchais : la base est posée.</span></button>
+        <button type="button" class="changement" data-chgt="3" aria-pressed="false"><span class="n">4</span><strong>Des cuisses plus lisses et plus fermes</strong><span>La peau de l'arrière des cuisses est plus lisse, avec beaucoup moins de capitons, et les cuisses n'ont pas grossi : exactement ce que tu voulais.</span></button>
+      </div>
+    </div>
+
+    <div class="carte">
+      <span class="pastille">À garder en tête</span>
+      <h3>Le muscle, ça se construit dans le temps</h3>
+      <p style="color:var(--texte-doux)">En 6 mois, ta silhouette a changé : ventre, taille, fermeté, forme du fessier. Le volume musculaire, lui, se construit plus lentement. Quelques mois suffisent pour transformer une silhouette ; il faut des années de charges qui montent pour construire un fessier vraiment rebondi. Ce n'est pas un retard, c'est le rythme normal du muscle, pour tout le monde.</p>
+      <div class="temps">
+        <div class="fait"><b>✓ Ces 6 mois</b><span>Apprendre les mouvements, charger, affiner la taille, raffermir, poser la base musculaire.</span></div>
+        <div><b>Les 6 prochains mois</b><span>Protéger ton dos, retrouver le hip thrust, et continuer à faire monter tes charges.</span></div>
+        <div><b>La suite</b><span>Le volume s'additionne mois après mois. Chaque kilo ajouté sur tes exercices fessiers finit par se voir.</span></div>
+      </div>
+    </div>
+
     <div id="donnees" aria-live="polite">
       <p class="petit">Chargement de tes bilans…</p>
     </div>
@@ -356,6 +416,12 @@
         <div class="contenu">
           <p>Le volume vient de la tension mécanique et de la surcharge progressive. C'est pour ça que 30 minutes par jour avec 8 kg te faisaient progresser en endurance, pas en volume.</p>
           <p>Ta règle : quand tu fais le haut de la fourchette de répétitions sur toutes tes séries, proprement, tu augmentes la charge.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Le volume prend du temps, la régularité le construit</summary>
+        <div class="contenu">
+          <p>Ta silhouette a changé vite ; le muscle, lui, se construit sur la durée. Ce qui fait la différence, ce n'est pas une séance parfaite, ce sont des mois de charges qui montent un peu, encore et encore.</p>
         </div>
       </details>
       <details class="acc">
@@ -479,6 +545,7 @@
       <div class="surtitre">Le mot de ta coach</div>
       <p>Audrey, en juin tu t'entraînais tous les jours, avec beaucoup de volonté et peu de retour. Tu as accepté de tout changer : retourner en salle, apprendre les mouvements, charger, suivre un plan précis et envoyer tes bilans chaque semaine. Ce n'était pas rien, avec un emploi du temps qui bouge et une alimentation végane à structurer.</p>
       <p id="phrase-donnees" hidden></p>
+      <p>Regarde ta photo de profil : ton ventre est enfin plat, ta taille s'est affinée, ton fessier s'est arrondi. Le volume que tu voulais en juin est en route : il demande du temps, et tu as maintenant tout ce qu'il faut pour continuer à le construire.</p>
       <p>La contracture de novembre ne doit pas effacer tout ce que tu as construit. Ton dos a besoin de quelques semaines de patience, pas d'un arrêt. Suis ta routine, respecte les étapes de reprise, et tu retrouveras ton hip thrust en ayant gardé tous tes acquis.</p>
       <p>Tu sais maintenant comment on construit un fessier. Je suis fière du chemin parcouru, et ma porte reste ouverte.</p>
       <p class="signature">Marie, Booty Flow Coaching</p>
@@ -678,7 +745,7 @@ function afficher({ bilans, charges, coach, eleve }, demo) {
   /* Photos */
   const avecPhotos = bilans.filter((b) => b.photo_face || b.photo_profil || b.photo_dos);
   if (avecPhotos.length >= 2) {
-    html.push(`<div class="carte" id="carte-photos"><h3>Avant / après</h3>
+    html.push(`<div class="carte" id="carte-photos"><h3>Tes photos de bilan</h3>
       <p class="petit">Choisis l'angle, puis fais glisser le curseur : à gauche ta première photo, à droite la plus récente.</p>
       <div class="onglets" role="group" aria-label="Angle de la photo">
         <button type="button" data-angle="face" aria-pressed="true">Face</button>
@@ -861,6 +928,13 @@ function donneesDemo() {
 }
 
 demarrer();
+
+/* ═════════════════ Avant / après annoté ═════════════════ */
+function choisirChangement(i) {
+  document.querySelectorAll('[data-chgt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chgt === i)));
+}
+document.querySelectorAll('[data-chgt]').forEach((b) => b.addEventListener('click', () => choisirChangement(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.chgt)));
+choisirChangement('0');
 
 /* ═════════════════ 2. Feu du dos ═════════════════ */
 const REPONSES_FEU = {
