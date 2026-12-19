@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Script de l'oral CQP · BC4, BC3, BC5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f4f5f8; --surface:#fff; --ink:#18213a; --muted:#5a6378; --line:#dde1ea;
+  --accent:#2346a8; --accent-soft:#e6ebf8; --say:#2f7d5b; --say-soft:#e3f1ea;
+  --todo:#fff1b8; --todo-ink:#5c4700;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#10141f; --surface:#181e2d; --ink:#e7eaf2; --muted:#a2aabd; --line:#2b3346;
+  --accent:#8aa6ff; --accent-soft:#1f2a4a; --say:#6fcf9f; --say-soft:#173226;
+  --todo:#4a3d0a; --todo-ink:#ffe48a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.bar b{font-family:var(--display);font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em}
+.chrono{display:flex;align-items:center;gap:8px}
+.chrono output{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+nav.toc{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding:4px 10px;border-radius:6px;background:var(--bg)}
+nav.toc a.now{background:var(--accent);color:#fff}
+main{padding:24px 0 80px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem);text-transform:uppercase}
+h2{font-size:1.7rem;text-transform:uppercase;margin-top:40px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .t{font-size:1rem;color:var(--accent);letter-spacing:.05em}
+h3{font-size:1.2rem;margin:24px 0 8px;color:var(--accent)}
+h3 .t{color:var(--muted);font-weight:500;font-size:.95rem;margin-left:6px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.say{border-left:4px solid var(--say);background:var(--say-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0}
+.say p:first-child{margin-top:0}.say p:last-child{margin-bottom:0}
+.do{font-size:.92rem;color:var(--muted);font-style:italic;margin:6px 0}
+.do::before{content:"▶ ";font-style:normal;color:var(--accent)}
+mark{background:var(--todo);color:var(--todo-ink);padding:0 3px;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:600}
+td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;font-weight:600;padding:10px 0}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+details p{margin:8px 0 12px}
+ul{margin:6px 0;padding-left:22px}
+.why{font-weight:600;color:#b4561f}.ans{font-weight:600;color:var(--say)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.92rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+@media print{
+  header.top{position:static}.chrono,nav.toc{display:none}
+  body{font-size:12pt;background:#fff}
+  details{break-inside:avoid}
+  h2{break-before:page}h2.first{break-before:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <b>Oral CQP · BC4 · BC3 · BC5</b>
+      <div class="chrono">
+        <output id="clock">0:00</output>
+        <button class="primary" id="go" type="button">Démarrer</button>
+        <button id="reset" type="button">0</button>
+      </div>
+    </div>
+    <nav class="toc" aria-label="Parties">
+      <a href="#plan" data-from="0">Plan</a>
+      <a href="#intro" data-from="0">Intro</a>
+      <a href="#bc4" data-from="2">BC4</a>
+      <a href="#bc3" data-from="14">BC3</a>
+      <a href="#bc5" data-from="27">BC5</a>
+      <a href="#fin" data-from="43">Conclusion</a>
+      <a href="#entretien" data-from="45">Entretien</a>
+      <a href="#pieges" data-from="45">Pièges</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Script de mon oral</h1>
+  <p class="muted">CQP Instructeur Fitness · Marie-Laure Langellier · Le Gymnase HIIT et Crosstraining · session du 31/08 au 22/12/2026</p>
+
+  <div class="card legend">
+    <span><i class="sw" style="background:var(--say)"></i>Ce que je dis</span>
+    <span>▶ Ce que je fais ou montre</span>
+    <span><mark>surligné</mark> à vérifier ou compléter</span>
+  </div>
+
+  <section id="plan">
+    <h2 class="first">Déroulé de l'heure <span class="t">60 min</span></h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Temps</th><th>Partie</th><th>Durée</th></tr></thead>
+        <tbody>
+          <tr><td>0:00</td><td>Introduction et plan</td><td class="r">2 min</td></tr>
+          <tr><td>0:02</td><td>BC4 · Mon projet professionnel : Booty Flow</td><td class="r">12 min</td></tr>
+          <tr><td>0:14</td><td>BC3 · Mon stage au Jamet Sporting Club</td><td class="r">13 min</td></tr>
+          <tr><td>0:27</td><td>BC5 · Analyse commerciale du club</td><td class="r">16 min</td></tr>
+          <tr><td>0:43</td><td>Conclusion</td><td class="r">2 min</td></tr>
+          <tr><td>0:45</td><td>Entretien avec le jury</td><td class="r">15 min</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Ordre BC4 → BC3 → BC5 : je me présente avec mon projet, je montre le terrain, puis j'analyse le club en faisant le lien avec mon projet. Le chrono en haut met en couleur la partie où je devrais être. Repère : 1 minute ≈ un paragraphe vert et demi lu calmement.</p>
+    </div>
+  </section>
+
+  <!-- ===================== INTRO ===================== -->
+  <section id="intro">
+    <h2>Introduction <span class="t">0:00 → 0:02</span></h2>
+    <p class="do">Je pose mes documents, je regarde chaque membre du jury, je respire, je souris.</p>
+    <div class="say">
+      <p>Bonjour. Je m'appelle Marie-Laure Langellier, je suis en formation CQP Instructeur Fitness au Gymnase HIIT et Crosstraining, sur la session de septembre à décembre 2026.</p>
+      <p>Je vais vous présenter trois blocs. D'abord le <strong>BC4</strong>, mon projet professionnel : devenir coach en ligne spécialisée fessiers avec ma marque, Booty Flow. Ensuite le <strong>BC3</strong>, mon stage au Jamet Sporting Club Bellevue, à Nantes, auprès de mon maître de stage, Batoura Keita. Enfin le <strong>BC5</strong>, l'analyse commerciale de ce club.</p>
+      <p>Les trois parties ont un point commun : dans un monde plein de salles low-cost et de contenus gratuits, ce qui fait la différence, c'est l'accompagnement humain. C'est ce que fait le club avec ses coachs diplômés à prix associatif, et c'est ce que je veux faire en ligne.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BC4 ===================== -->
+  <section id="bc4">
+    <h2>BC4 · Mon projet professionnel <span class="t">0:02 → 0:14</span></h2>
+
+    <h3>1. Qui je suis <span class="t">≈ 2 min</span></h3>
+    <div class="say">
+      <p>Je pratique la musculation depuis 11 ans et je suis athlète de bodybuilding en catégorie wellness depuis 2019. La wellness, c'est la catégorie qui met le plus en valeur le bas du corps : les jambes et les fessiers. C'est comme ça que je me suis spécialisée : je connais ce travail de l'intérieur, sur mon propre corps, avec ses plateaux, ses erreurs et ce qui fonctionne vraiment.</p>
+      <p>Mon projet, en une phrase : devenir coach en ligne spécialisée fessiers, avec ma marque Booty Flow, pour être libre géographiquement et vivre de mon activité grâce aux réseaux sociaux.</p>
+      <p>Je le construis autour de trois idées : la <strong>liberté géographique</strong>, parce que je ne veux pas être liée à une salle ; une <strong>expertise sur une niche précise</strong>, les fessiers ; et l'<strong>accompagnement sur le long terme</strong>, parce qu'une transformation physique ne se fait pas en un mois.</p>
+    </div>
+
+    <h3>2. Ma cible et mon marché <span class="t">≈ 2 min 30</span></h3>
+    <div class="say">
+      <p>Ma promesse : « Aider les femmes entrepreneuses à développer leur bas du corps tout en gérant leurs responsabilités professionnelles. »</p>
+      <p>Pourquoi les femmes entrepreneuses ? Parce qu'elles ont peu de temps, qu'elles ont l'habitude d'investir dans un accompagnement pour elles-mêmes, et qu'elles sont déjà convaincues de la valeur du coaching. Le coaching en ligne s'adapte à leur emploi du temps, où qu'elles soient. Elles correspondent donc à une offre premium.</p>
+      <p>Le marché en ligne a un gros avantage : il n'y a pas de zone de chalandise. Je peux toucher des clientes partout. Et la demande de travail ciblé sur les fessiers est très visible sur les réseaux sociaux.</p>
+      <p>Mais je connais aussi les risques : une concurrence très importante, la dépendance aux algorithmes des réseaux sociaux, et des revenus irréguliers au démarrage. Face à ça, mes atouts sont une spécialité claire, mon expérience d'athlète, et des outils que j'ai déjà construits. Et c'est pour stabiliser mon chiffre d'affaires que je vends des accompagnements de 6 mois plutôt qu'au mois.</p>
+    </div>
+
+    <h3>3. Comment je trouve mes clientes <span class="t">≈ 2 min 30</span></h3>
+    <div class="say">
+      <p>Mon acquisition repose sur du contenu organique, organisé en tunnel à trois niveaux. Ma règle : le contenu attire, YouTube rassure, les stories convertissent.</p>
+      <p>En haut du tunnel, le <strong>TOFU</strong> : des reels et des carrousels pour me faire découvrir par un large public. Au milieu, le <strong>MOFU</strong> : sur YouTube, du contenu long et éducatif, des études de cas de clientes, qui créent la confiance. En bas, le <strong>BOFU</strong> : en story, je propose un audit offert.</p>
+      <p>Ensuite, le parcours de vente : la personne réserve un premier appel gratuit de 20 minutes, le <strong>R1</strong>. J'y analyse ses problèmes et je lui donne déjà des solutions concrètes. Si ce R1 est bien mené, il mène à un deuxième appel en visio, le <strong>R2</strong>, où je présente le coaching et où se fait la vente. Un premier appel bien mené crée la confiance qui fait la vente.</p>
+      <p>Je suis mes chiffres à chaque étape : vues des stories, audits réservés, appels de vente, ventes. Comme ça je sais où ça bloque.</p>
+    </div>
+
+    <h3>4. Mon offre, mon statut et mes outils <span class="t">≈ 3 min</span></h3>
+    <div class="say">
+      <p>Mon offre : un accompagnement Booty Flow de 6 mois, à 1 800 €, soit 300 € par mois. C'est un positionnement haut de gamme : un programme d'entraînement personnalisé et un suivi à distance, avec un nombre limité de clientes suivies de près.</p>
+      <p>Mon objectif : stabiliser 10 000 € de chiffre d'affaires par mois. À 1 800 € le coaching, ça représente environ 6 ventes par mois.</p>
+      <p>Je démarre en <strong>micro-entreprise</strong> : c'est simple à créer, et je n'ai ni salle ni loyer. Mais avec 120 000 € par an, je dépasserai le plafond de la micro-entreprise pour les prestations de services, d'environ 77 700 € par an. Je passerai alors en société, une EURL ou une SASU.</p>
+      <p>J'ai déjà construit plusieurs outils, publiés sur mon site. L'<strong>application Booty Flow</strong>, avec un espace élève et un espace coach pour suivre mes clientes. Un test « Fessier court ou fessier long ? » qui sert d'aimant à prospects. Des guides offerts — « Séance fessiers » et « Hip thrust » — envoyés en message privé, avec un appel à l'action vers l'appel gratuit. Un <strong>bilan postural</strong> en ligne, envoyé aux nouvelles clientes avant le premier échange. Et <strong>GluteLab</strong>, un générateur de séances fessiers sur mesure que j'ai conçu pendant mon stage.</p>
+    </div>
+    <p class="do">Montrer sur le téléphone ou l'ordinateur : l'app Booty Flow, puis le test fessier. 1 minute maximum.</p>
+
+    <h3>5. Me former et rendre le sport accessible <span class="t">≈ 2 min</span></h3>
+    <div class="say">
+      <p>Mon plan de formation : avant, 11 ans de musculation et la compétition depuis 2019. En 2026, le CQP Instructeur Fitness et mon stage au Jamet. Ensuite, je veux me spécialiser en préparation physique pour la compétition, en nutrition du sportif, et sur les traumatismes et les adaptations selon la morphologie. Ces formations seront autofinancées. À terme, je veux fidéliser une clientèle solide puis m'installer à l'étranger en continuant le coaching en ligne.</p>
+      <p>Sur l'inclusion : rendre le sport accessible, c'est lever les freins qui empêchent de pratiquer. Au Jamet, j'ai vu comment on lève le frein du prix : Carte Blanche jusqu'à moins 150 €, bourses financées par le mécénat, pacte familial jusqu'à moins 40 %. Dans mon coaching, je lèverai surtout les freins physiques et pratiques : j'adapte chaque programme à la morphologie et aux blessures passées, le suivi en ligne est accessible quels que soient l'emploi du temps, le lieu ou la mobilité, et j'oriente vers un professionnel de santé quand c'est nécessaire.</p>
+      <p>C'est ce stage qui m'a montré concrètement comment fonctionne une structure. Je vous le présente maintenant.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BC3 ===================== -->
+  <section id="bc3">
+    <h2>BC3 · Mon stage au Jamet Sporting Club <span class="t">0:14 → 0:27</span></h2>
+
+    <h3>1. La structure <span class="t">≈ 3 min</span></h3>
+    <div class="say">
+      <p>J'ai fait mon stage au Jamet Sporting Club Bellevue, une association sportive nantaise créée en 1969, avec 411 adhérents sur la saison 2025-2026. Le club a deux pôles : le Dojo, avec le Kosen Judo et le Jiu-Jitsu brésilien, et le pôle Fitness et Bien-être, où j'ai fait mon stage. Sa devise : « Le Mouvement pour Tous ». Ses valeurs : éducation, discipline, performance.</p>
+      <p>C'est une <strong>association loi 1901</strong> : elle n'a pas de but lucratif, elle est dirigée par des bénévoles élus, et l'argent des cotisations est réinvesti dans le club : l'encadrement, le matériel, les activités.</p>
+      <p>Elle est aussi <strong>reconnue d'intérêt général</strong> : son activité est jugée utile à la société et ouverte à tous. Elle peut donc recevoir des dons de mécènes, particuliers ou entreprises, qui donnent sans contrepartie et déduisent une partie du don de leurs impôts : 66 % pour un particulier, 60 % pour une entreprise. Ces dons financent des bourses pour les familles modestes.</p>
+      <p>Le club parle de « démocratisation de l'excellence » : des coachs diplômés d'État, à des prix associatifs.</p>
+    </div>
+
+    <h3>2. Le lieu et l'équipe <span class="t">≈ 2 min 30</span></h3>
+    <div class="say">
+      <p>Pendant des années, le club s'est entraîné dans l'ancien gymnase du Jamet, une salle vieillissante au matériel daté. En septembre 2024, la Ville de Nantes a ouvert à sa place le complexe sportif Daniel Praud, au 21 boulevard Émile Romanet, avec le tram 1 qui s'arrête devant.</p>
+      <p>Le complexe fait 2 320 m² : un dojo de 400 m², deux salles de danse de 150 m², une salle de boxe de 280 m², la salle de musculation de l'association BAF, 130 m², et une salle de cours collectifs de 70 m². Les espaces sont partagés avec d'autres associations, donc tout se joue sur le planning.</p>
+      <p>L'équipe : Benjamin, fondateur, directeur sportif et head coach, au club depuis 2002 ; Youness en judo et JJB ; Ambre au yoga ; Éponine au Pilates ; Sla à l'Afro Zumba ; et Batoura Keita, mon maître de stage, qui m'a encadrée pendant tout le stage. Le club compte 6 enseignants et coachs diplômés d'État.</p>
+    </div>
+
+    <h3>3. Les activités et les tarifs <span class="t">≈ 2 min 30</span></h3>
+    <div class="say">
+      <p>Le pôle Fitness propose 12 cours collectifs par semaine. En cardio : Functional Training, avec des gestes du quotidien — pousser, tirer, s'accroupir, porter ; Hybrid Fit, inspiré de l'Hyrox ; Small Group HIIT, 8 personnes maximum ; et Cardio Training, inspiré des sports de combat. En renforcement : Core Training, le gainage. En bien-être : Pilates et yoga. En danse : Afro Zumba.</p>
+      <p>Le planning est concentré le soir, entre 18 h et 20 h. Hors vacances scolaires, il n'y a qu'un seul cours en journée : le Pilates du mardi midi. On en reparlera dans le BC5.</p>
+      <p>Côté tarifs : le Jamet-Fit est à 299 € par an, soit environ 25 € par mois, le prix d'une salle low-cost, mais avec des coachs diplômés. Il existe aussi une formule Flex sans engagement long : 45 € le mois. Les aides se cumulent : Pass'Sport, moins 50 € ; Carte Blanche de la Ville de Nantes, jusqu'à moins 150 € ; étudiants et apprentis, moins 20 % ; familles, de moins 10 à moins 40 %.</p>
+      <p>Le club propose aussi des services autour : une boutique aux couleurs du club, l'option musculation à la salle BAF à 110 € au lieu de 220, des ateliers nutrition, mobilité et yoga, et la réservation en ligne des séances d'essai. Ces services renforcent le sentiment d'appartenance et complètent les revenus.</p>
+    </div>
+
+    <h3>4. Mon rôle et ma valeur ajoutée <span class="t">≈ 2 min</span></h3>
+    <div class="say">
+      <p>Mon rôle tenait en quatre verbes. <strong>Accueillir</strong> les adhérents et présenter le cours. <strong>Animer</strong> les échauffements, les démonstrations, et des small groups de renforcement dans la salle BAF. <strong>Encadrer</strong> : corriger, proposer des options plus faciles ou plus dures, veiller à la sécurité. Et <strong>participer</strong> à la vie du club, aux événements et à la communication.</p>
+      <p>Ma valeur ajoutée : beaucoup de clientes de Batou voulaient développer leurs fessiers. C'est mon domaine. J'ai donc conçu pour lui <strong>GluteLab, Séance express</strong> : un outil qui construit une séance d'hypertrophie des fessiers sur mesure, selon le profil de la cliente : son niveau, la zone à galber, sa morphologie, son ressenti, ses contraintes et le temps dont elle dispose.</p>
+    </div>
+    <p class="do">Montrer GluteLab en direct : remplir un profil, générer une séance. 1 minute.</p>
+
+    <h3>5. Une séance que j'ai animée : le hip thrust <span class="t">≈ 2 min</span></h3>
+    <div class="say">
+      <p>Des adhérentes ne sentaient pas leurs fessiers travailler au hip thrust. Avec Batou, je les ai aidées à corriger leur placement, à partir de ce qu'elles ressentaient.</p>
+      <p>« Je ne sens pas mes fessiers » : je fais marquer une pause de 2 secondes en haut, en serrant fort. « Ça brûle dans les quadriceps » : les pieds sont trop près, je les fais reculer et pousser dans les talons. « Ça tire dans les ischios » : les pieds sont trop loin, je les fais rapprocher pour avoir les tibias verticaux en position haute.</p>
+      <p>Une séance type de 45 minutes se déroule en 4 temps : 5 minutes d'accueil, 10 minutes d'échauffement, 25 minutes de corps de séance avec démonstrations et corrections, et 5 minutes de retour au calme.</p>
+    </div>
+
+    <h3>6. La communication du club <span class="t">≈ 1 min</span></h3>
+    <div class="say">
+      <p>Le club communique sur beaucoup de canaux : le site avec la réservation en ligne, une chaîne WhatsApp « Jamet au Quotidien » pour les infos pratiques, Instagram et Facebook pour la vie du club, YouTube pour les conférences de rentrée en direct et en replay, un blog, « Chroniques du Club », et les avis Google : 4,9 sur 5 sur 60 avis.</p>
+      <p>C'est cette stratégie commerciale que j'ai analysée dans mon BC5.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BC5 ===================== -->
+  <section id="bc5">
+    <h2>BC5 · Analyse commerciale <span class="t">0:27 → 0:43</span></h2>
+
+    <h3>1. Le constat <span class="t">≈ 1 min</span></h3>
+    <div class="say">
+      <p>Mon constat de départ : le club s'appuie sur une clientèle de proximité au budget serré, face à des salles low-cost situées à 2 à 4 km. Il ne gagne ni par la surface ni par les horaires. Il gagne par trois choses : le prix associatif, l'encadrement humain et la proximité.</p>
+    </div>
+
+    <h3>2. La zone de chalandise <span class="t">≈ 2 min 30</span></h3>
+    <div class="say">
+      <p>J'ai découpé la zone en trois. La zone <strong>primaire</strong>, de 0 à 10 minutes, à pied ou à 5 minutes de tram : Bellevue, côté Nantes et côté Saint-Herblain. C'est là que vit l'essentiel des adhérents, <mark>environ 60 à 70 %</mark>. La zone <strong>secondaire</strong>, de 10 à 20 minutes : Chantenay, les Dervallières, Sainte-Anne, le centre de Saint-Herblain, <mark>20 à 30 %</mark>. La zone <strong>tertiaire</strong>, de 20 à 30 minutes, en tram ou en voiture : le centre de Nantes, Atlantis, Indre, Couëron, <mark>5 à 10 %</mark>.</p>
+      <p>Ces parts sont des estimations : le club ne publie pas les codes postaux de ses adhérents. Ce serait la première donnée à récupérer pour les confirmer.</p>
+      <p>Deux choses jouent sur cette zone : le tram 1, devant le complexe, relie directement le centre de Nantes ; à l'inverse, le périphérique ouest et les grands axes orientent les habitants vers les salles commerciales d'Atlantis.</p>
+    </div>
+
+    <h3>3. Le profil de la zone primaire <span class="t">≈ 2 min</span></h3>
+    <div class="say">
+      <p>Le Grand Bellevue compte environ 17 000 habitants. C'est le plus grand quartier prioritaire des Pays de la Loire. Le revenu médian y est de 898 € par mois, contre 1 796 € à Nantes : deux fois moins. 56,7 % des ménages sont à bas revenus. Environ 40 % des habitants ont moins de 25 ans. Et le taux d'emploi des femmes de 15 à 64 ans n'est que de 45 %.</p>
+      <p>Conséquence : le premier critère de choix, c'est le prix ; le second, c'est l'accompagnement humain. Je précise que les chiffres les plus fins datent de 2015 à 2017 : c'est la fiche quartier prioritaire de l'Insee.</p>
+      <p>La clientèle du club reflète sa devise : des enfants dès 5 ans, surtout au dojo ; des adultes débutants, confirmés ou en reprise ; des seniors grâce au sport santé ; des étudiants, des familles, des compétiteurs et des candidats aux concours de l'armée, de la police et des pompiers.</p>
+    </div>
+
+    <h3>4. La concurrence et le SWOT <span class="t">≈ 3 min</span></h3>
+    <div class="say">
+      <p>Les concurrents : à moins d'1 km, Bellevue Athlétique Forme, une association de musculation et de boxe, qui est aussi un partenaire. À 1 à 3 km, l'offre municipale « Envie de sport » de Saint-Herblain, avec des tarifs selon les revenus. À 2 à 3 km, Basic-Fit Atlantis, dès 24,99 € par mois, et Central Form, un club de cours collectifs de gamme moyenne. Plus loin, Basic-Fit route de Vannes, ouvert 24 h/24, et Fitness Park Le Sillon.</p>
+      <p>Mon SWOT. <strong>Forces</strong> : un équipement neuf de 2 320 m², le tram devant la porte, des tarifs associatifs avec des coachs diplômés d'État, un fort ancrage local. <strong>Faiblesses</strong> : une petite salle de musculation, des horaires limités face aux salles 24 h/24, l'image d'un quartier prioritaire, peu de moyens marketing.</p>
+      <p><strong>Opportunités</strong> : le renouvellement urbain qui amène de nouveaux habitants, les femmes peu pratiquantes avec le sport santé, les partenariats avec le CCAS et les centres sociaux, et Urban Sports Club pour attirer un public extérieur. <strong>Menaces</strong> : le low-cost à 24,99 € à 2 km, le faible pouvoir d'achat et la forte rotation des habitants, la dépendance aux subventions, et le sport à domicile avec les applis.</p>
+      <p>En croisant : le club doit s'appuyer sur son prix et son encadrement pour toucher les femmes peu pratiquantes du quartier, face à des low-cost sans accompagnement.</p>
+    </div>
+
+    <h3>5. Les cibles et la prospection <span class="t">≈ 2 min 30</span></h3>
+    <div class="say">
+      <p>J'en tire deux cibles. En prospection : les adultes débutants du Grand Bellevue, en priorité les femmes, sensibles au prix et à l'accueil, qui paient en plusieurs fois et utilisent les aides. En fidélisation : les adhérents du pôle fitness, déjà convaincus, mais tentés par le low-cost à l'échéance.</p>
+      <p>L'action de prospection : le <strong>Mois découverte</strong>, du 7 au 30 septembre 2026, avec l'accès gratuit à tous les cours fitness et bien-être, sur réservation, relayé dans l'agenda de Nantes Métropole. Il lève les deux freins du quartier : le prix, puisque c'est gratuit, et la peur de commencer, puisqu'on teste sans engagement.</p>
+      <p>Mon objectif SMART : convertir 30 % des personnes venues à l'essai en adhérents annuels fitness, avec des inscriptions avant le 15 octobre 2026. C'est atteignable grâce à l'essai gratuit et aux aides, et réaliste parce que les cours existent déjà : aucun coût en plus. Mes indicateurs : inscrits à l'essai, participants réels, adhésions signées, taux de conversion, aides mobilisées.</p>
+      <p>La limite : le planning est surtout le soir, alors que la cible est souvent disponible en journée. Et le club ne publie pas ses taux de conversion, donc on ne peut pas comparer d'une année sur l'autre.</p>
+    </div>
+
+    <h3>6. Les techniques de vente <span class="t">≈ 2 min</span></h3>
+    <div class="say">
+      <p>Le club utilise cinq techniques. L'<strong>essai gratuit</strong> : faire vivre le cours avant de le vendre. L'<strong>appel découverte</strong>, réservable en ligne, pour comprendre le besoin avant l'inscription. Le <strong>traitement de l'objection prix</strong> : paiement en 1 ou 3 fois, aides cumulables, réductions. L'<strong>urgence</strong> : places limitées, essai daté. Et la <strong>preuve sociale</strong> : 4,9 sur 5 sur Google, des coachs diplômés, des athlètes de haut niveau.</p>
+      <p>Ce que j'ai observé : Batou répond en story aux questions fréquentes, comme « Je dois habiter à Nantes ? », « Non, c'est possible à distance ». L'objection est levée avant même l'appel.</p>
+      <p>Il a aussi lancé une offre de coaching, le <strong>RESTART PROJECT</strong> : perte de poids ou prise de masse, 6 mois minimum, premiers résultats à 90 jours, volontairement sélectif, en présentiel ou à distance, et expliqué en stories sous forme de questions-réponses. C'est exactement le modèle de mon projet : 6 mois, des stories, et une sélection des profils motivés.</p>
+    </div>
+
+    <h3>7. La fidélisation et mes propositions <span class="t">≈ 3 min</span></h3>
+    <div class="say">
+      <p>Le club fidélise par l'adhésion annuelle, l'accès illimité aux cours, le pacte familial « Tribu », des ateliers, des challenges solidaires, et un réabonnement anticipé à 269 € en novembre au lieu de 299 €.</p>
+      <p>Mon objectif SMART : faire réadhérer 70 % des adhérents fitness à la saison suivante, mesuré à la rentrée de septembre 2027, sans moyens humains en plus.</p>
+      <p>La limite : le club n'a ni parrainage, ni bilan de progression, ni enquête de satisfaction. Il ne peut pas repérer les insatisfaits avant qu'ils partent. J'ai donc fait quatre propositions : un questionnaire de satisfaction en milieu de saison, par QR code ; un bilan de progression trimestriel de 10 minutes avec un coach ; un parrainage avec un mois offert au parrain et au filleul, parce que le bouche-à-oreille est le premier canal du quartier ; et un cours de sport santé en journée, pour toucher les femmes disponibles en journée.</p>
+      <p>J'ai construit le questionnaire : 10 questions, anonyme, 3 minutes. Ceux qui donnent 6 ou moins à la question « Recommanderiez-vous le club ? » et laissent leurs coordonnées sont rappelés par un coach. Je l'ai fait remplir dans les cours de Batou : 15 réponses. 87 % de femmes. Les cours les plus suivis : Cardio Training, 60 %, et Functional Training, 53 %. Et 67 % ont nettement le sentiment de progresser.</p>
+      <p>Ce que j'en retiens : le public est très féminin, les cours cardio et fonctionnels sont la porte d'entrée à mettre en avant, et la plupart progressent : un bilan régulier rendrait ce progrès visible et donnerait envie de rester. Je reste prudente : 15 réponses dans les cours d'un seul coach, ce n'est pas représentatif des 411 adhérents. C'est un premier test avant une diffusion en janvier à tout le club.</p>
+    </div>
+    <p class="do">Montrer l'annexe : le questionnaire et ses résultats.</p>
+  </section>
+
+  <!-- ===================== CONCLUSION ===================== -->
+  <section id="fin">
+    <h2>Conclusion <span class="t">0:43 → 0:45</span></h2>
+    <div class="say">
+      <p>Pour conclure. Ce stage m'a montré qu'une petite structure, sans gros budget marketing, peut résister au low-cost grâce à un prix juste, des coachs présents et une communauté. Il m'a aussi confirmé mon projet : le RESTART PROJECT de Batou fonctionne sur le même modèle que Booty Flow, un accompagnement long, expliqué en stories, pour des personnes motivées.</p>
+      <p>Ce que je garde pour mon métier : écouter avant de vendre, mesurer ses résultats, et ne jamais perdre l'humain, même en ligne.</p>
+      <p>Merci pour votre écoute. Je suis prête à répondre à vos questions.</p>
+    </div>
+  </section>
+
+  <!-- ===================== ENTRETIEN ===================== -->
+  <section id="entretien">
+    <h2>Entretien · les 15 minutes <span class="t">0:45 → 1:00</span></h2>
+    <div class="card">
+      <p><strong>En 15 minutes, le jury pose 8 à 12 questions.</strong> Visez 30 secondes à 1 minute par réponse. Une structure qui marche : la réponse en une phrase, un exemple du stage, ce que j'en retiens.</p>
+      <ul>
+        <li>Ne pas savoir n'est pas grave. Dire : « Je ne suis pas certaine du chiffre exact, je le vérifierais auprès de… » plutôt qu'inventer.</li>
+        <li>Une question sur un point faible : le reconnaître tout de suite, puis dire ce que je ferais pour le corriger. Le jury teste la lucidité, pas la perfection.</li>
+        <li>Ne pas se justifier trop longtemps : une réponse courte laisse le temps à une question où je suis forte.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== PIÈGES ===================== -->
+  <section id="pieges">
+    <h2>Questions pièges, dossier par dossier</h2>
+    <p class="muted">J'ai relu les trois dossiers en cherchant ce qu'un jury repère : chiffres qui ne collent pas, contradictions, affirmations sans source. ★★★ = très probable.</p>
+
+    <h3>BC4 · Projet professionnel</h3>
+    <details class="trap"><summary>★★★ « 6 ventes par mois de coachings de 6 mois : combien de clientes suivez-vous en même temps ? »</summary>
+      <p><span class="why">Le piège :</span> le dossier dit « un nombre limité de clientes suivies de près », mais 6 nouvelles clientes par mois pendant 6 mois, ça fait environ 36 clientes en même temps.</p>
+      <p><span class="ans">Réponse :</span> « Vous avez raison, en rythme de croisière c'est environ 35 clientes suivies en parallèle. C'est pour ça que j'ai construit l'application : les programmes, les retours et les bilans y sont centralisés, ce qui me fait gagner du temps sur chaque suivi. Au-delà d'une trentaine de clientes, je limiterai les entrées ou je ferai monter le prix plutôt que de baisser la qualité du suivi. »</p></details>
+    <details class="trap"><summary>★★★ « 10 000 € de chiffre d'affaires, c'est combien de revenu pour vous ? »</summary>
+      <p><span class="why">Le piège :</span> confondre chiffre d'affaires et revenu.</p>
+      <p><span class="ans">Réponse :</span> « Le chiffre d'affaires, ce n'est pas mon salaire. En micro-entreprise, je paie des cotisations sociales sur le chiffre d'affaires, <mark>environ un quart pour une activité de service, taux à vérifier</mark>, puis l'impôt, et mes charges : logiciels, publicité, matériel, formation, assurance. »</p></details>
+    <details class="trap"><summary>★★★ « Et la TVA ? »</summary>
+      <p><span class="why">Le piège :</span> le dossier parle du plafond de la micro-entreprise (≈ 77 700 €) mais pas de la TVA. Le seuil de franchise de TVA pour les services est bien plus bas, <mark>environ 37 500 € par an, à vérifier</mark>. Avec 120 000 € visés, je la facturerai bien avant de changer de statut.</p>
+      <p><span class="ans">Réponse :</span> « Au départ je suis en franchise de TVA. Au-delà du seuil, <mark>environ 37 500 €</mark>, je devrai facturer la TVA à 20 %. Soit j'augmente mes prix, soit je l'absorbe dans mon prix actuel, ce qui réduit ma marge. C'est un point que je dois intégrer à mon prévisionnel. »</p></details>
+    <details class="trap"><summary>★★★ « Que vous permet le CQP ? Avez-vous le droit d'exercer en ligne, et à l'étranger ? »</summary>
+      <p><span class="why">Le piège :</span> le CQP et la carte professionnelle relèvent du droit français ; à l'étranger, ce sont les règles du pays d'accueil.</p>
+      <p><span class="ans">Réponse :</span> « Le CQP me permet d'encadrer contre rémunération <mark>dans les conditions de l'annexe II-1 du Code du sport pour mon option, à relire avant l'oral</mark>. Je dois faire ma déclaration d'éducatrice sportive pour obtenir ma carte professionnelle, valable 5 ans, garder mon PSC1 à jour et avoir une RC pro. Si je m'installe à l'étranger, je devrai vérifier les règles du pays et le statut fiscal ; c'est pour ça que c'est un objectif à long terme. »</p></details>
+    <details class="trap"><summary>★★ « Votre public : des femmes entrepreneuses à 1 800 €. Comment avez-vous validé que ce marché existe ? »</summary>
+      <p><span class="why">Le piège :</span> le dossier affirme que la demande est « très visible sur les réseaux », sans chiffre ni étude.</p>
+      <p><span class="ans">Réponse :</span> donner ce que tu as réellement : <mark>nombre d'abonnées, nombre de R1 déjà faits, clientes déjà accompagnées (Audrey, Fanny, Julie…), résultats du test fessier</mark>. Puis : « Mon indicateur de validation, c'est le taux de conversion R1 → R2 → vente, que je suis à chaque étape. »</p></details>
+    <details class="trap"><summary>★★ « Vous avez étudié un public au faible pouvoir d'achat, et vous vendez à 1 800 €. N'est-ce pas contradictoire avec l'inclusion ? »</summary>
+      <p><span class="ans">Réponse :</span> « Ce sont deux marchés différents. Le club répond au frein du prix, c'est sa mission associative. Mon offre premium répond à un autre public, qui manque de temps. Mon inclusion porte sur les freins physiques et pratiques : morphologie, blessures, emploi du temps, mobilité. Et mon contenu gratuit — guides, test, vidéos — reste accessible à toutes. »</p></details>
+    <details class="trap"><summary>★★ « Comment faites-vous sans voir la cliente ? Et si elle se blesse ? »</summary>
+      <p><span class="ans">Réponse :</span> « Avant de commencer, il y a le bilan postural en ligne : 4 photos de posture et des tests de mobilité filmés, plus un questionnaire sur les blessures et la santé. Je demande des vidéos des exercices pour corriger la technique. Si je repère une douleur ou une pathologie, j'oriente vers un médecin ou un kiné : je ne fais pas de diagnostic. Et j'ai une RC pro. »</p></details>
+    <details class="trap"><summary>★ « Qu'est-ce qui vous distingue des milliers de coachs fessiers sur Instagram ? »</summary>
+      <p><span class="ans">Réponse :</span> « Une niche précise et vécue — athlète wellness depuis 2019 —, un diplôme, et des outils que les autres n'ont pas : app de suivi, bilan postural, GluteLab. Et un suivi long, 6 mois, mesuré par la progression des charges. »</p></details>
+    <details class="trap"><summary>★ « EURL ou SASU, quelle différence ? »</summary>
+      <p><span class="ans">Réponse :</span> « Les deux sont des sociétés à un seul associé qui protègent mon patrimoine personnel. En EURL, la gérante est travailleuse non salariée : moins de cotisations, moins de protection sociale. En SASU, la présidente est assimilée salariée : meilleure protection, mais plus de charges. Je choisirai avec un expert-comptable. »</p></details>
+
+    <h3>BC3 · Stage en structure</h3>
+    <details class="trap"><summary>★★★ « Quel est le diplôme et le poste de votre maître de stage ? »</summary>
+      <p><span class="why">Le piège :</span> Batoura Keita apparaît dans l'organigramme comme « maître de stage », sans fonction ni diplôme. Le jury vérifie que le tuteur avait la qualification pour t'encadrer.</p>
+      <p><span class="ans">Réponse :</span> <mark>son diplôme exact (BPJEPS AF ?), son poste, ses cours</mark>. À savoir par cœur.</p></details>
+    <details class="trap"><summary>★★★ « Benjamin est le fondateur, mais il est au club depuis 2002 et le club date de 1969. Comment c'est possible ? »</summary>
+      <p><span class="why">Le piège :</span> contradiction visible dans le dossier.</p>
+      <p><span class="ans">Réponse :</span> « Le club historique date de 1969. Benjamin y est depuis 2002 et a fondé l'association actuelle, enregistrée en 2016, avec le projet fitness et dojo. » <mark>À confirmer avec Benjamin ou Batou avant l'oral.</mark></p></details>
+    <details class="trap"><summary>★★★ « Quelles obligations de sécurité dans un établissement sportif ? Que faites-vous en cas d'accident ? »</summary>
+      <p><span class="why">Le piège :</span> le dossier BC3 ne parle pas du tout de la sécurité, ce qui est pourtant au cœur du bloc « organiser ».</p>
+      <p><span class="ans">Réponse :</span> « Le Code du sport impose d'afficher les diplômes et cartes professionnelles des éducateurs, l'attestation d'assurance et un tableau d'organisation des secours avec les numéros d'urgence ; il faut une trousse de secours et un moyen d'alerter. En cas d'accident : protéger, examiner, alerter le 15 ou le 112 en donnant l'adresse du 21 boulevard Émile Romanet, secourir avec les gestes du PSC1, puis prévenir la direction et remplir une déclaration d'accident. » <mark>Savoir où sont le défibrillateur et la trousse au complexe.</mark></p></details>
+    <details class="trap"><summary>★★ « 12 cours en accès libre sans réservation, mais le Mois découverte est sur réservation. Comment ça marche ? »</summary>
+      <p><span class="ans">Réponse :</span> « Les adhérents viennent librement à tous les cours, sans réserver. Les personnes extérieures, pour un essai ou le Mois découverte, réservent en ligne : ça permet au club de les accueillir, de les présenter au coach et de garder leurs coordonnées pour les relancer. »</p></details>
+    <details class="trap"><summary>★★ « Vos photos montrent des adhérents. Aviez-vous leur autorisation ? »</summary>
+      <p><span class="why">Le piège :</span> le droit à l'image. Le dossier contient des photos de séances.</p>
+      <p><span class="ans">Réponse :</span> « Oui, <mark>autorisation orale / écrite des personnes, ou autorisation du club, à préciser</mark>. Pour une diffusion publique, il faut un accord écrit. » Si ce n'est pas le cas : le reconnaître et dire que tu flouteras les visages.</p></details>
+    <details class="trap"><summary>★★ « Le hip thrust : quels muscles, et quelles erreurs de sécurité ? »</summary>
+      <p><span class="ans">Réponse :</span> « Muscle principal : le grand fessier, en extension de hanche. Aident : les ischios et les quadriceps. Sécurité : la barre protégée par un pad, le bord du banc sous les omoplates, le menton rentré, ne pas cambrer le bas du dos en haut — on finit le mouvement avec les fessiers, bassin en rétroversion, pas avec les lombaires. Progressif sur la charge. »</p></details>
+    <details class="trap"><summary>★★ « GluteLab : sur quoi reposent vos séances ? Le club l'utilise-t-il vraiment ? »</summary>
+      <p><span class="ans">Réponse :</span> les principes d'hypertrophie (volume par semaine, proximité de l'échec, choix d'exercices en position étirée et contractée, surcharge progressive) + <mark>combien de fois Batou s'en est servi, retour des adhérentes</mark>. « Un outil ne remplace pas le coach : il prépare la séance, le coach ajuste. »</p></details>
+    <details class="trap"><summary>★ « Association reconnue d'intérêt général : qui décide ? Y a-t-il une limite à la réduction d'impôt ? »</summary>
+      <p><span class="ans">Réponse :</span> « Ce sont des critères fiscaux : but non lucratif, gestion désintéressée, activité ouverte à tous. L'association peut demander à l'administration de le confirmer par un rescrit. La réduction est plafonnée : 20 % du revenu imposable pour un particulier, <mark>0,5 % du chiffre d'affaires ou 20 000 € pour une entreprise, à vérifier</mark>. »</p></details>
+    <details class="trap"><summary>★ « Vous dites 6 coachs diplômés d'État. Qui ? Sla à l'Afro Zumba, par exemple ? »</summary>
+      <p><span class="why">Le piège :</span> le site du club varie selon les pages ; la liste du dossier ne donne pas les diplômes.</p>
+      <p><span class="ans">Réponse :</span> « C'est le chiffre annoncé par le club. Benjamin est titulaire du DESJEPS, Éponine du BPJEPS. » <mark>Vérifier les autres.</mark></p></details>
+
+    <h3>BC5 · Analyse commerciale</h3>
+    <details class="trap"><summary>★★★ « 15 réponses au questionnaire, dans les cours d'un seul coach : est-ce représentatif ? »</summary>
+      <p><span class="why">Le piège :</span> l'échantillon est petit et biaisé : les clientes de Batou sont majoritairement des femmes qui veulent travailler leurs fessiers, d'où 87 % de femmes.</p>
+      <p><span class="ans">Réponse :</span> « Non, et je le dis dans mon analyse : 15 réponses sur 411, uniquement dans les cours de Batou. C'est un test du questionnaire. Pour qu'il soit fiable, il faut le diffuser en janvier à tout le pôle fitness, par QR code et à l'accueil, et viser au moins <mark>80 à 100 réponses</mark>. »</p></details>
+    <details class="trap"><summary>★★★ « Vous n'avez aucun résultat réel : ni conversion du Mois découverte, ni réadhésion. Pourquoi ? »</summary>
+      <p><span class="ans">Réponse :</span> « Le club ne publie pas ses taux de conversion et la réadhésion se mesure en septembre 2027. Mes objectifs sont donc des résultats attendus, avec des indicateurs précis pour les suivre. C'est aussi une de mes recommandations : un fichier de suivi des essais. » <mark>Si Batou t'a donné un chiffre, même approximatif (nombre d'essais en septembre, inscriptions), le citer.</mark></p></details>
+    <details class="trap"><summary>★★★ « D'où viennent vos 30 % et vos 70 % ? »</summary>
+      <p><span class="ans">Réponse :</span> « 30 % : avec un essai gratuit, une offre sans engagement à 45 € et des aides, un tiers des essais convertis me paraît atteignable ; <mark>repère du secteur ou chiffre donné par le club</mark>. 70 % : l'adhésion familiale et le réabonnement anticipé créent un fort attachement ; c'est un objectif ambitieux pour un quartier où la population tourne vite. » Et savoir dire la différence entre <em>atteignable</em> (les moyens existent) et <em>réaliste</em> (compatible avec les ressources).</p></details>
+    <details class="trap"><summary>★★★ « Taux d'emploi des femmes de 45 % : vous en déduisez que “plus de la moitié sont sans emploi” et disponibles en journée. Est-ce exact ? »</summary>
+      <p><span class="why">Le piège :</span> ne pas avoir d'emploi ne veut pas dire être au chômage ni être disponible : il y a les étudiantes, les mères au foyer, les personnes en formation, en invalidité. Et le dossier compare ce chiffre à un 61 % « tous sexes », ce qui n'est pas la même population.</p>
+      <p><span class="ans">Réponse :</span> « C'est vrai, c'est un raccourci. Sans emploi ne veut pas dire au chômage : ce sont aussi des étudiantes ou des mères au foyer. Mais ça reste un public qui a davantage de temps en journée qu'une salariée à temps plein, et que les salles commerciales visent peu. Il faudrait le confirmer avec la question des créneaux souhaités du questionnaire. »</p></details>
+    <details class="trap"><summary>★★ « Vos chiffres Insee datent de 2015 à 2017. Pourquoi ? »</summary>
+      <p><span class="ans">Réponse :</span> « Ce sont les données les plus fines disponibles à l'échelle du quartier prioritaire. Je l'ai indiqué dans le dossier. Le quartier est en renouvellement urbain, donc la population a pu changer : je le prends comme une tendance, pas une photographie exacte. »</p></details>
+    <details class="trap"><summary>★★ « Basic-Fit est un concurrent direct ou indirect ? »</summary>
+      <p><span class="ans">Réponse :</span> « Indirect : il répond au même besoin, faire du sport près de chez soi pour pas cher, mais avec une autre offre, du plateau en libre accès sans coach. Le concurrent direct, c'est une offre de cours collectifs encadrés, comme Central Form. » Bellevue Athlétique Forme : concurrent ET partenaire (option musculation à −50 %).</p></details>
+    <details class="trap"><summary>★★ « Votre proposition de cours en journée : qui l'anime et qui le paie ? »</summary>
+      <p><span class="ans">Réponse :</span> « Un créneau sport santé, par exemple le jeudi à 10 h, dans la salle de cours collectifs. Le financement peut venir d'un partenariat avec le CCAS ou les centres sociaux, et d'une subvention sport santé. On teste un trimestre avec un minimum de <mark>8 inscrites</mark> avant de le pérenniser. » Point de vigilance : la salle est municipale, il faut le créneau.</p></details>
+    <details class="trap"><summary>★★ « Faites-moi la vente : je suis une prospecte qui trouve ça trop cher. »</summary>
+      <p><span class="ans">Réponse (jeu de rôle) :</span> 1) Accueillir l'objection : « Je comprends, c'est un budget. » 2) Reformuler le besoin entendu à l'essai. 3) Argument + preuve : « C'est 25 € par mois avec un coach diplômé à chaque cours, et 4,9 sur 5 sur Google. » 4) Solution : paiement en 3 fois, Carte Blanche jusqu'à −150 €, ou Flex 1 mois à 45 € pour essayer. 5) Conclure : « On regarde ensemble les aides auxquelles vous avez droit ? »</p></details>
+    <details class="trap"><summary>★★ « Question 9 de votre questionnaire : comment s'appelle cet indicateur ? »</summary>
+      <p><span class="ans">Réponse :</span> « C'est le NPS, Net Promoter Score. Les 9-10 sont des promoteurs, les 7-8 des passifs, de 0 à 6 des détracteurs. NPS = % de promoteurs − % de détracteurs. C'est pour ça que je fais rappeler ceux qui mettent 6 ou moins. »</p></details>
+    <details class="trap"><summary>★ « Le questionnaire demande un prénom et un téléphone. Et le RGPD ? »</summary>
+      <p><span class="ans">Réponse :</span> « C'est facultatif et clairement séparé des réponses anonymes. Il faut indiquer à quoi servent les coordonnées — être rappelé par un coach —, ne pas les garder plus longtemps que nécessaire, et ne pas les utiliser pour autre chose. »</p></details>
+    <details class="trap"><summary>★ « Fidéliser coûte moins cher que prospecter : sur quoi vous basez-vous ? »</summary>
+      <p><span class="ans">Réponse :</span> « C'est un principe classique du marketing : recruter coûte de la communication, des essais gratuits, du temps de coach, alors qu'un adhérent qui reste ne coûte rien de plus et ramène du monde par le bouche-à-oreille. Ici, avec une population qui tourne vite, chaque départ est difficile à remplacer. »</p></details>
+  </section>
+
+  <div class="card">
+    <h3 style="margin-top:0">À faire avant le jour J</h3>
+    <ul>
+      <li>Remplir chaque passage <mark>surligné</mark>, en priorité : diplôme et poste de Batou, Benjamin « fondateur » / 1969, ce que permet ton option du CQP, taux de cotisation et seuil de TVA de l'année.</li>
+      <li>Demander à Batou un chiffre, même approximatif, d'essais et d'inscriptions du Mois découverte.</li>
+      <li>Vérifier les parts de la zone de chalandise dans ton PDF (primaire 60-70 %, secondaire 20-30 %, tertiaire 5-10 %).</li>
+      <li>Répéter deux fois avec le chrono : si une partie déborde, la raccourcir plutôt que parler plus vite. 45 minutes, c'est long : bois de l'eau entre les blocs.</li>
+      <li>Apporter les trois dossiers imprimés, l'app et GluteLab ouverts sur le téléphone, et une solution sans internet (captures d'écran).</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+(() => {
+  const out = document.getElementById('clock'), go = document.getElementById('go');
+  const links = [...document.querySelectorAll('nav.toc a')].slice(1);
+  let start = null, acc = 0, timer = null;
+  const now = () => acc + (start ? Date.now() - start : 0);
+  function draw() {
+    const s = Math.floor(now() / 1000), m = s / 60;
+    out.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    let cur = links[0];
+    for (const a of links) if (m >= +a.dataset.from) cur = a;
+    links.forEach(a => a.classList.toggle('now', start !== null || acc > 0 ? a === cur : false));
+  }
+  go.onclick = () => {
+    if (start) { acc = now(); start = null; clearInterval(timer); go.textContent = 'Reprendre'; }
+    else { start = Date.now(); timer = setInterval(draw, 500); go.textContent = 'Pause'; }
+    draw();
+  };
+  document.getElementById('reset').onclick = () => {
+    start = null; acc = 0; clearInterval(timer); go.textContent = 'Démarrer'; draw();
+  };
+})();
+</script>
+</body>
+</html>

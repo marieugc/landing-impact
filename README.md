@@ -85,6 +85,13 @@ ouvre l'impression (choisir « Enregistrer en PDF », arrière-plans activés). 
 sauvegarde » pour garder un programme par élève. « Mes programmes » : retrouve, ouvre, duplique ou supprime chaque programme créé (enregistrés dans le navigateur). Lien direct `programme-eleve/?eleve=fanny` : charge `programme-eleve/programmes/programme-fanny.json` : s'il existe déjà un programme de Fanny avec le même titre, il est remplacé (après confirmation), sinon il est ajouté à côté de ses autres programmes (ex. `?eleve=lyvie` ajoute la semaine à 5 gardes de Lyvie sans toucher à son programme habituel). « 📝 Coller l'entraînement » sur chaque séance : colle le texte du jour, la séance et la semaine type sont remises en page. « Nouveau programme (coller un texte) » : colle le texte de l'entraînement tel qu'il est écrit (une séance par paragraphe, un exercice par ligne avec « 4x10 », repos, tempo…) et il est mis en page proprement. « Importer un PDF » lit un programme PDF existant (tableaux
 d'exercices, planning de la semaine, paragraphes) et le met en page ; un PDF exporté par l'outil est relu à l'identique. Exemples générés : `programme-eleve/Programme-Anais-BootyFlow.pdf` et `programme-eleve/Programme-Fanny-BootyFlow.pdf` (sauvegarde à rouvrir dans l'outil : `programme-eleve/programmes/programme-fanny.json`).
 
+## Script de l'oral CQP · BC4, BC3, BC5 🎤
+
+Script de l'oral (1 h : 45 min d'exposé + 15 min d'entretien), dans [`oral-cqp/index.html`](oral-cqp/index.html) :
+texte à dire bloc par bloc (BC4 projet Booty Flow, BC3 stage au Jamet SC, BC5 analyse commerciale), chrono qui
+indique la partie en cours, conseils pour l'entretien et questions pièges du jury avec réponses (dépliables).
+Les passages surlignés sont à vérifier ou compléter. Une fois en ligne : `https://marieugc.github.io/landing-impact/oral-cqp/`
+
 ## Dossier BC5 CQP · Jamet Sporting Club 📊
 
 Dossier BC5 (stratégie commerciale) du stage au Jamet Sporting Club, mis en page de façon interactive :
