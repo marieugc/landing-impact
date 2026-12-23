@@ -72,7 +72,8 @@ Les transcriptions et analyses réelles ne sont jamais versionnées (`.gitignore
 
 ## Générateur de diètes « Booty Flow » 🥗💜
 
-Logiciel de création des plans alimentaires des élèves (macros calculées, 3 variantes par repas, verrouillage,
+Poids + taille + indications en texte libre → plan alimentaire selon la méthode (2 g/kg de protéines, chiffres ronds, poisson le soir…)
+et PDF au modèle Booty Flow (3 choix par repas, verrouillage,
 liste de courses, export PDF, sauvegarde). Code source et mode d'emploi : [`generateur-dietes/`](generateur-dietes/README.md).
 Une fois GitHub Pages activé : `https://marieugc.github.io/landing-impact/dietes/` (les données restent dans ton navigateur).
 

@@ -1,7 +1,7 @@
 import type { DietOptions } from '../engine/types';
 
 const CHECKS: { key: keyof DietOptions; label: string; hint?: string }[] = [
-  { key: 'sansLactose', label: 'Sans lactose', hint: 'whey isolate autorisée' },
+  { key: 'sansLactose', label: 'Sans lactose', hint: 'whey hydrolysée autorisée' },
   { key: 'proteineVegetale', label: 'Protéine végétale au lieu de la whey' },
   { key: 'sansGluten', label: 'Sans gluten' },
   { key: 'vegetarien', label: 'Végétarienne' },

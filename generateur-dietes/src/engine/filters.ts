@@ -43,13 +43,14 @@ export function isAllowed(food: Food, o: DietOptions, role?: FoodRole): boolean 
     if (!vegetale && !t.has('animal')) return false;
   }
   if (matchesAny(food, parseList(o.refuses))) return false;
+  if (o.refuseIds?.includes(food.id)) return false;
   return true;
 }
 
 /** Poids de tirage : aliments préférés et anti-inflammatoires privilégiés. */
 export function preferenceWeight(food: Food, o: DietOptions): number {
   let w = 1;
-  if (matchesAny(food, parseList(o.preferes))) w *= 4;
+  if (matchesAny(food, parseList(o.preferes)) || o.prefereIds?.includes(food.id)) w *= 6;
   if (o.antiInflammatoire && food.tags.includes('anti_inflammatoire')) w *= 2.5;
   return w;
 }

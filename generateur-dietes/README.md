@@ -38,15 +38,32 @@ Garde toujours le même navigateur (Chrome par exemple) et ne vide pas ses « do
 
 ## Comment l'utiliser
 
-1. **Mes élèves → + Nouvelle élève** : prénom, âge, sexe, taille, poids, objectif, phase, heure d'entraînement, options alimentaires.
-2. Dans sa fiche, **✨ Nouvelle diète** : saisis le **total kcal jour training** et **jour repos**.
-   Les macros se calculent seules (protéines g/kg, lipides g/kg, glucides = le reste) et la maintenance estimée s'affiche.
-   Tu peux corriger les protéines, lipides ou glucides à la main : le reste se recalcule.
-3. **✨ Générer la diète**. Chaque journée affiche 🟢 si elle est à ±20 kcal et ±3 g de chaque macro (sinon 🔴).
-4. Sur chaque repas : **Variante 1 / 2 / 3**, **↻ Régénérer ce repas**, **🔒 Verrouiller**, changement d'aliment ou de grammage
-   (recalcul immédiat). Après une modification à la main, **⚖ Rééquilibrer la journée** ajuste les autres repas.
-5. En bas : **tableau d'équivalences**, **liste de courses** (nombre de jours training / repos), **export PDF**
-   (fond clair pour l'impression ou violet néon).
+1. **✨ Nouveau plan** (écran d'accueil) : prénom, **poids**, **taille**, âge, objectif, séances, puis tes **indications** en texte libre.
+2. Sous le texte, le générateur affiche ce qu'il a **compris**, ce qu'il **n'applique pas** et ce qu'il n'a **pas compris**.
+   Une allergie non reconnue apparaît en rouge : ajoute alors l'aliment dans « Aliments refusés ».
+3. Les calories sont proposées automatiquement. Tu peux écrire les tiennes (dans les cases ou dans les indications).
+4. **Générer le plan alimentaire** : chaque repas a jusqu'à 3 choix. Tu peux changer un aliment, une quantité, régénérer ou verrouiller un repas.
+   Pour modifier les indications plus tard : change le texte puis **Appliquer et régénérer**.
+5. **Télécharger le PDF** : modèle Booty Flow (jours training, jours off, équivalences, liste de courses si tu la coches).
+   Les indications ne sont jamais imprimées ; seul le « message personnalisé » l'est.
+
+### Ce que les indications comprennent
+
+| Tu veux… | Exemples |
+|---|---|
+| Écarter un aliment | « n'aime pas le saumon ni les brocolis », « pas de quinoa », « remplace le riz par du quinoa » |
+| Privilégier un aliment | « préfère la patate douce », « uniquement du riz » |
+| Allergie, régime | « allergique aux fruits à coque », « sans lactose », « sans gluten », « végétarienne », « vegan » |
+| Calories | « 1900 kcal training et 1650 kcal repos », « +150 kcal », « baisser de 200 kcal » |
+| Glucides, lipides | « +50 g de glucides les jours d'entraînement », « moins de glucides », « 60 g de lipides » |
+| Taille des repas | « dîner léger », « pas faim le matin », « gros déjeuner » |
+| Entraînement | « s'entraîne à 12h », « 5 séances par semaine » |
+| Objectif | « prise de masse », « perte de gras », « recomposition » |
+| Fruit le matin | « avec un fruit au petit-déjeuner » |
+
+La lecture se fait par des règles, dans le navigateur : pas d'intelligence artificielle, pas d'abonnement, rien n'est envoyé.
+Une préférence vaut pour tous les repas (« riz le midi » privilégie le riz partout).
+
 6. **Copier la diète (texte)** : choisis les journées et ce que tu veux inclure (macros, variantes, liste de courses),
    clique sur **📋 Copier le texte** puis colle (Ctrl+V / Cmd+V) dans Canva, Word, Google Docs ou Notion pour la mettre
    en page à ton image. Dans Word et Google Docs, les titres et tableaux sont conservés. Bouton **.txt** pour télécharger un fichier texte.
@@ -60,21 +77,22 @@ Garde toujours le même navigateur (Chrome par exemple) et ne vide pas ses « do
 9. **Réglages** : g/kg de protéines par objectif, lipides, refeed, cétogène, répartition entre les repas, nom affiché sur le PDF.
 10. **Sauvegarde** : télécharge un fichier `.json` avec tout, et réimporte-le si besoin.
 
-## Règles de calcul appliquées
+## Règles de la méthode
 
-- 4 kcal / g de protéines et de glucides, 9 kcal / g de lipides (les kcal sont toujours recalculées ainsi).
-- **Féculents et légumineuses en poids cuit** (riz, pâtes, quinoa, semoule, pommes de terre, lentilles…), arrondis à 5 g.
-  Les valeurs nutritionnelles restent saisies pour 100 g crus ; un coefficient de cuisson par aliment (ex. riz × 2,6,
-  pâtes × 2,3, modifiable dans « Aliments ») fait la conversion. La **crème de riz et les flocons restent pesés secs**,
-  la viande et le poisson crus. La liste de courses donne les féculents en poids sec à acheter.
-  Pour revenir au tout-cru : « Réglages » → décocher « Féculents et légumineuses en poids cuit ».
-- Arrondis : 5 g (1 g pour huiles et oléagineux), unités entières pour œufs et fruits entiers.
-- Jour training : petit-déj, midi, pré-training (crème de riz + banane), post-training (compote + whey), collation, soir,
-  placés selon l'heure d'entraînement. Jour repos : une collation libre (sans crème de riz ni whey) remplace pré et post.
-- Si la journée ne tombe pas à ±20 kcal et ±3 g par macro, l'algorithme recommence (jusqu'à 50 essais) avant d'afficher.
-- Variantes : équivalentes à ±2 g sur chaque macro.
+- **Protéines : 2 g par kg** de poids de corps, tous les jours. Lipides 0,9 g/kg, glucides = le reste.
+- **Jour training toujours plus élevé que le jour repos** (au moins 100 kcal, sinon le repos est abaissé).
+- **Chiffres ronds** : paliers de 50 g dans l'assiette (riz, quinoa, pomme de terre, patate douce, viande, poisson, skyr, compote),
+  10 g pour ce qui se pèse sec (crème de riz, farine de sarrasin, avoine), 5 g pour la whey, l'huile et les oléagineux.
+  Le total réel de la journée peut donc s'écarter un peu de la cible (±5 g de protéines, ±10 g de glucides, ±5 g de lipides, ±50 kcal) : le PDF affiche le total réel.
+- **Petit-déjeuner** : œufs entiers, avec ou sans blancs d'œufs + farine de sarrasin, crème de riz ou avoine.
+- **Midi** : protéine + riz, quinoa, pomme de terre ou patate douce + légumes. **Soir** : pareil, toujours avec un poisson blanc ou gras.
+- **Jour training** : petit-déjeuner, midi, collation, pré-training (crème de riz pesée sèche + banane), post-training (whey hydrolysée + compote), soir.
+- **Jour repos** : petit-déjeuner, midi, collation de l'après-midi, soir. Ni pré ni post-training.
+- Si une allergie ou un régime empêche une règle (pas de poisson, pas d'œufs…), un remplacement est fait et signalé en haut du plan.
+- Riz, quinoa, pommes de terre et patates douces sont pesés **cuits** (réglage), viande et poisson crus. Liste de courses en poids cru.
+- 4 kcal / g de protéines et de glucides, 9 kcal / g de lipides.
 - Phases : refeed (+30 % de kcal en glucides), diet break (calories à la maintenance), cétogène (30 g de glucides,
-  lipides = le reste, structure jour repos) avec un jour rebond glucidique.
+  lipides = le reste, structure jour repos, donc sans pré ni post-training) avec un jour rebond glucidique.
 
 ## Pour les curieux (technique)
 

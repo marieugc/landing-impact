@@ -7,7 +7,9 @@ import {
   generateDay,
   generateDays,
   isDayOk,
-  maxMacroGap,
+  isEquivalent,
+  methodExceptions,
+  TOLERANCE,
   regenerateMeal,
   selectVariant,
   type GenContext,
@@ -54,11 +56,11 @@ describe('règles de calcul', () => {
     expect(m.p).toBeCloseTo(12.5, 6); // 2 × 50 g à 12,5 %
   });
 
-  it('pas d’arrondi : 5 g, 1 g pour huiles et oléagineux, 1 unité pour œufs et fruits', () => {
-    expect(stepOf(byId('poulet'))).toBe(5);
-    expect(stepOf(byId('creme_riz'))).toBe(5);
-    expect(stepOf(byId('huile_olive'))).toBe(1);
-    expect(stepOf(byId('amandes'))).toBe(1);
+  it('chiffres ronds : 50 g dans l’assiette, 10 g pesé sec, 5 g whey / huile / oléagineux, 1 unité', () => {
+    for (const id of ['riz_basmati', 'quinoa', 'pdt', 'patate_douce']) expect(stepOf(COOKED.find((f) => f.id === id)!)).toBe(50);
+    for (const id of ['poulet', 'cabillaud', 'skyr', 'compote', 'blanc_oeuf']) expect(stepOf(byId(id))).toBe(50);
+    for (const id of ['creme_riz', 'farine_sarrasin', 'flocons']) expect(stepOf(byId(id))).toBe(10);
+    for (const id of ['whey', 'huile_olive', 'amandes']) expect(stepOf(byId(id))).toBe(5);
     expect(stepOf(byId('oeuf'))).toBe(1);
     expect(stepOf(byId('banane'))).toBe(1);
   });
@@ -73,7 +75,8 @@ describe('répartition des macros', () => {
     expect(tr.c).toBe(Math.round((1900 - 124 * 4 - 56 * 9) / 4));
     expect(Math.abs(tr.kcal - 1900)).toBeLessThanOrEqual(2);
     const reco = computeTargets({ ...baseInput, objective: 'recomposition' }, S);
-    expect(reco.p).toBe(Math.round(1.8 * 62));
+    expect(reco.p).toBe(124); // 2 g/kg quel que soit l’objectif
+    expect(computeTargets({ ...baseInput, objective: 'prise_de_masse' }, S).p).toBe(124);
   });
 
   it('seuls les glucides changent entre jour training et jour repos', () => {
@@ -135,6 +138,7 @@ describe('structure de la journée', () => {
     const slots = daySlots('training', false, '18:00', S);
     expect(slots.map((s) => s.slot)).toEqual(['petit_dej', 'midi', 'collation', 'pre', 'post', 'soir']);
     expect(slots.find((s) => s.slot === 'pre')!.time).toBe('17h00');
+    expect(slots.find((s) => s.slot === 'collation')!.time).toBe('15h30'); // pas collée au pré-training
   });
 
   it('training à 7h : pré, post puis petit-déjeuner', () => {
@@ -142,11 +146,14 @@ describe('structure de la journée', () => {
     expect(slots.slice(0, 3)).toEqual(['pre', 'post', 'petit_dej']);
   });
 
-  it('jour repos : collation libre à la place du pré / post-training', () => {
-    const slots = daySlots('rest', false, '18:00', S).map((s) => s.slot);
-    expect(slots).not.toContain('pre');
-    expect(slots).not.toContain('post');
-    expect(slots).toContain('collation_libre');
+  it('jour repos : 4 repas, ni pré ni post-training', () => {
+    expect(daySlots('rest', false, '18:00', S).map((s) => s.slot)).toEqual(['petit_dej', 'midi', 'collation', 'soir']);
+  });
+
+  it('le jour training reste toujours plus élevé que le jour repos', () => {
+    const t = computeTargets({ ...baseInput, kcalTraining: 1800, kcalRest: 2000 }, S);
+    expect(t.days.rest!.kcalInput).toBeLessThan(t.days.training!.kcalInput);
+    expect(t.warnings.length).toBeGreaterThan(0);
   });
 
   it('pré-training = crème de riz + banane, post-training = compote + whey', () => {
@@ -160,12 +167,40 @@ describe('structure de la journée', () => {
     }
   });
 
-  it('collation libre du jour repos sans crème de riz ni whey', () => {
+  it('méthode : œufs + sarrasin / crème de riz / avoine le matin, poisson le soir, 4 féculents seulement', () => {
     const t = computeTargets(baseInput, S);
-    for (let seed = 1; seed <= 15; seed++) {
-      const d = generateDay(ctx(seed), { dayType: 'rest', target: t.days.rest!, trainingTime: '18:00' });
-      const libre = d.meals.find((m) => m.slot === 'collation_libre')!;
-      for (const v of libre.variants) for (const it of v.items) expect(['creme_riz', 'whey']).not.toContain(it.food.id);
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const d of generateDays(ctx(seed), t, '18:00')) {
+        const all = (slot: string) => d.meals.filter((m) => m.slot === slot).flatMap((m) => m.variants);
+        for (const v of all('petit_dej')) {
+          const ids = v.items.map((i) => i.food.id);
+          expect(ids).toContain('oeuf');
+          for (const id of ids) expect(['oeuf', 'blanc_oeuf', 'farine_sarrasin', 'creme_riz', 'flocons']).toContain(id);
+          expect(ids.filter((id) => ['farine_sarrasin', 'creme_riz', 'flocons'].includes(id)).length).toBe(1);
+        }
+        for (const v of all('soir')) expect(v.items.filter((i) => ['cabillaud', 'colin', 'merlu', 'dorade', 'saumon', 'truite', 'maquereau', 'sardine'].includes(i.food.id)).length).toBe(1);
+        for (const v of [...all('soir'), ...all('midi')]) {
+          const fec = v.items.filter((i) => ['feculent', 'legumineuse'].includes(i.food.category));
+          expect(fec.length).toBe(1);
+          expect(['riz_basmati', 'riz_complet', 'quinoa', 'pdt', 'patate_douce']).toContain(fec[0].food.id);
+          expect(fec[0].qty % 50).toBe(0);
+        }
+        expect(d.meals.filter((m) => m.slot === 'pre' || m.slot === 'post').length).toBe(d.dayType === 'training' ? 2 : 0);
+      }
+    }
+  });
+
+  it('restrictions : remplacements signalés, la journée reste générée', () => {
+    const t = computeTargets(baseInput, S);
+    expect(methodExceptions(ctx(1))).toEqual([]);
+    const c = ctx(2, { sansPoisson: true, sansOeufs: true, refuseIds: ['banane', 'compote', 'riz_basmati', 'riz_complet', 'quinoa', 'pdt', 'patate_douce'] });
+    expect(methodExceptions(c).length).toBe(5);
+    for (const d of generateDays(c, t, '18:00')) {
+      expect(d.meals.length).toBeGreaterThan(0);
+      for (const m of d.meals) {
+        expect(m.variants[0].items.length).toBeGreaterThan(0);
+        for (const v of m.variants) for (const it of v.items) for (const tag of ['oeuf', 'poisson', 'fruits_de_mer']) expect(it.food.tags).not.toContain(tag);
+      }
     }
   });
 });
@@ -173,10 +208,10 @@ describe('structure de la journée', () => {
 function checkDay(d: DayPlan) {
   expect(d.ok).toBe(true);
   const tot = dayTotals(d);
-  expect(Math.abs(tot.kcal - d.target.kcalInput)).toBeLessThanOrEqual(20);
-  expect(Math.abs(tot.p - d.target.p)).toBeLessThanOrEqual(3);
-  expect(Math.abs(tot.c - d.target.c)).toBeLessThanOrEqual(3);
-  expect(Math.abs(tot.f - d.target.f)).toBeLessThanOrEqual(3);
+  expect(Math.abs(tot.kcal - d.target.kcalInput)).toBeLessThanOrEqual(TOLERANCE.kcal);
+  expect(Math.abs(tot.p - d.target.p)).toBeLessThanOrEqual(TOLERANCE.macro.p);
+  expect(Math.abs(tot.c - d.target.c)).toBeLessThanOrEqual(TOLERANCE.macro.c);
+  expect(Math.abs(tot.f - d.target.f)).toBeLessThanOrEqual(TOLERANCE.macro.f);
   for (const m of d.meals) {
     for (const v of m.variants) {
       for (const it of v.items) {
@@ -188,7 +223,7 @@ function checkDay(d: DayPlan) {
   }
 }
 
-describe('génération : tolérance ±20 kcal / ±3 g', () => {
+describe('génération : journées dans la tolérance', () => {
   const optionSets: Partial<DietOptions>[] = [
     {},
     { vegan: true },
@@ -269,13 +304,13 @@ describe('options alimentaires', () => {
 describe('variantes, verrouillage, régénération', () => {
   const t = computeTargets(baseInput, S);
 
-  it('3 variantes équivalentes à ±2 g par repas', () => {
+  it('3 variantes équivalentes par repas', () => {
     const d = generateDay(ctx(11), { dayType: 'training', target: t.days.training!, trainingTime: '18:00' });
     for (const m of d.meals) {
       if (m.slot === 'pre' || m.slot === 'post') continue;
       expect(m.variants.length).toBe(3);
       const ref = variantMacros(m.variants[0]);
-      for (const v of m.variants) expect(maxMacroGap(variantMacros(v), ref)).toBeLessThanOrEqual(2);
+      for (const v of m.variants) expect(isEquivalent(variantMacros(v), ref)).toBe(true);
     }
   });
 
@@ -310,7 +345,7 @@ describe('équivalences et liste de courses', () => {
   it('150 g de poulet = même quantité de protéines en cabillaud', () => {
     const eq = equivalences(byId('poulet'), 150, 'p', [byId('cabillaud'), byId('boeuf5')]);
     const cab = eq.find((e) => e.food.id === 'cabillaud')!;
-    expect(cab.grams).toBe(Math.round((150 * 23) / 18 / 5) * 5);
+    expect(cab.grams).toBe(200); // 192 g arrondis au chiffre rond
   });
 
   it('liste de courses = jours training × quantités + jours repos × quantités', () => {
@@ -374,9 +409,9 @@ describe('féculents en poids cuit', () => {
     expect(line.grams).toBe(Math.ceil(cookedTotal / first.food.cooked! / 10) * 10);
   });
 
-  it('équivalences en poids cuit : 80 g de riz cru = 210 g cuit', () => {
+  it('équivalences en poids cuit : 80 g de riz cru = 200 g cuit', () => {
     const rice = cooked('riz_basmati');
-    expect(defaultRefGrams(rice, 80)).toBe(210);
+    expect(defaultRefGrams(rice, 80)).toBe(200);
     const pasta = equivalences(rice, 208, 'c', [cooked('pates')])[0];
     // 208 g cuit de riz = 80 g cru = 62,4 g de glucides = 87,9 g de pâtes crues = 202 g cuites -> 200 g
     expect(pasta.grams).toBe(200);

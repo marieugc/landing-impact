@@ -3,6 +3,7 @@ import { ensureSeeded } from './db/db';
 import { BackupPage } from './ui/BackupPage';
 import { DietPage } from './ui/DietPage';
 import { FoodsPage } from './ui/FoodsPage';
+import { NewPlanPage } from './ui/NewPlanPage';
 import { PastePage } from './ui/PastePage';
 import { go, useRoute } from './ui/router';
 import { SettingsPage } from './ui/SettingsPage';
@@ -10,7 +11,8 @@ import { StudentPage } from './ui/StudentPage';
 import { StudentsPage } from './ui/StudentsPage';
 
 const NAV = [
-  { path: '', label: 'Mes élèves', icon: '💜' },
+  { path: '', label: 'Nouveau plan', icon: '✨' },
+  { path: 'eleves', label: 'Mes élèves', icon: '💜' },
   { path: 'mise-en-page', label: 'Mettre en page une diète', icon: '📝' },
   { path: 'aliments', label: 'Aliments', icon: '🥗' },
   { path: 'reglages', label: 'Réglages', icon: '⚙️' },
@@ -27,7 +29,7 @@ export function App() {
       .catch((e) => setError(String(e)));
   }, []);
 
-  const section = route[0] === 'eleve' ? '' : route[0] ?? '';
+  const section = route[0] === 'eleve' ? 'eleves' : route[0] ?? '';
   let page: JSX.Element;
   if (route[0] === 'eleve' && route[2] === 'diete' && route[3]) page = <DietPage key={route[3]} studentId={Number(route[1])} dietId={Number(route[3])} />;
   else if (route[0] === 'eleve' && route[1]) page = <StudentPage key={route[1]} id={route[1] === 'nouvelle' ? null : Number(route[1])} />;
@@ -35,7 +37,8 @@ export function App() {
   else if (route[0] === 'aliments') page = <FoodsPage />;
   else if (route[0] === 'reglages') page = <SettingsPage />;
   else if (route[0] === 'sauvegarde') page = <BackupPage />;
-  else page = <StudentsPage />;
+  else if (route[0] === 'eleves') page = <StudentsPage />;
+  else page = <NewPlanPage />;
 
   return (
     <div className="app">

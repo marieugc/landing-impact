@@ -456,6 +456,12 @@ tbody tr:hover td {
   color: #ffe2a6;
 }
 
+.banner.danger {
+  border-color: rgba(255, 77, 109, 0.7);
+  background: rgba(255, 77, 109, 0.14);
+  color: #ffd0d8;
+}
+
 .banner.info {
   border-color: var(--border-strong);
   background: rgba(176, 38, 255, 0.08);

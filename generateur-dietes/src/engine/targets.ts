@@ -11,6 +11,7 @@ export const OBJECTIVE_LABELS: Record<Objective, string> = {
 export const PHASE_LABELS: Record<Phase, string> = {
   deficit: 'Déficit',
   maintenance: 'Maintenance',
+  surplus: 'Surplus',
   refeed: 'Refeed (+ glucides)',
   diet_break: 'Diet break',
   keto: 'Cétogène + rebonds glucidiques',
@@ -53,6 +54,30 @@ export function estimatedMaintenance(
   settings: Settings,
 ): number {
   return Math.round(mifflinBmr(p.sex, p.weight, p.height, p.age) * activityFactor(p.sessionsPerWeek, settings.activityFactors));
+}
+
+/** Écart minimum entre un jour training et un jour repos (kcal). */
+export const MIN_DAY_GAP = 100;
+
+/** Moyenne visée sur la semaine par rapport à la maintenance. */
+const OBJECTIVE_FACTOR: Record<Objective, number> = { perte_de_gras: 0.85, recomposition: 0.95, prise_de_masse: 1.1 };
+
+/**
+ * Total calorique proposé quand la coach n'en donne pas : maintenance estimée × objectif,
+ * réparti avec 200 kcal de plus les jours training, arrondi à 50 kcal.
+ * Le jour repos ne descend jamais sous le métabolisme de base estimé.
+ */
+export function autoKcal(
+  p: { sex: Sex; weight: number; height: number; age: number; sessionsPerWeek: number; objective: Objective; phase: Phase },
+  settings: Settings,
+): { training: number; rest: number } {
+  const stable = p.phase === 'diet_break' || (p.phase === 'maintenance' && p.objective !== 'recomposition');
+  const avg = estimatedMaintenance(p, settings) * (stable ? 1 : OBJECTIVE_FACTOR[p.objective]);
+  const trainingDays = Math.min(7, Math.max(0, p.sessionsPerWeek));
+  const r50 = (x: number) => Math.round(x / 50) * 50;
+  const bmr = Math.ceil(mifflinBmr(p.sex, p.weight, p.height, p.age) / 50) * 50;
+  const rest = Math.max(bmr, r50(avg - (200 * trainingDays) / 7));
+  return { training: rest + 200, rest };
 }
 
 export interface TargetInput {
@@ -106,12 +131,19 @@ export function computeTargets(input: TargetInput, settings: Settings): TargetRe
     f = fatMin;
   }
 
+  // règle de la méthode : un jour training est toujours plus élevé qu'un jour repos
+  let kcalRest = input.kcalRest;
+  if (kcalRest > input.kcalTraining - MIN_DAY_GAP) {
+    kcalRest = input.kcalTraining - MIN_DAY_GAP;
+    warnings.push(`Jour repos ramené à ${kcalRest} kcal : il doit rester sous le jour training.`);
+  }
+
   const dayTypes = dayTypesForPhase(input.phase);
   const days: Partial<Record<DayType, DayTarget>> = {};
 
   for (const dt of dayTypes) {
     const keto = input.phase === 'keto' && dt !== 'rebond';
-    let kcalInput = dt === 'rest' ? input.kcalRest : input.kcalTraining;
+    let kcalInput = dt === 'rest' ? kcalRest : input.kcalTraining;
     if (dt === 'refeed') kcalInput = Math.round(input.kcalTraining * (1 + settings.refeedCarbPct / 100));
 
     let dp = p;
@@ -133,6 +165,10 @@ export function computeTargets(input: TargetInput, settings: Settings): TargetRe
       df = Math.max(0, df);
     }
     days[dt] = { p: dp, c: dc, f: df, kcal: kcalOf(dp, dc, df), kcalInput, keto };
+  }
+
+  if (days.training && days.rest && days.rest.kcalInput >= days.training.kcalInput) {
+    warnings.push('Avec ces glucides, le jour repos est aussi élevé que le jour training : baisse les glucides du repos.');
   }
 
   return { weightRef, adjusted, p, f, days, dayTypes, warnings };
