@@ -1,0 +1,799 @@
+{
+  "eleve": "Réjeanne",
+  "coach": "Booty Flow Coaching",
+  "titre": "Programme 5 séances · fessiers et silhouette en V",
+  "sousTitre": "3 séances bas du corps · 2 séances haut du corps · cycle de 8 semaines, à commencer après ton feu vert médical",
+  "semaine": [
+    {
+      "jour": "Lundi",
+      "type": "bas",
+      "seance": "Bas A · fessiers"
+    },
+    {
+      "jour": "Mardi",
+      "type": "haut",
+      "seance": "Haut A · dos en V et épaules"
+    },
+    {
+      "jour": "Mercredi",
+      "type": "repos",
+      "seance": "Repos"
+    },
+    {
+      "jour": "Jeudi",
+      "type": "bas",
+      "seance": "Bas B · ischios et fessiers"
+    },
+    {
+      "jour": "Vendredi",
+      "type": "haut",
+      "seance": "Haut B · épaules et bras"
+    },
+    {
+      "jour": "Samedi",
+      "type": "bas",
+      "seance": "Bas C · quadriceps et fessiers"
+    },
+    {
+      "jour": "Dimanche",
+      "type": "repos",
+      "seance": "Repos"
+    }
+  ],
+  "structure": "Durée maximale : 1 h 30, soit 12 min de mobilité, 50 min de corps de séance, 10 min de gainage et abdos, 15 min de cardio et 3 min de marge.\nAu moins un jour entre deux séances bas du corps.\nAucune position assise : tout se fait debout, à genoux ou allongée. Récupère debout.",
+  "notation": "Séries × reps : semaines 1 à 4. Les séries des semaines 5 à 8 sont dans les notes (« Dès S5 »).\nRIR : le nombre de répétitions que tu pourrais encore faire en fin de série.\nDescends en 3 secondes, sans à-coups.\nGenoux dans l'axe du 2e orteil. S'ils rentrent, réduis l'amplitude ou la charge.\nSur une jambe, commence à gauche. La droite fait le même nombre de répétitions, jamais plus.\nBarre de hip thrust : dans le pli des hanches avec une mousse épaisse, jamais sur l'os du bassin.",
+  "echauffementBas": "",
+  "echauffementHaut": "",
+  "extras": [
+    {
+      "titre": "🩺 Avant de commencer",
+      "texte": "Vois ton médecin ou ton kiné avant la première séance Bas A, B ou C. En attendant : séance « Jour sensible » et, s'il est d'accord, les deux séances haut du corps."
+    },
+    {
+      "titre": "🚦 La règle du feu tricolore",
+      "texte": "Note ta douleur de 0 à 10 avant, pendant et le lendemain.\n🟢 Vert · 4/10 ou moins, et elle ne monte pas : séance prévue.\n🟠 Orange · 5 ou 6/10 avant la séance, ou 1 à 2 points de plus pendant : moitié des séries, charges légères, amplitude réduite. Retire l'exercice en cause.\n🔴 Rouge · 7/10 ou plus, douleur qui descend dans la jambe, fourmillements, perte de force : arrête le bas du corps et préviens-moi. Séance « Jour sensible » si elle ne fait pas mal.\nSi la douleur n'est pas revenue à son niveau habituel après 24 h, on allège la séance suivante."
+    },
+    {
+      "titre": "🚨 Appelle le 15 ou va aux urgences",
+      "texte": "Perte de sensibilité entre les jambes, difficulté à uriner ou à te retenir.\nJambe ou pied qui perd de la force, ou douleur qui descend dans les deux jambes.\nMollet gonflé, chaud ou rouge, surtout avec un essoufflement ou une douleur dans la poitrine."
+    },
+    {
+      "titre": "⏳ Mis de côté pour l'instant",
+      "texte": "Soulevé de terre roumain, good morning, étirement des ischios jambe tendue.\nLeg extension, leg curl assis, abduction assise, presse, vélo, rameur.\nÉtirement du pigeon et balle de massage dans la fesse.\nSquat barre et développé au-dessus de la tête.\nMollets chargés, sauts, course, tapis en pente."
+    }
+  ],
+  "seances": [
+    {
+      "emoji": "🍑",
+      "type": "bas",
+      "jour": "Lundi",
+      "titre": "Bas A · fessiers",
+      "focus": "1 h 30 maximum, échauffement et cardio compris",
+      "note": "",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Respiration allongée, pieds au sol",
+          "lien": "",
+          "series": "5 respirations",
+          "tempo": "",
+          "repos": "",
+          "notes": "Expire longtemps, les côtes descendent"
+        },
+        {
+          "n": "E2",
+          "nom": "Mobilité cheville genou au mur",
+          "lien": "",
+          "series": "2 × 10 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Talon au sol, genou vers le 2e orteil. Aucune douleur au mollet"
+        },
+        {
+          "n": "E3",
+          "nom": "Fléchisseurs de hanche, un genou au sol",
+          "lien": "",
+          "series": "2 × 30 s / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Serre la fesse, sans cambrer"
+        },
+        {
+          "n": "E4",
+          "nom": "Rotations de hanche à plat ventre, genoux pliés",
+          "lien": "",
+          "series": "2 × 8",
+          "tempo": "",
+          "repos": "",
+          "notes": "Laisse les pieds s'écarter doucement, petite amplitude"
+        },
+        {
+          "n": "E5",
+          "nom": "Pont fessier tenu",
+          "lien": "",
+          "series": "3 × 20 s",
+          "tempo": "",
+          "repos": "",
+          "notes": "Pousse autant dans les deux talons"
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Hip thrust, machine de préférence",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "2 min",
+          "notes": "Dès S5 : 4 × 8-10. Bassin rentré, pause 2 s en haut. Si t'installer assise fait mal : pont au sol"
+        },
+        {
+          "n": "2",
+          "nom": "Kickback à la poulie, buste penché en appui",
+          "lien": "https://drive.google.com/file/d/1f1IhYavi6JtXSuN3WcI_vHioNtu0nqYe/view?usp=drive_link",
+          "series": "2 × 12 / jambe",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Dès S5 : 3 × 10-12 / jambe. Genou plié, la cuisse ne dépasse pas l'alignement du dos"
+        },
+        {
+          "n": "3",
+          "nom": "Step-up, main en appui",
+          "lien": "",
+          "series": "2 × 8 / jambe",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Dès S5 : 3 × 8-10 / jambe. Marche de 15 à 20 cm, puis 30 cm dès S5. Pousse dans tout le pied, genou dans l'axe"
+        },
+        {
+          "n": "4",
+          "nom": "Extension de hanches à plat ventre sur banc, genoux pliés (dès S5)",
+          "lien": "",
+          "series": "2 × 12-15",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Pas avant la semaine 5. Mousse sous le bassin, monte sans cambrer"
+        },
+        {
+          "n": "5",
+          "nom": "Abduction debout à la poulie",
+          "lien": "",
+          "series": "2 × 12 / jambe",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Dès S5 : 2 × 15 / jambe. Petite amplitude, bassin immobile"
+        },
+        {
+          "n": "6",
+          "nom": "Dead bug",
+          "lien": "",
+          "series": "3 × 6 / côté",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Dos immobile"
+        },
+        {
+          "n": "7",
+          "nom": "Pallof press debout",
+          "lien": "",
+          "series": "2 × 10 / côté",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Résiste à la rotation"
+        },
+        {
+          "n": "8",
+          "nom": "Cardio : marche à plat ou elliptique",
+          "lien": "",
+          "series": "15 min",
+          "tempo": "",
+          "repos": "",
+          "notes": "Résistance faible, sans pente"
+        }
+      ]
+    },
+    {
+      "emoji": "💪",
+      "type": "haut",
+      "jour": "Mardi",
+      "titre": "Haut A · dos en V et épaules",
+      "focus": "1 h 30 maximum, échauffement et cardio compris",
+      "note": "",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Dos rond, dos creux à quatre pattes",
+          "lien": "",
+          "series": "1 × 8",
+          "tempo": "",
+          "repos": "",
+          "notes": "Lent"
+        },
+        {
+          "n": "E2",
+          "nom": "Livre ouvert, allongée sur le côté",
+          "lien": "",
+          "series": "1 × 8 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Coussin sous la hanche. Si l'appui fait mal, fais la rotation à quatre pattes"
+        },
+        {
+          "n": "E3",
+          "nom": "Glissés de bras au mur",
+          "lien": "",
+          "series": "2 × 8",
+          "tempo": "",
+          "repos": "",
+          "notes": "Monte seulement tant que le dos ne se cambre pas"
+        },
+        {
+          "n": "E4",
+          "nom": "Écartés à l'élastique",
+          "lien": "",
+          "series": "2 × 15",
+          "tempo": "",
+          "repos": "",
+          "notes": "Épaules basses"
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Tirage vertical à genoux, poulie haute, prise neutre",
+          "lien": "",
+          "series": "3 × 10",
+          "tempo": "",
+          "repos": "90 s",
+          "notes": "Dès S5 : 4 × 8-10. Tire les coudes vers les hanches, côtes basses"
+        },
+        {
+          "n": "2",
+          "nom": "Rowing haltères, poitrine sur banc incliné",
+          "lien": "",
+          "series": "3 × 10",
+          "tempo": "",
+          "repos": "90 s",
+          "notes": "Dès S5 : 4 × 8-10. Debout, buste appuyé. Le bas du dos ne travaille pas"
+        },
+        {
+          "n": "3",
+          "nom": "Pull-over debout à la poulie",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Dès S5 : 3 × 12-15. Genoux souples, bras presque tendus"
+        },
+        {
+          "n": "4",
+          "nom": "Élévation latérale à la poulie",
+          "lien": "",
+          "series": "3 × 15 / bras",
+          "tempo": "",
+          "repos": "30 s",
+          "notes": "Dès S5 : 4 × 12-15 / bras. Coude légèrement plié, sans élan"
+        },
+        {
+          "n": "5a",
+          "nom": "Face pull",
+          "lien": "",
+          "series": "2 × 15",
+          "tempo": "",
+          "repos": "0",
+          "notes": "Dès S5 : 3 × 15. Enchaîner avec le 5b"
+        },
+        {
+          "n": "5b",
+          "nom": "Extension triceps à la corde",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Dès S5 : 3 × 10-12. Coudes fixes. En S1-4, fais la 3e série seule"
+        },
+        {
+          "n": "6",
+          "nom": "Y-T-W, buste appuyé sur banc incliné",
+          "lien": "",
+          "series": "2 × 6 de chaque",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Gainage dorsal, sans charge"
+        },
+        {
+          "n": "7",
+          "nom": "Planche sur les avant-bras",
+          "lien": "",
+          "series": "3 × 20 s",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Bassin rentré, fesses serrées"
+        },
+        {
+          "n": "8",
+          "nom": "Cardio : marche à plat ou elliptique",
+          "lien": "",
+          "series": "15 min",
+          "tempo": "",
+          "repos": "",
+          "notes": "Résistance faible, sans pente"
+        }
+      ]
+    },
+    {
+      "emoji": "🔥",
+      "type": "bas",
+      "jour": "Jeudi",
+      "titre": "Bas B · ischios et fessiers",
+      "focus": "1 h 30 maximum, échauffement et cardio compris",
+      "note": "",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Respiration allongée, pieds au sol",
+          "lien": "",
+          "series": "5 respirations",
+          "tempo": "",
+          "repos": "",
+          "notes": "Expire longtemps, les côtes descendent"
+        },
+        {
+          "n": "E2",
+          "nom": "Mobilité cheville genou au mur",
+          "lien": "",
+          "series": "2 × 10 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Talon au sol, genou vers le 2e orteil. Aucune douleur au mollet"
+        },
+        {
+          "n": "E3",
+          "nom": "Fléchisseurs de hanche, un genou au sol",
+          "lien": "",
+          "series": "2 × 30 s / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Serre la fesse, sans cambrer"
+        },
+        {
+          "n": "E4",
+          "nom": "Rotations de hanche à plat ventre, genoux pliés",
+          "lien": "",
+          "series": "2 × 8",
+          "tempo": "",
+          "repos": "",
+          "notes": "Laisse les pieds s'écarter doucement, petite amplitude"
+        },
+        {
+          "n": "E5",
+          "nom": "Pont fessier tenu",
+          "lien": "",
+          "series": "3 × 20 s",
+          "tempo": "",
+          "repos": "",
+          "notes": "Pousse autant dans les deux talons"
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Leg curl allongé",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "90 s",
+          "notes": "Dès S5 : 4 × 8-10. Mousse sous le bassin, hanches plaquées"
+        },
+        {
+          "n": "2",
+          "nom": "Pont fessier, pieds un peu avancés",
+          "lien": "",
+          "series": "3 × 10",
+          "tempo": "",
+          "repos": "90 s",
+          "notes": "Dès S5 : 3 × 10-12 avec charge. Tire les talons vers toi sans les bouger. Rapproche les pieds si ça crampe"
+        },
+        {
+          "n": "3",
+          "nom": "Leg curl au sol, pieds sur ballon ou glisseurs",
+          "lien": "",
+          "series": "2 × 6-8, descente seule",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Dès S5 : 3 × 8-10. Bassin haut, 4 s de descente"
+        },
+        {
+          "n": "4",
+          "nom": "Kickback à la poulie",
+          "lien": "https://drive.google.com/file/d/1f1IhYavi6JtXSuN3WcI_vHioNtu0nqYe/view?usp=drive_link",
+          "series": "2 × 12 / jambe",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "S1 à S4 seulement. Même réglage que lundi. Remplacé par le 5 dès S5"
+        },
+        {
+          "n": "5",
+          "nom": "Pull-through à la poulie, genoux pliés (dès S5)",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "90 s",
+          "notes": "Pas avant la semaine 5. Dos neutre, descends à mi-chemin. Stop si ça tire dans la jambe"
+        },
+        {
+          "n": "6",
+          "nom": "Bird dog",
+          "lien": "",
+          "series": "3 × 6 / côté, tenu 5 s",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Dos plat, bassin immobile"
+        },
+        {
+          "n": "7",
+          "nom": "Gainage latéral sur les genoux",
+          "lien": "",
+          "series": "2 × 20 s / côté",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Si l'appui sur la hanche fait mal : Pallof press"
+        },
+        {
+          "n": "8",
+          "nom": "Cardio : marche à plat ou elliptique",
+          "lien": "",
+          "series": "15 min",
+          "tempo": "",
+          "repos": "",
+          "notes": "Résistance faible, sans pente"
+        }
+      ]
+    },
+    {
+      "emoji": "💪",
+      "type": "haut",
+      "jour": "Vendredi",
+      "titre": "Haut B · épaules et bras",
+      "focus": "1 h 30 maximum, échauffement et cardio compris",
+      "note": "",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Dos rond, dos creux à quatre pattes",
+          "lien": "",
+          "series": "1 × 8",
+          "tempo": "",
+          "repos": "",
+          "notes": "Lent"
+        },
+        {
+          "n": "E2",
+          "nom": "Livre ouvert, allongée sur le côté",
+          "lien": "",
+          "series": "1 × 8 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Coussin sous la hanche. Si l'appui fait mal, fais la rotation à quatre pattes"
+        },
+        {
+          "n": "E3",
+          "nom": "Glissés de bras au mur",
+          "lien": "",
+          "series": "2 × 8",
+          "tempo": "",
+          "repos": "",
+          "notes": "Monte seulement tant que le dos ne se cambre pas"
+        },
+        {
+          "n": "E4",
+          "nom": "Écartés à l'élastique",
+          "lien": "",
+          "series": "2 × 15",
+          "tempo": "",
+          "repos": "",
+          "notes": "Épaules basses"
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Landmine press debout, un bras",
+          "lien": "",
+          "series": "3 × 10 / bras",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Dès S5 : 4 × 8-10 / bras. Pousse en diagonale, côtes basses, sans cambrer"
+        },
+        {
+          "n": "2",
+          "nom": "Élévation latérale haltères, buste appuyé sur banc incliné",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Dès S5 : 4 × 12-15. Monte jusqu'à hauteur d'épaule"
+        },
+        {
+          "n": "3",
+          "nom": "Tirage unilatéral à genoux à la poulie",
+          "lien": "",
+          "series": "3 × 10 / bras",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Dès S5 : 3 × 10-12 / bras. Coude près du corps, vers la hanche"
+        },
+        {
+          "n": "4",
+          "nom": "Oiseau, buste appuyé sur banc incliné",
+          "lien": "",
+          "series": "3 × 15",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Charge légère, nuque longue"
+        },
+        {
+          "n": "5",
+          "nom": "Pompes mains surélevées",
+          "lien": "",
+          "series": "2 × 8",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Dès S5 : 3 × 8-12. Corps aligné"
+        },
+        {
+          "n": "6a",
+          "nom": "Curl haltères debout",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "0",
+          "notes": "Dès S5 : 3 × 10. Enchaîner avec le 6b"
+        },
+        {
+          "n": "6b",
+          "nom": "Extension triceps à la barre, poulie",
+          "lien": "",
+          "series": "3 × 12",
+          "tempo": "",
+          "repos": "60 s",
+          "notes": "Dès S5 : 3 × 10. Coudes fixes"
+        },
+        {
+          "n": "7",
+          "nom": "Pallof press debout",
+          "lien": "",
+          "series": "3 × 10 / côté",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Résiste à la rotation"
+        },
+        {
+          "n": "8",
+          "nom": "Dead bug",
+          "lien": "",
+          "series": "2 × 8 / côté",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Dos immobile"
+        },
+        {
+          "n": "9",
+          "nom": "Cardio : marche à plat ou elliptique",
+          "lien": "",
+          "series": "15 min",
+          "tempo": "",
+          "repos": "",
+          "notes": "Résistance faible, sans pente"
+        }
+      ]
+    },
+    {
+      "emoji": "🍑",
+      "type": "bas",
+      "jour": "Samedi",
+      "titre": "Bas C · quadriceps et fessiers",
+      "focus": "1 h 30 maximum, échauffement et cardio compris",
+      "note": "",
+      "echauffement": [
+        {
+          "n": "E1",
+          "nom": "Respiration allongée, pieds au sol",
+          "lien": "",
+          "series": "5 respirations",
+          "tempo": "",
+          "repos": "",
+          "notes": "Expire longtemps, les côtes descendent"
+        },
+        {
+          "n": "E2",
+          "nom": "Mobilité cheville genou au mur",
+          "lien": "",
+          "series": "2 × 10 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Talon au sol, genou vers le 2e orteil. Aucune douleur au mollet"
+        },
+        {
+          "n": "E3",
+          "nom": "Fléchisseurs de hanche, un genou au sol",
+          "lien": "",
+          "series": "2 × 30 s / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Serre la fesse, sans cambrer"
+        },
+        {
+          "n": "E4",
+          "nom": "Rotations de hanche à plat ventre, genoux pliés",
+          "lien": "",
+          "series": "2 × 8",
+          "tempo": "",
+          "repos": "",
+          "notes": "Laisse les pieds s'écarter doucement, petite amplitude"
+        },
+        {
+          "n": "E5",
+          "nom": "Pont fessier tenu",
+          "lien": "",
+          "series": "3 × 20 s",
+          "tempo": "",
+          "repos": "",
+          "notes": "Pousse autant dans les deux talons"
+        }
+      ],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Goblet squat, talons surélevés de 2 à 3 cm, banc derrière toi",
+          "lien": "",
+          "series": "3 × 8",
+          "tempo": "",
+          "repos": "2 min",
+          "notes": "Dès S5 : 3 × 8-10. Banc haut, puis plus bas dès S5. Effleure-le sans t'asseoir. Filme-toi de face"
+        },
+        {
+          "n": "2",
+          "nom": "Spanish squat, élastique derrière les genoux",
+          "lien": "",
+          "series": "3 × 30 s tenu",
+          "tempo": "",
+          "repos": "90 s",
+          "notes": "Dès S5 : 3 × 12. Buste droit, genoux ouverts"
+        },
+        {
+          "n": "3",
+          "nom": "Split squat, mains en appui",
+          "lien": "",
+          "series": "2 × 8 / jambe",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Dès S5 : 3 × 8-10 / jambe. Mi-amplitude en S1-4. Pousse dans le pied avant, bassin droit"
+        },
+        {
+          "n": "4",
+          "nom": "Reverse nordic à genoux, avec assistance",
+          "lien": "",
+          "series": "2 × 8",
+          "tempo": "",
+          "repos": "75 s",
+          "notes": "Dès S5 : 3 × 10. Mousse sous les genoux, recule en bloc. Stop si douleur au genou"
+        },
+        {
+          "n": "5",
+          "nom": "Planche sur les avant-bras",
+          "lien": "",
+          "series": "3 × 20-30 s",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Bassin rentré"
+        },
+        {
+          "n": "6",
+          "nom": "Dead bug",
+          "lien": "",
+          "series": "2 × 8 / côté",
+          "tempo": "",
+          "repos": "45 s",
+          "notes": "Dos immobile"
+        },
+        {
+          "n": "7",
+          "nom": "Cardio : marche à plat ou elliptique",
+          "lien": "",
+          "series": "15 min",
+          "tempo": "",
+          "repos": "",
+          "notes": "Résistance faible, sans pente"
+        }
+      ]
+    },
+    {
+      "emoji": "🌿",
+      "type": "bas",
+      "jour": "Jour sensible",
+      "titre": "Séance jour sensible",
+      "focus": "25 min, remplace une séance bas en feu rouge",
+      "note": "Aucun exercice ne doit faire monter la douleur : retire celui qui la réveille.",
+      "echauffement": [],
+      "exercices": [
+        {
+          "n": "1",
+          "nom": "Respiration allongée, pieds au sol",
+          "lien": "",
+          "series": "10 respirations",
+          "tempo": "",
+          "repos": "",
+          "notes": "Coussin sous le bassin si besoin"
+        },
+        {
+          "n": "2",
+          "nom": "Contraction douce des fessiers à plat ventre",
+          "lien": "",
+          "series": "3 × 5, tenue 5 s",
+          "tempo": "",
+          "repos": "",
+          "notes": "Environ la moitié de ta force"
+        },
+        {
+          "n": "3",
+          "nom": "Dead bug, un membre à la fois",
+          "lien": "",
+          "series": "2 × 6 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Dos immobile"
+        },
+        {
+          "n": "4",
+          "nom": "Bird dog, petite amplitude",
+          "lien": "",
+          "series": "2 × 5 / côté",
+          "tempo": "",
+          "repos": "",
+          "notes": "Jambe basse, ne tends pas complètement le genou"
+        },
+        {
+          "n": "5",
+          "nom": "Marche à plat",
+          "lien": "",
+          "series": "10 min maximum",
+          "tempo": "",
+          "repos": "",
+          "notes": "Arrête si une douleur se réveille"
+        }
+      ]
+    }
+  ],
+  "progression": "La semaine 1 commence après ton feu vert médical. Change une seule chose à la fois : la charge, l'amplitude ou l'exercice.\nPour passer à la semaine 5, il faut les quatre : douleur à 4/10 ou moins depuis 2 semaines, aucune douleur qui descend dans la jambe, genoux dans l'axe sur 8 goblet squats en vidéo, 10 secondes stables sur la jambe gauche avec un doigt au mur. S'il en manque un, reste sur la version S1-4.\nTests à refaire en S4 et S8 : squat de face, équilibre sur une jambe, distance pied-mur au test de cheville, rotation de hanche des deux côtés.",
+  "cycle": [
+    {
+      "semaines": "S1-2",
+      "objectif": "RIR 3-4. Apprendre les placements, trouver des charges faciles."
+    },
+    {
+      "semaines": "S3",
+      "objectif": "RIR 3. Ajouter 1 à 2 répétitions par série."
+    },
+    {
+      "semaines": "S4",
+      "objectif": "RIR 2-3. Garder les charges, refaire les tests."
+    },
+    {
+      "semaines": "S5",
+      "objectif": "RIR 3. Passer aux nouvelles séries, sans monter les charges."
+    },
+    {
+      "semaines": "S6-7",
+      "objectif": "RIR 2, puis 1 sur machines et poulies. Monter de 2,5 à 5 % quand toutes les séries sont au maximum de répétitions."
+    },
+    {
+      "semaines": "S8",
+      "objectif": "RIR 3, moitié des séries. Récupérer et refaire les tests."
+    }
+  ],
+  "decharge": "",
+  "pourquoi": "",
+  "alerte": "",
+  "regles": []
+}
