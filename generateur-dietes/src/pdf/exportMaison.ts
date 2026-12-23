@@ -1,449 +1,257 @@
-import { jsPDF } from 'jspdf';
-import blackItalicUrl from '../assets/fonts/Archivo-BlackItalic.ttf?url';
-import boldUrl from '../assets/fonts/Archivo-Bold.ttf?url';
-import regularUrl from '../assets/fonts/Archivo-Regular.ttf?url';
+import type { jsPDF } from 'jspdf';
 import { defaultRefGrams, EQUIVALENCE_GROUPS, equivalences } from '../engine/equivalences';
 import { dayTotals } from '../engine/generator';
-import { servedGramsOf, variantMacros } from '../engine/nutrition';
+import { fiberOf } from '../engine/foods';
+import { gramsOf, variantMacros } from '../engine/nutrition';
 import type { Settings } from '../engine/settings';
 import type { ShoppingGroup } from '../engine/shopping';
 import { OBJECTIVE_LABELS } from '../engine/targets';
-import type { DayType, Diet, Food, MealItem, SlotKind, Student } from '../engine/types';
-import type { PdfLogo, RGB } from './brand';
+import type { DayType, Diet, Food, MealItem, MealVariant, SlotKind, Student } from '../engine/types';
+import type { PdfLogo } from './brand';
+import { htmlToPdf } from './domToPdf';
 
-/**
- * PDF au modèle Booty Flow : bandeau violet avec logo, cartes de macros, une carte par repas
- * avec les choix numérotés, une page par type de journée, puis équivalences et repères.
- */
+/** Feuille de style d'origine des plans Booty Flow (Anaïs, Khadija, Alma…) : mêmes mesures, couleurs et polices. */
+const CSS = `
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:Medium;color:#1d0f3a;background:#fff;-webkit-text-size-adjust:100%}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#f8f5ff;display:flex;flex-direction:column}
+.hero{position:relative;padding:3mm 15mm 0;background:#2a0b55;color:#fff;overflow:hidden;flex:none}
+.logo{display:block;margin:0 auto;width:66mm;border-radius:3mm}
+.eyebrow{margin-top:2.5mm;font-family:WideBold;letter-spacing:.42em;font-size:8.6pt;line-height:1.2;color:#c9a6ff;white-space:nowrap}
+.name{font-family:BlackItalic;font-size:36pt;line-height:1;letter-spacing:-.01em;margin-top:1mm;white-space:nowrap}
+.title{font-family:BlackItalic;font-size:36pt;line-height:1.05;color:#ead9ff;white-space:nowrap}
+.title small{font-size:.86em}
+.subrow{display:flex;align-items:center;justify-content:space-between;padding:6mm 0 9mm}
+.pill{display:inline-block;background:#e6cdfd;color:#1d0f3a;border-radius:20mm;padding:2mm 5mm;font-family:WideBlack;letter-spacing:.14em;font-size:10pt;line-height:1.2;white-space:nowrap}
+.pill .sub{font-family:SemiBold;letter-spacing:.06em;font-size:8.5pt;color:#5a2aa8;margin-left:2mm}
+.emoji{font-size:21pt;margin-right:3mm;line-height:1}
+.body{flex:1;min-height:0;padding:6mm 15mm 0;margin-bottom:3mm}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm}
+.stat{background:#fff;border:1px solid #e3d6fb;border-radius:4mm;height:19mm;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.stat b{font-family:ExtraBold;font-weight:400;font-size:17pt;color:#3c1288;letter-spacing:-.01em}
+.stat span{font-family:WideBold;letter-spacing:.3em;font-size:6pt;color:#a98ad8;margin-top:1mm}
+.stat.main{border:none;background:#5a1fae}
+.stat.main b{color:#fff}.stat.main span{color:#cdb3f7}
+.chips{display:flex;flex-wrap:wrap;gap:2.5mm;margin-top:4mm}
+.chip{background:#ece2fd;border-radius:2.5mm;padding:1.5mm 3mm;font-family:SemiBold;font-size:7.6pt;line-height:1.2;color:#1d0f3a}
+.chip em{font-style:normal;color:#6a2ed6;font-family:SemiBold}
+.thead{display:grid;grid-template-columns:52mm 1fr 22mm;padding:5mm 4mm 2.5mm;font-family:WideBold;letter-spacing:.38em;font-size:6.4pt;line-height:1.2;color:#9a72d8}
+.thead div:last-child{text-align:center}
+.row{display:grid;grid-template-columns:52mm 1fr 22mm;align-items:center;background:#fff;border:1px solid #e6dcfa;border-left:1.2mm solid #a46cf2;border-radius:2.2mm;padding:3.2mm 4mm;margin-bottom:2.6mm;min-height:13mm}
+.meal{font-family:ExtraBold;font-size:11pt;line-height:1.2;color:#1d0f3a;display:flex;flex-direction:column}
+.meal .t{display:flex;align-items:center;gap:1.6mm}
+.meal .ic{font-size:10.5pt}
+.meal small{font-family:Medium;font-size:6.6pt;color:#7a3fd6;margin-top:.6mm;padding-left:6mm}
+.food{font-size:8.7pt;line-height:1.5;padding-right:3mm}
+.food .opt{padding-left:5.5mm;position:relative}
+.food .opt+.opt{margin-top:.8mm}
+.num{position:absolute;left:0;top:.45mm;width:3.6mm;height:3.6mm;border-radius:50%;background:#ece2fd;color:#5a1fc0;font-family:ExtraBold;font-size:6pt;line-height:3.6mm;text-align:center}
+.kcal{text-align:center;font-family:ExtraBold;font-size:11pt;color:#5a1fc0}
+.foot{flex:none;display:flex;justify-content:space-between;padding:0 15mm 9mm;font-family:WideBold;letter-spacing:.38em;font-size:6.4pt;line-height:1.2;color:#a98ad8}
+.hero.compact .subrow{padding:5mm 0 7mm}
+.sect{font-family:WideBold;letter-spacing:.38em;font-size:6.6pt;line-height:1.2;color:#9a72d8;margin:5mm 0 2.5mm 1mm}
+.sect:first-child{margin-top:0}
+.eq{display:grid;grid-template-columns:52mm 1fr;align-items:center;background:#fff;border:1px solid #e6dcfa;border-left:1.2mm solid #a46cf2;border-radius:2.2mm;padding:3mm 4mm;margin-bottom:2.2mm}
+.eq .k{font-family:ExtraBold;font-size:9.5pt;line-height:1.25;padding-right:3mm}
+.eq .k small{display:block;font-family:Medium;font-size:6.6pt;color:#7a3fd6;margin-top:.5mm}
+.eq .v{font-size:8.6pt;line-height:1.5}
+.eq .v i{font-style:normal;color:#b79be6}
+.rule{display:grid;grid-template-columns:9mm 1fr;align-items:start;background:#fff;border:1px solid #e6dcfa;border-radius:2.2mm;padding:3mm 4mm;margin-bottom:2.2mm;font-size:8.6pt;line-height:1.5}
+.rule .ic{font-size:11pt;line-height:1.2}
+.rule b{font-family:ExtraBold;font-weight:400}
+.note{margin-top:3mm;background:#ece2fd;border-radius:2.5mm;padding:3mm 4mm;font-size:7.8pt;line-height:1.5;color:#3a2066}
+.note b{font-family:ExtraBold;font-weight:400}
+.t1 .row{padding-top:2.2mm;padding-bottom:2.2mm;margin-bottom:2mm}.t1 .food{line-height:1.38}.t1 .thead{padding-top:4mm}
+.t2 .row{padding-top:1.7mm;padding-bottom:1.7mm;margin-bottom:1.6mm;min-height:11mm}.t2 .food{font-size:8.1pt;line-height:1.32}.t2 .num{top:.2mm}.t2 .thead{padding-top:3mm;padding-bottom:2mm}.t2 .body{padding-top:4mm}.t2 .subrow{padding:4mm 0 5mm}
+.t3 .food{font-size:7.4pt;line-height:1.26}.t3 .food .opt+.opt{margin-top:.4mm}.t3 .num{top:0;transform:none}.t3 .eq,.t3 .rule{padding-top:2mm;padding-bottom:2mm;margin-bottom:1.6mm}.t3 .logo{width:52mm}
+`;
 
-const INK: RGB = [29, 15, 58];
-const PAGE: RGB = [248, 245, 255];
-const VIOLET: RGB = [60, 18, 136];
-const ACCENT: RGB = [150, 80, 230];
-const SOFT: RGB = [150, 118, 205];
-const CHIP: RGB = [236, 226, 253];
-const LINE: RGB = [227, 214, 251];
-
-const DAY_TITLE: Record<DayType, string> = { training: 'JOURS TRAINING', rest: 'JOURS OFF', refeed: 'JOUR REFEED', rebond: 'JOUR REBOND' };
-const DAY_EMOJI: Record<DayType, string> = { training: '🏋️', rest: '😴', refeed: '⚡', rebond: '⚡' };
+const DAY: Record<DayType, { title: string; emoji: string }> = {
+  training: { title: 'JOURS TRAINING', emoji: '🏋️‍♀️' },
+  rest: { title: 'JOURS OFF', emoji: '😴' },
+  refeed: { title: 'JOUR REFEED', emoji: '⚡' },
+  rebond: { title: 'JOUR REBOND', emoji: '⚡' },
+};
 const MEAL: Record<SlotKind, { icon: string; name: string; hint: string }> = {
   petit_dej: { icon: '🍳', name: 'Petit-déjeuner', hint: '' },
   midi: { icon: '🍽️', name: 'Déjeuner', hint: '' },
-  collation: { icon: '🍏', name: 'Collation', hint: 'après-midi' },
+  collation: { icon: '🍎', name: 'Collation', hint: '' },
   collation_libre: { icon: '🍓', name: 'Collation', hint: '' },
-  pre: { icon: '⚡', name: 'Pré-training', hint: '1 h avant' },
-  post: { icon: '💪', name: 'Post-training', hint: 'juste après' },
+  pre: { icon: '⚡', name: 'Pré-training', hint: '1h avant la séance' },
+  post: { icon: '💪', name: 'Post-training', hint: 'juste après la séance' },
   soir: { icon: '🌙', name: 'Dîner', hint: '' },
 };
 
-/** Caractères présents dans la police embarquée (emojis du message personnel retirés). */
-const clean = (s: string) => s.replace(/\u202f/g, '\u00a0').replace(/[^\n\x20-\xffœŒŸ’‘“”–—…•−×→€]/gu, '').replace(/ {2,}/g, ' ');
-
-async function base64(url: string): Promise<string> {
-  const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
-  let s = '';
-  for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
-  return btoa(s);
-}
-
-/** Emoji dessiné par le navigateur puis inséré en image (les polices PDF n'ont pas d'emojis). */
-function emojiPng(e: string): string | null {
-  const c = document.createElement('canvas');
-  c.width = c.height = 96;
-  const x = c.getContext('2d');
-  if (!x) return null;
-  x.font = '72px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-  x.textAlign = 'center';
-  x.textBaseline = 'middle';
-  x.fillText(e, 48, 52);
-  return c.toDataURL('image/png');
-}
-
-/** Bandeau violet : dégradé et halo dessinés une fois, en image. */
-function heroImage(ratio: number): string {
-  const c = document.createElement('canvas');
-  c.width = 1240;
-  c.height = Math.round(1240 * ratio);
-  const x = c.getContext('2d') as CanvasRenderingContext2D;
-  const g = x.createLinearGradient(0, 0, c.width * 0.5, c.height);
-  g.addColorStop(0, '#2a0b55');
-  g.addColorStop(0.45, '#3a0f78');
-  g.addColorStop(1, '#1c0640');
-  x.fillStyle = g;
-  x.fillRect(0, 0, c.width, c.height);
-  const r = x.createRadialGradient(c.width * 0.85, 0, 0, c.width * 0.85, 0, c.width * 0.45);
-  r.addColorStop(0, 'rgba(150,80,240,.5)');
-  r.addColorStop(1, 'rgba(150,80,240,0)');
-  x.fillStyle = r;
-  x.fillRect(0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', 0.92);
-}
-
-/** Logo aux coins arrondis, posé sur le violet du bandeau. */
-function roundedLogo(logo: PdfLogo): Promise<string> {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = 900;
-      c.height = Math.round(900 * logo.ratio);
-      const x = c.getContext('2d') as CanvasRenderingContext2D;
-      x.beginPath();
-      x.roundRect(0, 0, c.width, c.height, 36);
-      x.clip();
-      x.drawImage(img, 0, 0, c.width, c.height);
-      resolve(c.toDataURL('image/png'));
-    };
-    img.onerror = () => resolve(logo.data);
-    img.src = logo.data;
-  });
-}
-
-/** « riz basmati cuit 200 g », « 3 œufs », « 1 banane » */
-export function itemText(it: MealItem): string {
-  const f = it.food;
-  if (f.unitWeight) {
-    const l = f.unitLabel ?? 'unité';
-    return `${it.qty} ${l}${it.qty > 1 && !/[sx]$/.test(l) ? 's' : ''}${f.id === 'oeuf' ? (it.qty > 1 ? ' entiers' : ' entier') : ''}`;
-  }
-  const name = f.name.replace(/\s*\(.*?\)/g, '').replace(/^([A-ZÀ-ÝŒ])(?=[a-zà-ÿœ' ])/, (m) => m.toLowerCase());
-  if (f.weighedCooked) return `${name} (${cookedWord(f)}) ${Math.round(it.qty)}\u00a0g`;
-  if (['pre_creme_riz', 'gluc_farine'].some((r) => f.roles.includes(r as never))) return `${name} ${Math.round(it.qty)}\u00a0g (à sec)`;
-  return `${name} ${Math.round(it.qty)}\u00a0g`;
-}
-const cookedWord = (f: Food) => (/^(patate|pomme|polenta|semoule)/i.test(f.name) ? 'cuite' : /^(pâtes|lentilles)/i.test(f.name) ? 'cuites' : 'cuit');
+/** Texte sûr pour le HTML, limité aux caractères de la police (emojis du message retirés). */
+const esc = (s: string) =>
+  s
+    .replace(/\u202f/g, '\u00a0')
+    .replace(/'/g, '’')
+    .replace(/[^\n\x20-\xffœŒŸ’‘“”–—…•−×→€]/gu, '')
+    .replace(/ {2,}/g, ' ')
+    .trim()
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+const em = (e: string, cls = '') => `<span class="em ${cls}">${e}</span>`;
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const r5 = (n: number) => Math.round(n / 5) * 5;
+const G = '\u00a0g';
 
-export async function exportMaisonPdf(args: {
+/** « riz basmati cuit », « pommes de terre cuites » */
+function foodName(f: Food): string {
+  const name = f.name.replace(/\s*\(.*?\)/g, '').replace(/^([A-ZÀ-ÝŒ])(?=[a-zà-ÿœ' ])/, (m) => m.toLowerCase());
+  if (f.id === 'pdt') return f.weighedCooked ? 'pommes de terre cuites' : 'pommes de terre';
+  if (!f.weighedCooked) return name;
+  return `${name} ${/^(patate|polenta|semoule)/.test(name) ? 'cuite' : /^(pâtes|lentilles)/.test(name) ? 'cuites' : /^(pois|haricots)/.test(name) ? 'cuits' : 'cuit'}`;
+}
+
+export function itemText(it: MealItem): string {
+  const f = it.food;
+  if (!f.unitWeight) return `${foodName(f)} ${Math.round(it.qty)}${G}`;
+  const l = f.unitLabel ?? 'unité';
+  const many = it.qty > 1;
+  return `${it.qty}\u00a0${l}${many && !/[sx]$/.test(l) ? 's' : ''}${f.id === 'oeuf' ? (many ? ' entiers' : ' entier') : ''}`;
+}
+const variantText = (v: MealVariant) => esc(capital(v.items.map(itemText).join(', ')));
+
+export interface MaisonInput {
   diet: Diet;
   student: Student;
   settings: Settings;
   foods: Food[];
   shopping: ShoppingGroup[];
+  /** plusieurs choix numérotés par repas (sinon un seul repas, comme sur les plans d'origine) */
+  choices: boolean;
   equivalences: boolean;
   withShopping: boolean;
   logo: PdfLogo | null;
-}): Promise<void> {
-  const { diet, student, settings, foods, shopping, logo } = args;
-  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
-  const [reg, bold, black] = await Promise.all([regularUrl, boldUrl, blackItalicUrl].map(base64));
-  for (const [data, style] of [[reg, 'normal'], [bold, 'bold'], [black, 'bolditalic']]) {
-    doc.addFileToVFS(`Archivo-${style}.ttf`, data);
-    doc.addFont(`Archivo-${style}.ttf`, 'Archivo', style);
-  }
-  const W = 210;
-  const H = 297;
-  const M = 15;
-  const CW = W - 2 * M;
-  const emojis = new Map<string, string | null>();
-  const emoji = (e: string, x: number, y: number, s: number) => {
-    if (!emojis.has(e)) emojis.set(e, emojiPng(e));
-    const d = emojis.get(e);
-    if (d) doc.addImage(d, 'PNG', x, y, s, s, 'e' + e.codePointAt(0), 'FAST');
-  };
-  const font = (style: 'normal' | 'bold' | 'bolditalic', size: number, color: RGB) => {
-    doc.setFont('Archivo', style);
-    doc.setFontSize(size);
-    doc.setTextColor(...color);
-  };
-  const lh = (size: number) => size * 0.3528 * 1.28;
-  const wrap = (s: string, w: number) => doc.splitTextToSize(clean(s), w) as string[];
-  const logoImg = logo ? await roundedLogo(logo) : null;
-  const objective = OBJECTIVE_LABELS[diet.objective].toUpperCase();
-  const footers: string[] = [];
-  let first = true;
+}
 
-  /** Nouvelle page avec son bandeau ; renvoie la position sous le bandeau. */
-  const page = (title: string, count: string, icon: string, pill: string | null, foot: string): number => {
-    if (!first) doc.addPage();
-    first = false;
-    footers.push(foot);
-    doc.setFillColor(...PAGE);
-    doc.rect(0, 0, W, H, 'F');
-    const hh = pill ? 66 : 57;
-    doc.addImage(heroImage(hh / W), 'JPEG', 0, 0, W, hh, pill ? 'heroA' : 'heroB', 'FAST');
-    if (logoImg && logo) {
-      const h = Math.min(25, 53 * logo.ratio);
-      const w = h / logo.ratio;
-      doc.addImage(logoImg, 'PNG', (W - w) / 2, 3.5, w, h, 'logo', 'FAST');
-    }
-    font('bold', 7.6, [201, 166, 255]);
-    doc.text(clean(`PLAN ALIMENTAIRE · ${objective}`), M, 33, { charSpace: 0.75 });
-    let size = 27;
-    font('bolditalic', size, [255, 255, 255]);
-    const name = clean(student.firstName.toUpperCase());
-    while (doc.getTextWidth(name) > CW && size > 12) doc.setFontSize(--size);
-    doc.text(name, M, 43);
-    font('bolditalic', 27, [234, 217, 255]);
-    doc.text(clean(title), M, 53.3);
-    if (count) {
-      const tw = doc.getTextWidth(clean(title));
-      doc.setFontSize(23);
-      doc.text(count, M + tw + 3, 53.3);
-    }
-    emoji(icon, W - M - 14, 40, 12);
-    if (pill) {
-      font('bold', 8.6, INK);
-      const pw = doc.getTextWidth(pill) + pill.length * 0.35 + 9;
-      doc.setFillColor(230, 205, 253);
-      doc.roundedRect(M, 57, pw, 7, 3.5, 3.5, 'F');
-      doc.text(pill, M + 4.5, 61.6, { charSpace: 0.35 });
-    }
-    return hh + 5;
-  };
+export async function exportMaisonPdf(a: MaisonInput): Promise<{ pdf: jsPDF; filename: string }> {
+  const { diet, student, settings, foods, logo } = a;
+  const eyebrow = `PLAN ALIMENTAIRE · ${OBJECTIVE_LABELS[diet.objective].toUpperCase()}`;
+  const name = esc(student.firstName).toUpperCase() || 'MON PLAN';
+  const pages: { html: string; foot: string }[] = [];
 
-  const card = (x: number, y: number, w: number, h: number) => {
-    doc.setFillColor(...ACCENT);
-    doc.roundedRect(x, y, 6, h, 2, 2, 'F');
-    doc.setFillColor(255, 255, 255);
-    doc.setDrawColor(...LINE);
-    doc.setLineWidth(0.25);
-    doc.roundedRect(x + 1.1, y, w - 1.1, h, 1.8, 1.8, 'FD');
-  };
-
-  const statCards = (y: number, stats: [string, string][]) => {
-    const gap = 4;
-    const w = (CW - gap * (stats.length - 1)) / stats.length;
-    stats.forEach(([v, l], i) => {
-      const x = M + i * (w + gap);
-      if (i === 0) doc.setFillColor(74, 24, 148);
-      else doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(...(i === 0 ? ([74, 24, 148] as RGB) : LINE));
-      doc.roundedRect(x, y, w, 17, 3, 3, 'FD');
-      font('bold', 16, i === 0 ? [255, 255, 255] : VIOLET);
-      doc.text(v, x + w / 2, y + 8.4, { align: 'center' });
-      font('bold', 5.8, i === 0 ? [205, 179, 247] : SOFT);
-      const tw = doc.getTextWidth(l) + (l.length - 1) * 0.55;
-      doc.text(l, x + (w - tw) / 2, y + 13, { charSpace: 0.55 });
-    });
-    return y + 17 + 3.5;
-  };
-
-  const chips = (y: number, list: string[]) => {
-    let x = M;
-    for (const c of list) {
-      font('bold', 6.9, INK);
-      const w = doc.getTextWidth(clean(c)) + 6;
-      if (x + w > W - M) {
-        x = M;
-        y += 6.6;
-      }
-      doc.setFillColor(...CHIP);
-      doc.roundedRect(x, y, w, 5.4, 2.4, 2.4, 'F');
-      doc.text(clean(c), x + 3, y + 3.65);
-      x += w + 2.4;
-    }
-    return y + 5.4 + 4.5;
-  };
-
-  const weigh = settings.cookedStarches
-    ? ['Riz, quinoa, pommes de terre : pesés cuits', 'Viandes et poissons : pesés crus', 'Crème de riz, farine, avoine : pesées à sec']
-    : ['Tout est pesé cru / à sec'];
-  const perKg = Math.round((diet.days[0]?.target.p / diet.weight) * 10) / 10;
+  const hero = (title: string, count: string, pill: string, sub: string, icon: string, compact = false) => `
+    <div class="hero${compact ? ' compact' : ''}">${logo ? `<img class="logo" src="${logo.data}">` : '<div style="height:24mm"></div>'}
+    <div class="eyebrow">${eyebrow}</div><div class="name">${name}</div>
+    <div class="title" data-main="${title.replace(/&/g, '&amp;')}">${title.replace(/&/g, '&amp;')}${count ? ` <small>${count}</small>` : ''}</div>
+    <div class="subrow"><span class="pill">${pill}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span>${em(icon, 'emoji')}</div></div>`;
 
   // ---------------------------------------------------------------- une page par type de journée
+  const perKg = Math.round(((diet.days[0]?.target.p ?? 0) / diet.weight) * 10) / 10;
+  const chips = [
+    `Protéines : <em>${String(perKg).replace('.', ',')}\u00a0g/kg</em>`,
+    'Viandes et poissons <em>pesés crus</em>',
+    'Crème de riz et farines <em>pesées crues</em>',
+    settings.cookedStarches ? 'Riz et féculents <em>pesés cuits</em>' : 'Riz et féculents <em>pesés crus</em>',
+  ];
   for (const day of diet.days) {
     const tot = dayTotals(day);
-    const kcal = String(r5(tot.kcal));
+    const fib = day.meals.reduce((s, m) => s + (m.variants[m.selected]?.items ?? []).reduce((x, it) => x + (fiberOf(it.food) * gramsOf(it.food, it.qty)) / 100, 0), 0);
     const count = day.dayType === 'training' ? `(×${diet.trainingDaysPerWeek})` : day.dayType === 'rest' ? `(×${diet.restDaysPerWeek})` : '';
-    let y = page(DAY_TITLE[day.dayType], count, DAY_EMOJI[day.dayType], `ENVIRON ${kcal} KCAL PAR JOUR`, DAY_TITLE[day.dayType]);
-    y = statCards(y, [
-      [kcal, 'KCAL'],
-      [`${Math.round(tot.p)} g`, 'PROTÉINES'],
-      [`${Math.round(tot.c)} g`, 'GLUCIDES'],
-      [`${Math.round(tot.f)} g`, 'LIPIDES'],
-    ]);
-    y = chips(y, [`Poids : ${String(diet.weight).replace('.', ',')} kg`, `Protéines : ${String(perKg).replace('.', ',')} g/kg`, ...weigh]);
-
-    const NOTE = day.dayType === 'rest' && !day.target.keto ? 'Pas de pré ni de post-training les jours off : les glucides baissent, les protéines ne changent pas.' : '';
-    const own = day.dayType === 'training' || diet.days.length === 1 ? clean(diet.notes.trim()) : '';
-    const nameW = 44;
-    const kcalW = 17;
-    const foodW = CW - nameW - kcalW - 8;
-
-    /** Hauteurs des cartes pour une taille de texte donnée. */
-    const layout = (size: number, pad: number) => {
-      font('normal', size, INK);
-      return day.meals.map((m) => {
-        const order = [m.selected, ...m.variants.map((_, i) => i).filter((i) => i !== m.selected)];
-        const many = m.variants.length > 1;
-        const opts = order.map((i) => wrap(capital((m.variants[i]?.items ?? []).map(itemText).join(', ')), foodW - (many ? 5.5 : 0)));
-        const h = Math.max(12.5, opts.reduce((s, l) => s + l.length * lh(size), 0) + (opts.length - 1) * 1.1 + 2 * pad);
-        return { m, opts, many, h };
-      });
-    };
-    font('normal', 8.6, INK);
-    const ownLines = own ? wrap(own, CW - 10) : [];
-    const ownH = ownLines.length ? ownLines.length * lh(8.6) + 9 : 0;
-    const room = H - 15 - (y + 4) - (NOTE ? 6 : 0) - ownH;
-    let size = 8.8;
-    let pad = 3.2;
-    let rows = layout(size, pad);
-    const total = () => rows.reduce((s, r) => s + r.h + 2.2, 0);
-    while (total() > room && size > 6.4) {
-      size -= 0.2;
-      pad = Math.max(1.8, pad - 0.2);
-      rows = layout(size, pad);
-    }
-
-    font('bold', 6, SOFT);
-    doc.text('REPAS', M + 4.5, y, { charSpace: 0.6 });
-    doc.text('ALIMENTS', M + nameW + 3, y, { charSpace: 0.6 });
-    doc.text('KCAL', W - M - kcalW + 1, y, { charSpace: 0.6 });
-    y += 2;
-    for (const r of rows) {
-      if (y + r.h > H - 13) {
-        y = page(DAY_TITLE[day.dayType], '(suite)', DAY_EMOJI[day.dayType], null, DAY_TITLE[day.dayType]);
-      }
-      card(M, y, CW, r.h);
-      const info = MEAL[r.m.slot];
-      const mid = y + r.h / 2;
-      emoji(info.icon, M + 3.6, mid - 4.4, 5.4);
-      font('bold', 10, INK);
-      doc.text(info.name, M + 10.4, mid - 0.4);
-      font('normal', 6.6, ACCENT);
-      doc.text(clean([r.m.time.replace(/^0/, ''), info.hint, r.many ? 'au choix' : ''].filter(Boolean).join(' · ')), M + 10.4, mid + 3.2);
-      const textH = r.opts.reduce((s, l) => s + l.length * lh(size), 0) + (r.opts.length - 1) * 1.1;
-      let ty = mid - textH / 2 + lh(size) * 0.74;
-      const fx = M + nameW + 3;
-      r.opts.forEach((lines, k) => {
-        if (r.many) {
-          doc.setFillColor(...CHIP);
-          doc.circle(fx + 1.5, ty - size * 0.123, 1.75, 'F');
-          font('bold', 6, VIOLET);
-          doc.text(String(k + 1), fx + 1.5, ty - size * 0.123 + 0.75, { align: 'center' });
-        }
-        font('normal', size, INK);
-        for (const l of lines) {
-          doc.text(l, fx + (r.many ? 5 : 0), ty);
-          ty += lh(size);
-        }
-        ty += 1.1;
-      });
-      font('bold', 10, VIOLET);
-      const v = r.m.variants[r.m.selected];
-      doc.text(`~${v ? r5(variantMacros(v).kcal) : 0}`, W - M - kcalW + 1, mid + 1.2);
-      y += r.h + 2.2;
-    }
-    if (NOTE) {
-      font('normal', 7.4, SOFT);
-      doc.text(NOTE, M, y + 2.6);
-      y += 6;
-    }
-    if (ownLines.length) {
-      if (y + ownH > H - 13) y = page(DAY_TITLE[day.dayType], '(suite)', '💜', null, DAY_TITLE[day.dayType]);
-      doc.setFillColor(...CHIP);
-      doc.roundedRect(M, y, CW, ownH - 2.5, 2, 2, 'F');
-      font('normal', 8.6, INK);
-      doc.text(ownLines, M + 5, y + 5.2, { lineHeightFactor: 1.28 });
-      y += ownH;
-    }
+    const structured = day.meals.some((m) => m.slot === 'pre');
+    const sub = structured ? `séance à ${diet.trainingTime.replace(':', 'h').replace(/^0/, '')}` : day.dayType === 'rest' ? 'sans pré ni post-training' : '';
+    const stat = (v: string, l: string, main = false) => `<div class="stat${main ? ' main' : ''}"><b>${v}</b><span>${l}</span></div>`;
+    const rows = day.meals
+      .map((m) => {
+        const info = MEAL[m.slot];
+        const v = m.variants[m.selected];
+        if (!v) return '';
+        const all = a.choices && m.variants.length > 1;
+        const list = all ? [v, ...m.variants.filter((_, i) => i !== m.selected)] : [v];
+        const hint = [m.time.replace(/^0/, ''), info.hint, all ? 'au choix' : ''].filter(Boolean).join(' · ');
+        const food = all ? list.map((x, i) => `<div class="opt"><span class="num">${i + 1}</span>${variantText(x)}</div>`).join('') : variantText(v);
+        return `<div class="row"><div class="meal"><span class="t">${em(info.icon, 'ic')}<span>${info.name}</span></span><small>${hint}</small></div><div class="food">${food}</div><div class="kcal">~${r5(variantMacros(v).kcal)}</div></div>`;
+      })
+      .join('');
+    const first = day === diet.days[0];
+    const message = first && esc(diet.notes) ? `<div class="note">${esc(diet.notes).replace(/\n/g, '<br>')}</div>` : '';
+    const rest = day.dayType === 'rest' && !day.target.keto ? '<div class="note"><b>Jours off :</b> pas de collation pré ni post-training. Les glucides baissent, les protéines ne changent pas.</div>' : '';
+    const kcal = r5(tot.kcal);
+    pages.push({
+      foot: DAY[day.dayType].title,
+      html: `${hero(DAY[day.dayType].title, count, `${em('≈')} ${kcal} KCAL`, sub, DAY[day.dayType].emoji)}
+        <div class="body"><div class="stats">${stat(String(kcal), 'KCAL', true)}${stat(`${Math.round(tot.p)}${G}`, 'PROTÉINES')}${stat(`${Math.round(tot.c)}${G}`, 'GLUCIDES')}${stat(`${Math.round(tot.f)}${G}`, 'LIPIDES')}${stat(`${Math.round(fib)}${G}`, 'FIBRES')}</div>
+        <div class="chips">${chips.map((c) => `<div class="chip">${c}</div>`).join('')}</div>
+        <div class="thead"><div>REPAS</div><div>ALIMENTS</div><div>KCAL</div></div>${rows}${rest}${message}</div>`,
+    });
   }
 
-  // ---------------------------------------------------------------- équivalences et repères
-  /** Carte avec titre et lignes ; renvoie sa hauteur (dessine si draw). */
-  const block = (x: number, y: number, w: number, icon: string, title: string, lead: string, lines: string[], bullets: boolean, draw: boolean, forceH?: number) => {
-    const s = 8.2;
-    font('bold', s, INK);
-    const leadL = lead ? wrap(lead, w - 12) : [];
-    font('normal', s, INK);
-    const body = lines.map((l) => wrap(l, w - (bullets ? 15.5 : 12)));
-    const h = forceH ?? 11 + leadL.length * lh(s) + body.reduce((a, l) => a + l.length * lh(s) + 0.7, 0) + 3;
-    if (!draw) return h;
-    card(x, y, w, h);
-    emoji(icon, x + 5, y + 3.4, 5);
-    font('bold', 10, INK);
-    doc.text(title, x + 11.4, y + 7.3);
-    let ty = y + 14;
-    font('bold', s, ACCENT);
-    for (const l of leadL) {
-      doc.text(l, x + 6, ty);
-      ty += lh(s);
-    }
-    for (const l of body) {
-      if (bullets) {
-        doc.setFillColor(...ACCENT);
-        doc.circle(x + 7, ty - 1, 0.55, 'F');
-      }
-      font('normal', s, INK);
-      l.forEach((t) => {
-        doc.text(t, x + (bullets ? 9.5 : 6), ty);
-        ty += lh(s);
-      });
-      ty += 0.7;
-    }
-    return h;
-  };
-
-  if (args.equivalences) {
-    let y = page('ÉQUIVALENCES', '', '🔄', null, 'ÉQUIVALENCES');
-    const ICONS: Record<string, string> = { creme_riz: '🍳', poulet: '🥩', riz_basmati: '🍚', cabillaud: '🐟', fruits_rouges: '🍓', skyr: '🥛', huile_olive: '🫒' };
-    const blocks = EQUIVALENCE_GROUPS.filter((g) => ['creme_riz', 'riz_basmati', 'poulet', 'cabillaud'].includes(g.refId)).flatMap((g) => {
-      const pool = foods.filter((f) => f.roles.some((r) => g.roles.includes(r)) && (g.refId !== 'poulet' || (!f.roles.includes('poisson_soir') && f.category !== 'proteine_vegetale')));
-      const ref = pool.find((f) => f.id === g.refId) ?? pool[0];
-      if (!ref) return [];
+  // ---------------------------------------------------------------- équivalences et règles
+  const eq = (k: string, small: string, v: string[]) => `<div class="eq"><div class="k">${k}${small ? `<small>${small}</small>` : ''}</div><div class="v">${v.join(' <i>·</i> ')}</div></div>`;
+  if (a.equivalences) {
+    const LABEL: Record<string, string> = { riz_basmati: 'midi et soir', poulet: 'pesé cru', cabillaud: 'le soir, pesé cru', creme_riz: 'petit-déjeuner, pesée crue', skyr: 'collation' };
+    const blocks = Object.keys(LABEL).map((id) => {
+      const g = EQUIVALENCE_GROUPS.find((x) => x.refId === id);
+      if (!g) return '';
+      const pool = foods.filter(
+        (f) =>
+          f.roles.some((r) => g.roles.includes(r)) &&
+          (id !== 'poulet' || (!f.roles.includes('poisson_soir') && f.category !== 'proteine_vegetale')) &&
+          (id !== 'skyr' || f.category === 'laitage') &&
+          (f.id !== 'flocons_sg' || diet.options.sansGluten) &&
+          (f.id !== 'skyr_sl' || diet.options.sansLactose),
+      );
+      const ref = pool.find((f) => f.id === id) ?? pool[0];
+      if (!ref) return '';
       const qty = defaultRefGrams(ref, g.refGrams);
-      const eq = equivalences(ref, qty, g.macro, pool.filter((f) => f.id !== 'flocons_sg' || diet.options.sansGluten));
-      if (!eq.length) return [];
-      const cooked = (f: Food) => (f.weighedCooked ? ` (${cookedWord(f)})` : '');
-      return [{
-        icon: ICONS[g.refId],
-        title: { creme_riz: 'Petit-déjeuner', riz_basmati: 'Féculents', poulet: 'Protéines du midi', cabillaud: 'Poissons du soir' }[g.refId] as string,
-        lead: `${ref.name.replace(/\s*\(.*?\)/, '')}${cooked(ref)} ${servedGramsOf(ref, qty)} g =`,
-        lines: eq.map((e) => `${e.food.name.replace(/\s*\(.*?\)/, '')}${cooked(e.food)} : ${e.grams} g`),
-      }];
+      const list = equivalences(ref, qty, g.macro, pool).map((e) => esc(`${foodName(e.food)} ${e.grams}${G}`));
+      return list.length ? eq(esc(capital(`${foodName(ref)} ${qty}${G}`)), LABEL[id], [capital(list[0]), ...list.slice(1)]) : '';
     });
-    const cw = (CW - 4) / 2;
-    for (let i = 0; i < blocks.length; i += 2) {
-      const pair = blocks.slice(i, i + 2);
-      const h = Math.max(...pair.map((b) => block(0, 0, cw, b.icon, b.title, b.lead, b.lines, true, false)));
-      if (y + h > H - 14) y = page('ÉQUIVALENCES', '(suite)', '🔄', null, 'ÉQUIVALENCES');
-      pair.forEach((b, k) => block(M + k * (cw + 4), y, cw, b.icon, b.title, b.lead, b.lines, true, true, h));
-      y += h + 4;
-    }
-    const rules = [settings.pdfAdvice, 'Les quantités sont arrondies : inutile de chercher le gramme près, la régularité compte davantage.'];
-    const h = block(M, 0, CW, '📏', 'Repères', '', rules, false, false);
-    if (y + h > H - 14) y = page('REPÈRES', '', '📏', null, 'REPÈRES');
-    block(M, y, CW, '📏', 'Repères', '', rules, false, true);
+    const rule = (icon: string, t: string, body: string) => `<div class="rule">${em(icon, 'ic')}<div><b>${t} :</b> ${body}</div></div>`;
+    pages.push({
+      foot: 'ÉQUIVALENCES & RÈGLES',
+      html: `${hero('ÉQUIVALENCES & RÈGLES', '', 'À GARDER SOUS LA MAIN', '', '🔁', true)}
+        <div class="body"><div class="sect">ÉQUIVALENCES</div>${blocks.join('')}<div class="sect">RÈGLES</div>
+        ${rule('🍚', 'Pesée', settings.cookedStarches ? 'le riz et les féculents se pèsent après cuisson, égouttés, sans matière grasse. Viandes, poissons, crème de riz et farines se pèsent crus.' : 'tout se pèse cru, avant cuisson.')}
+        ${rule('🏋️‍♀️', 'Training et off', 'plus de glucides les jours d’entraînement, moins les jours off. Les protéines ne changent pas.')}
+        ${esc(settings.pdfAdvice) ? rule('💧', 'Au quotidien', esc(settings.pdfAdvice)) : ''}</div>`,
+    });
   }
 
   // ---------------------------------------------------------------- liste de courses
-  if (args.withShopping && shopping.length) {
-    const cw = (CW - 4) / 2;
-    const start = page('LISTE DE COURSES', '', '🛒', null, 'LISTE DE COURSES');
-    font('normal', 8, SOFT);
-    doc.text(`Pour la semaine, avec le choix 1 de chaque repas : ${diet.trainingDaysPerWeek} jour(s) training et ${diet.restDaysPerWeek} jour(s) off. Féculents en poids cru à acheter.`, M, start + 1);
-    const ys = [start + 5, start + 5];
-    const ICON: Record<string, string> = { viande: '🥩', poisson: '🐟', oeuf: '🥚', laitage: '🥛', proteine_vegetale: '🌱', complement: '💪', feculent: '🍚', legumineuse: '🫘', legume: '🥦', fruit: '🍌', huile: '🫒', matiere_grasse: '🥑', oleagineux: '🥜', divers: '🛒' };
-    for (const g of shopping) {
-      const lines = g.lines.map((l) => {
-        const q = l.units ? `${l.units}` : l.grams >= 1000 ? `${String(l.grams / 1000).replace('.', ',')} kg` : `${l.grams} g`;
-        return `${l.food.name.replace(/\s*\(.*?\)/, '')} : ${q}`;
-      });
-      const label = g.label.replace(/\s*\(.*?\)/, '');
-      const h = block(0, 0, cw, '', label, '', lines, true, false);
-      let k = ys[0] <= ys[1] ? 0 : 1;
-      if (ys[k] + h > H - 14) {
-        const top = page('LISTE DE COURSES', '(suite)', '🛒', null, 'LISTE DE COURSES');
-        ys[0] = ys[1] = top;
-        k = 0;
-      }
-      block(M + k * (cw + 4), ys[k], cw, ICON[g.category] ?? '🛒', label, '', lines, true, true);
-      ys[k] += h + 4;
-    }
+  if (a.withShopping && a.shopping.length) {
+    pages.push({
+      foot: 'LISTE DE COURSES',
+      html: `${hero('LISTE DE COURSES', '', 'POUR LA SEMAINE', `${diet.trainingDaysPerWeek} jours training, ${diet.restDaysPerWeek} jours off`, '🛒', true)}
+        <div class="body"><div class="sect">À ACHETER</div>${a.shopping
+          .map((g) =>
+            eq(
+              esc(g.label.replace(/\s*\(.*?\)/, '')),
+              g.category === 'feculent' ? 'poids cru' : '',
+              g.lines.map((l) => esc(`${l.food.name.replace(/\s*\(.*?\)/, '')} ${l.units ? `×\u00a0${l.units}` : l.grams >= 1000 ? `${String(l.grams / 1000).replace('.', ',')}\u00a0kg` : `${l.grams}${G}`}`)),
+            ),
+          )
+          .join('')}${a.choices ? '<div class="note">Calculée avec le choix 1 de chaque repas.</div>' : ''}</div>`,
+    });
   }
 
-  // ---------------------------------------------------------------- pieds de page
-  const n = doc.getNumberOfPages();
-  const sign = clean(['BOOTY FLOW COACHING', settings.coachContact].filter(Boolean).join(' · ').toUpperCase());
-  for (let i = 1; i <= n; i++) {
-    doc.setPage(i);
-    font('bold', 6.4, ACCENT);
-    doc.text(sign, M, H - 6.5, { charSpace: 0.5 });
-    const f = `${footers[i - 1]} · ${i}/${n}`;
-    doc.text(f, W - M - doc.getTextWidth(f) - (f.length - 1) * 0.5, H - 6.5, { charSpace: 0.5 });
-  }
-  doc.setProperties({ title: clean(`Plan alimentaire ${student.firstName}`), author: 'Booty Flow Coaching' });
-  doc.save(`BootyFlow_${clean(student.firstName).replace(/[^\p{L}\d]+/gu, '_')}_${diet.createdAt}.pdf`);
+  const sign = esc(['BOOTY FLOW COACHING', settings.coachContact].filter(Boolean).join(' · ')).toUpperCase();
+  const html = pages.map((p, i) => `<section class="page">${p.html}<div class="foot"><span>${sign}</span><span>${p.foot.replace('&', '&amp;')} · ${i + 1}/${pages.length}</span></div></section>`).join('');
+  const pdf = await htmlToPdf(CSS, html, fitPages);
+  pdf.setProperties({ title: `Plan alimentaire ${student.firstName}`, author: 'Booty Flow Coaching' });
+  return { pdf, filename: `Plan-alimentaire-${student.firstName.trim().replace(/[^\p{L}\d]+/gu, '-') || 'eleve'}.pdf` };
+}
+
+/** Titres trop longs réduits ; pages trop remplies resserrées par paliers pour tenir sur une feuille. */
+function fitPages(d: Document): void {
+  d.querySelectorAll<HTMLElement>('.name,.title,.eyebrow').forEach((t) => {
+    let size = 100;
+    const base = parseFloat((d.defaultView as Window).getComputedStyle(t).fontSize);
+    while (t.scrollWidth > t.clientWidth + 1 && size > 30) t.style.fontSize = `${(base * (size -= 4)) / 100}px`;
+  });
+  d.querySelectorAll<HTMLElement>('.page').forEach((p) => {
+    const body = p.querySelector<HTMLElement>('.body') as HTMLElement;
+    for (const c of ['t1', 't2', 't3']) {
+      if (body.scrollHeight <= body.clientHeight) break;
+      p.classList.add(c);
+    }
+    // dernier recours : contenu réduit d'un bloc pour ne jamais couper un repas
+    for (let z = 0.96; body.scrollHeight > body.clientHeight && z > 0.5; z -= 0.04) {
+      p.querySelectorAll<HTMLElement>('.food,.eq .v,.rule,.note').forEach((e) => (e.style.fontSize = `${7.4 * z}pt`));
+    }
+  });
 }

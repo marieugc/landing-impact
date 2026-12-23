@@ -3,7 +3,7 @@ import { db } from '../db/db';
 import { compatibleFoods } from '../engine/filters';
 import { estimatedMaintenance, mifflinBmr, DAY_LABELS, OBJECTIVE_LABELS, PHASE_LABELS } from '../engine/targets';
 import type { DayType, Diet, Objective, Phase, Student } from '../engine/types';
-import type { PdfOptions } from '../pdf/exportPdf';
+import { exportDietPdf, type PdfOptions } from '../pdf/exportPdf';
 import { CopyPanel } from './CopyPanel';
 import { applyIndications, parseIndications } from '../engine/indications';
 import { methodExceptions } from '../engine/generator';
@@ -14,6 +14,9 @@ import { EquivalencesPanel } from './EquivalencesPanel';
 import { fmt0, fmt1, formatDate, signed, useFoods, useSettings } from './hooks';
 import { MealCard } from './MealCard';
 import { OptionsChecklist, optionsSummary } from './OptionsChecklist';
+import { exportMaisonPdf } from '../pdf/exportMaison';
+import { loadLogo } from '../pdf/brand';
+import { PdfReady, usePdf } from './PdfReady';
 import { shoppingForDiet, ShoppingPanel } from './ShoppingPanel';
 
 export function DietPage({ studentId, dietId }: { studentId: number; dietId: number }) {
@@ -26,8 +29,9 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
   const [panel, setPanel] = useState<'equiv' | 'courses' | null>(null);
   const [showOptions, setShowOptions] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [pdf, setPdf] = useState<Omit<PdfOptions, 'theme'> & { theme: PdfOptions['theme'] | 'maison' }>({ theme: 'maison', equivalences: true, shopping: false })
+  const [pdf, setPdf] = useState<Omit<PdfOptions, 'theme'> & { theme: PdfOptions['theme'] | 'maison'; choices: boolean }>({ theme: 'maison', choices: false, equivalences: true, shopping: false })
   const [text, setText] = useState<string | null>(null);
+  const pdfOut = usePdf();
 
   useEffect(() => {
     Promise.all([db.students.get(studentId), db.diets.get(dietId)]).then(([s, d]) => {
@@ -380,9 +384,15 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
                   <option value="neon">Tableau détaillé, violet néon</option>
                 </select>
               </label>
+              {pdf.theme === 'maison' && (
+                <label className="check">
+                  <input type="checkbox" checked={pdf.choices} onChange={(e) => setPdf({ ...pdf, choices: e.target.checked })} />
+                  Plusieurs choix par repas
+                </label>
+              )}
               <label className="check">
                 <input type="checkbox" checked={pdf.equivalences} onChange={(e) => setPdf({ ...pdf, equivalences: e.target.checked })} />
-                Tableau d'équivalences
+                Page équivalences
               </label>
               <label className="check">
                 <input type="checkbox" checked={pdf.shopping} onChange={(e) => setPdf({ ...pdf, shopping: e.target.checked })} />
@@ -394,19 +404,22 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
                 onClick={async () => {
                   if (text !== null && text !== (diet.indications ?? '') && !confirm('Tes dernières indications ne sont pas encore appliquées. Exporter quand même ?')) return;
                   if (diet.days.some((d) => !d.ok) && !confirm('Une journée est hors tolérance. Exporter quand même ?')) return;
-                  // module PDF chargé à la demande : l'application démarre plus vite
-                  const [{ exportDietPdf }, { loadLogo }] = await Promise.all([import('../pdf/exportPdf'), import('../pdf/brand')]);
-                  const logo = await loadLogo(settings);
-                  const common = { diet, student, settings, foods: allowedFoods, shopping: shoppingForDiet(diet), logo };
-                  if (pdf.theme === 'maison') {
-                    const { exportMaisonPdf } = await import('../pdf/exportMaison');
-                    await exportMaisonPdf({ ...common, equivalences: pdf.equivalences, withShopping: pdf.shopping });
-                  } else exportDietPdf({ ...common, options: { ...pdf, theme: pdf.theme } });
+                  await pdfOut.make(async () => {
+                    const logo = await loadLogo(settings);
+                    const common = { diet, student, settings, foods: allowedFoods, shopping: shoppingForDiet(diet), logo };
+                    const out =
+                      pdf.theme === 'maison'
+                        ? await exportMaisonPdf({ ...common, choices: pdf.choices, equivalences: pdf.equivalences, withShopping: pdf.shopping })
+                        : exportDietPdf({ ...common, options: { ...pdf, theme: pdf.theme } });
+                    return { blob: out.pdf.output('blob'), filename: out.filename };
+                  });
                 }}
+                disabled={pdfOut.busy}
               >
-                ⬇ Télécharger le PDF
+                {pdfOut.busy ? 'Création du PDF…' : 'Générer le PDF'}
               </button>
             </div>
+            <PdfReady pdf={pdfOut} />
             <label className="field" style={{ marginTop: 12 }}>
               Message personnalisé pour l'élève (apparaît dans le PDF)
               <textarea value={diet.notes} onChange={(e) => update((d) => (d.notes = e.target.value))} placeholder="ex : Bravo pour ton mois, on garde le cap ! 💜" />

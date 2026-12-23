@@ -15,7 +15,7 @@ export interface PastedPdfInput {
 }
 
 /** Met en page une diète écrite à la main (texte collé) : logo, journées, repas, aliments, notes. */
-export function exportPastedPdf(input: PastedPdfInput): void {
+export function exportPastedPdf(input: PastedPdfInput): { pdf: jsPDF; filename: string } {
   const { diet, theme, settings, logo } = input;
   const P = THEMES[theme];
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -132,5 +132,5 @@ export function exportPastedPdf(input: PastedPdfInput): void {
 
   drawFooters(doc, P, settings, logo);
   const file = `BootyFlow_${name || 'diete'}_${input.date}.pdf`.replace(/\s+/g, '_');
-  doc.save(t(file));
+  return { pdf: doc, filename: t(file) };
 }

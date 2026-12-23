@@ -75,7 +75,7 @@ h3 {
 /* ---------- structure */
 .app {
   display: grid;
-  grid-template-columns: 230px 1fr;
+  grid-template-columns: 230px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -153,6 +153,11 @@ h3 {
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 20px;
+}
+
+.page-head > div {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .page-head h1 {
@@ -574,6 +579,15 @@ tbody tr:hover td {
   flex-shrink: 0;
 }
 
+.pdf-preview {
+  width: 100%;
+  height: 640px;
+  margin-top: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #fff;
+}
+
 .manual {
   color: var(--warn);
 }
@@ -592,7 +606,7 @@ tbody tr:hover td {
 
 @media (max-width: 900px) {
   .app {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .sidebar {
     position: static;
@@ -614,9 +628,18 @@ tbody tr:hover td {
   .grid-2,
   .grid-3,
   .grid-4 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid > * {
+    grid-column: auto !important;
   }
   .table-wrap {
     overflow-x: auto;
+  }
+  .table-wrap td select {
+    min-width: 170px;
+  }
+  .pdf-preview {
+    display: none;
   }
 }

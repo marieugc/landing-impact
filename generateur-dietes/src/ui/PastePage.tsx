@@ -2,7 +2,9 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { db } from '../db/db';
 import { countItems, parsePastedDiet } from '../engine/pasteParser';
-import { DEFAULT_LOGO_URL, type PdfTheme } from '../pdf/brand';
+import { DEFAULT_LOGO_URL, loadLogo, type PdfTheme } from '../pdf/brand';
+import { exportPastedPdf } from '../pdf/exportPasted';
+import { PdfReady, usePdf } from './PdfReady';
 import { todayISO, useSettings } from './hooks';
 
 const DRAFT_KEY = 'bootyflow-diete-collee';
@@ -60,7 +62,8 @@ export function PastePage({ studentId }: { studentId: number | null }) {
   const [draft, setDraft] = useState(readDraft);
   const [date, setDate] = useState(todayISO());
   const [theme, setTheme] = useState<PdfTheme>('clair');
-  const [busy, setBusy] = useState(false);
+  const pdfOut = usePdf();
+  const busy = pdfOut.busy;
 
   useEffect(() => {
     if (!studentId) return;
@@ -83,13 +86,10 @@ export function PastePage({ studentId }: { studentId: number | null }) {
 
   const exportPdf = async () => {
     if (!settings) return;
-    setBusy(true);
-    try {
-      const [{ exportPastedPdf }, { loadLogo }] = await Promise.all([import('../pdf/exportPasted'), import('../pdf/brand')]);
-      exportPastedPdf({ diet: parsed, title, studentName: draft.name, date, theme, settings, logo: await loadLogo(settings) });
-    } finally {
-      setBusy(false);
-    }
+    await pdfOut.make(async () => {
+      const out = exportPastedPdf({ diet: parsed, title, studentName: draft.name, date, theme, settings, logo: await loadLogo(settings) });
+      return { blob: out.pdf.output('blob'), filename: out.filename };
+    });
   };
 
   return (
@@ -158,9 +158,10 @@ export function PastePage({ studentId }: { studentId: number | null }) {
                 <option value="neon">Violet néon (fond sombre)</option>
               </select>
               <button className="btn primary" onClick={exportPdf} disabled={!nbItems || busy}>
-                {busy ? 'Création…' : '⬇ Télécharger le PDF'}
+                {busy ? 'Création…' : 'Générer le PDF'}
               </button>
             </div>
+            <PdfReady pdf={pdfOut} />
           </div>
 
           {!draft.text.trim() ? (
