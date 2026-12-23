@@ -193,6 +193,19 @@ export const DEFAULT_FOODS: Food[] = [
   food('miel', 'Miel', 'divers', 0.4, 80.0, 0, ['animal'], []),
 ];
 
+/** Fibres pour 100 g crus / secs (valeurs moyennes, À VÉRIFIER) : utilisées seulement pour la carte « Fibres » du PDF. */
+const FIBER: Record<string, number> = {
+  flocons: 10, flocons_sg: 10, farine_sarrasin: 5, creme_riz: 1.5, riz_basmati: 1, riz_complet: 3.5, quinoa: 7, pdt: 1.8, patate_douce: 3,
+  pates: 3, pates_completes: 8, pates_sg: 2, semoule: 4, boulgour: 10, sarrasin: 5, polenta: 2.5, galettes_riz: 3.5,
+  pain_complet: 7, pain_seigle: 7, pain_mie: 5, pain_sg: 5, muesli: 8, lentilles: 14, lentilles_vertes: 16, pois_chiches: 15, haricots_rouges: 17,
+  brocoli: 3, haricots_verts: 3.5, courgette: 1.2, epinards: 2.5, tomate: 1.2, carotte: 2.7, poivron: 1.9, champignons: 1.5, chou_fleur: 2.3,
+  salade: 1.4, concombre: 0.8, aubergine: 3, poireau: 2.5, butternut: 2, asperges: 2, fenouil: 3, petits_pois: 5.5,
+  banane: 2.5, pomme: 2.3, poire: 3, orange: 2.2, kiwi: 2.6, clementine: 1.7, fruits_rouges: 4.5, fraises: 2, myrtilles: 2.4, mangue: 1.7,
+  ananas: 1.3, compote: 1.5, dattes: 7.5, avocat: 5, chocolat_noir: 12, amandes: 11, noix: 6, cajou: 4, noisettes: 9, beurre_cacahuete: 7,
+  puree_amande: 10, chia: 34, graines_courge: 6, tofu: 1, tempeh: 5, yaourt_soja: 0.8, prot_vegetale: 3,
+};
+export const fiberOf = (f: Food): number => FIBER[f.id] ?? 0;
+
 export const CATEGORY_LABELS: Record<FoodCategory, string> = {
   viande: 'Viande',
   poisson: 'Poisson / fruits de mer',

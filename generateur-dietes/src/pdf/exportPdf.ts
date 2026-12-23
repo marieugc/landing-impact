@@ -26,7 +26,7 @@ export function exportDietPdf(args: {
   shopping: ShoppingGroup[];
   options: PdfOptions;
   logo: PdfLogo | null;
-}): void {
+}): { pdf: jsPDF; filename: string } {
   const { diet, student, settings, foods, shopping, options, logo } = args;
   const P = THEMES[options.theme];
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -238,5 +238,5 @@ export function exportDietPdf(args: {
   drawFooters(doc, P, settings, logo);
 
   const file = `BootyFlow_${student.firstName}_${diet.createdAt}.pdf`.replace(/\s+/g, '_');
-  doc.save(t(file));
+  return { pdf: doc, filename: t(file) };
 }
