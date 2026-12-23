@@ -3,7 +3,7 @@ import { foodMacros, macros, subMacros, sumMacros, variantMacros, ZERO } from '.
 import { weightedPick, type Rng } from './random';
 import type { Settings } from './settings';
 import { initialEstimate, solve, type GroupGoal, type SolverItem } from './solver';
-import { daySlots, mealWeights, SLOT_LABELS, templatesForSlot, type MealTemplate } from './templates';
+import { daySlots, fallbackTemplates, mealWeights, ROLE_FALLBACK, SLOT_LABELS, templatesForSlot, type MealTemplate } from './templates';
 import type { TargetResult } from './targets';
 import type {
   DayPlan,
@@ -20,13 +20,24 @@ import type {
   SlotKind,
 } from './types';
 
-export const TOLERANCE = { kcal: 20, macro: 3, variant: 2 } as const;
+/**
+ * Tolérances adaptées aux chiffres ronds (paliers de 50 g) : le total réel est toujours affiché.
+ * `variant` : écart maximum entre deux choix d'un même repas.
+ */
+export const TOLERANCE = {
+  kcal: 50,
+  macro: { p: 5, c: 10, f: 5 },
+  variant: { p: 6, c: 10, f: 5, kcal: 50 },
+} as const;
 
 export interface GenContext {
   foods: Food[];
   options: DietOptions;
   settings: Settings;
   rng: Rng;
+  /** repas plus ou moins copieux (indications) */
+  mealFactors?: Partial<Record<SlotKind, number>>;
+  breakfastFruit?: boolean;
 }
 
 const KEYS: MacroKey[] = ['p', 'c', 'f'];
@@ -42,14 +53,19 @@ export function selectedMacros(meal: MealPlan): Macros {
   return v ? variantMacros(v) : ZERO;
 }
 
-/** Tolérance finale : ±20 kcal sur le total du jour et ±3 g sur chaque macro. */
+/** Tolérance finale sur le total du jour et sur chaque macro. */
 export function isWithinTolerance(total: Macros, target: DayTarget): boolean {
   if (Math.abs(total.kcal - target.kcalInput) > TOLERANCE.kcal) return false;
-  return KEYS.every((k) => Math.abs(total[k] - target[k]) <= TOLERANCE.macro);
+  return KEYS.every((k) => Math.abs(total[k] - target[k]) <= TOLERANCE.macro[k]);
 }
 
 export function isDayOk(day: DayPlan): boolean {
   return isWithinTolerance(dayTotals(day), day.target);
+}
+
+/** Deux choix d'un même repas sont-ils interchangeables ? */
+export function isEquivalent(a: Macros, b: Macros): boolean {
+  return Math.abs(a.kcal - b.kcal) <= TOLERANCE.variant.kcal && KEYS.every((k) => Math.abs(a[k] - b[k]) <= TOLERANCE.variant[k]);
 }
 
 export function maxMacroGap(a: Macros, b: Macros): number {
@@ -64,7 +80,41 @@ interface BuiltVariant {
   fixed: boolean[];
 }
 
+/** Aliments possibles pour un rôle ; si la méthode est impossible (allergie, régime), rôle de repli. */
 function candidates(ctx: GenContext, role: FoodRole, slot: SlotKind, keto = false): Food[] {
+  let list = strictCandidates(ctx, role, slot, keto);
+  // midi : viande / volaille / crustacés, le poisson est gardé pour le soir
+  if (slot === 'midi' && role === 'prot_repas') list = keepIfAny(list, (f) => !f.roles.includes('poisson_soir'));
+  // la whey est réservée au post-training
+  if (slot === 'collation' && role === 'prot_collation') list = keepIfAny(list, (f) => f.category !== 'complement');
+  // flocons sans gluten : seulement si l'élève mange sans gluten
+  if (!ctx.options.sansGluten && list.some((f) => f.id === 'flocons')) list = list.filter((f) => f.id !== 'flocons_sg');
+  const fb = ROLE_FALLBACK[role];
+  return list.length || !fb ? list : strictCandidates(ctx, fb, slot, keto);
+}
+
+function keepIfAny(list: Food[], ok: (f: Food) => boolean): Food[] {
+  const kept = list.filter(ok);
+  return kept.length ? kept : list;
+}
+
+/** Points de la méthode qu'une restriction empêche d'appliquer (affichés à la coach). */
+export function methodExceptions(ctx: GenContext): string[] {
+  const none = (r: FoodRole, slot: SlotKind) => strictCandidates(ctx, r, slot).length === 0;
+  const out: string[] = [];
+  if (none('oeuf_pdj', 'petit_dej') && none('blanc_oeuf', 'petit_dej')) out.push('Petit-déjeuner sans œufs : remplacés par une autre protéine.');
+  if (none('gluc_farine', 'petit_dej')) out.push('Petit-déjeuner : sarrasin, crème de riz et avoine sont tous exclus.');
+  if (none('poisson_soir', 'soir')) out.push('Repas du soir sans poisson : remplacé par une autre protéine.');
+  if (none('fec_repas', 'midi')) out.push('Riz, quinoa, pomme de terre et patate douce sont tous exclus : autre féculent utilisé.');
+  if (none('pre_creme_riz', 'pre')) out.push('Pré-training sans crème de riz.');
+  if (none('pre_banane', 'pre')) out.push('Pré-training sans banane : autre fruit.');
+  if (none('post_compote', 'post')) out.push('Post-training sans compote : autre fruit.');
+  if (!ctx.foods.some((f) => f.roles.includes('post_proteine') && f.tags.includes('animal') && isAllowed(f, ctx.options, 'post_proteine')))
+    out.push('Post-training sans whey : protéine végétale.');
+  return out;
+}
+
+function strictCandidates(ctx: GenContext, role: FoodRole, slot: SlotKind, keto = false): Food[] {
   return ctx.foods.filter((f) => {
     if (!f.roles.includes(role)) return false;
     // cétogène : uniquement des légumes pauvres en glucides
@@ -81,7 +131,13 @@ function applicable(ctx: GenContext, t: MealTemplate, slot: SlotKind, keto: bool
 }
 
 export function hasApplicableTemplate(ctx: GenContext, slot: SlotKind, keto: boolean): boolean {
-  return templatesForSlot(slot, keto).some((t) => applicable(ctx, t, slot, keto));
+  return usableTemplates(ctx, slot, keto).length > 0;
+}
+
+function usableTemplates(ctx: GenContext, slot: SlotKind, keto: boolean): MealTemplate[] {
+  const ok = (t: MealTemplate) => applicable(ctx, t, slot, keto);
+  const main = templatesForSlot(slot, keto, ctx.breakfastFruit ?? ctx.settings.breakfastFruit).filter(ok);
+  return main.length ? main : fallbackTemplates(slot, keto).filter(ok);
 }
 
 function buildVariant(
@@ -91,7 +147,7 @@ function buildVariant(
   avoid: Set<string>,
   usedInDay: Set<string>,
 ): BuiltVariant | null {
-  const templates = templatesForSlot(slot, keto).filter((t) => applicable(ctx, t, slot, keto));
+  const templates = usableTemplates(ctx, slot, keto);
   const t = templates[Math.floor(ctx.rng() * templates.length)];
   if (!t) return null;
   const items: SolverItem[] = [];
@@ -107,7 +163,7 @@ function buildVariant(
       if ((slot === 'pre' || slot === 'post') && f.custom) w *= 3;
       if (slot !== 'post' && f.category === 'complement') w *= 0.4;
       // sources végétales et légumineuses moins fréquentes si l'élève mange de la viande / du poisson
-      if (!ctx.options.vegetarien && !ctx.options.vegan && (f.category === 'proteine_vegetale' || f.category === 'legumineuse')) w *= 0.4;
+      if (!ctx.options.vegetarien && !ctx.options.vegan && (f.category === 'proteine_vegetale' || f.category === 'legumineuse')) w *= 0.05;
       return w;
     });
     if (!food) {
@@ -148,7 +204,7 @@ function signature(v: MealVariant): string {
     .join('|');
 }
 
-/** Variantes équivalentes (±2 g sur chaque macro) d'un repas de référence. */
+/** Variantes équivalentes (voir TOLERANCE.variant) d'un repas de référence. */
 function buildAlternatives(
   ctx: GenContext,
   slot: SlotKind,
@@ -171,7 +227,7 @@ function buildAlternatives(
     const v = toVariant(b);
     const sig = signature(v);
     if (sigs.has(sig)) continue;
-    if (maxMacroGap(variantMacros(v), refMacros) <= TOLERANCE.variant) {
+    if (isEquivalent(variantMacros(v), refMacros)) {
       sigs.add(sig);
       alts.push(v);
     }
@@ -233,14 +289,14 @@ export function rebalanceDay(day: DayPlan, opts: RebalanceOptions = {}): DayPlan
   return day;
 }
 
-/** Réaligne les variantes non sélectionnées sur les macros de la variante sélectionnée (±2 g). */
+/** Réaligne les variantes non sélectionnées sur les macros de la variante sélectionnée. */
 export function syncVariants(meal: MealPlan): void {
   const ref = meal.variants[meal.selected];
   if (!ref) return;
   const target = variantMacros(ref);
   meal.variants.forEach((v, vi) => {
     if (vi === meal.selected) return;
-    if (maxMacroGap(variantMacros(v), target) <= 1) return;
+    if (isEquivalent(variantMacros(v), target)) return;
     const items: SolverItem[] = v.items.map((it) => ({
       food: it.food,
       qty: it.qty,
@@ -259,6 +315,11 @@ export function syncVariants(meal: MealPlan): void {
 
 function splitFor(dayType: DayType, keto: boolean, settings: Settings): Partial<Record<SlotKind, number>> {
   return !keto && dayType !== 'rest' ? settings.trainingSplit : settings.restSplit;
+}
+
+function applyFactors(split: Partial<Record<SlotKind, number>>, k?: Partial<Record<SlotKind, number>>): Partial<Record<SlotKind, number>> {
+  if (!k) return split;
+  return Object.fromEntries(Object.entries(split).map(([s, v]) => [s, v * (k[s as SlotKind] ?? 1)]));
 }
 
 function prePostTarget(slot: SlotKind, day: DayTarget, s: Settings): Macros {
@@ -324,7 +385,7 @@ export function generateDay(ctx: GenContext, input: GenerateDayInput): DayPlan {
     if (failed) continue;
 
     // 2. répartition du reste entre les autres repas
-    const split = splitFor(dayType, keto, ctx.settings);
+    const split = applyFactors(splitFor(dayType, keto, ctx.settings), ctx.mealFactors);
     const free = slots.map((_, i) => i).filter((i) => !built.has(i) && !lockedBySlot.has(slots[i].slot));
     const pctSum = free.reduce((acc, i) => acc + (split[slots[i].slot] ?? 0), 0) || free.length;
     for (const i of free) {
@@ -347,7 +408,7 @@ export function generateDay(ctx: GenContext, input: GenerateDayInput): DayPlan {
       meals[i].selected = 0;
     });
 
-    // 3. ajustement fin de la journée entière (tolérance ±20 kcal / ±3 g)
+    // 3. ajustement fin de la journée entière
     const day: DayPlan = { dayType, target, meals, ok: false, attempts: attempt };
     rebalanceDay(day, { changePenalty: 0 });
 
@@ -408,7 +469,7 @@ export function regenerateMeal(ctx: GenContext, day: DayPlan, mealIndex: number)
       bestGap = gap;
       primary = v;
     }
-    if (gap <= 1) break;
+    if (isEquivalent(variantMacros(v), ref)) break;
   }
   if (!primary) return day;
   meal.variants = [primary, ...buildAlternatives(ctx, meal.slot, keto, primary, usedInDay, 2)];

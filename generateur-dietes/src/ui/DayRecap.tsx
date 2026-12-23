@@ -9,9 +9,9 @@ export function DayRecap({ day, onRebalance }: { day: DayPlan; onRebalance: () =
   const pct = macroPercents(tot);
   const rows = [
     { label: 'Calories', got: tot.kcal, target: t.kcalInput, unit: 'kcal', tol: TOLERANCE.kcal, pct: null as number | null },
-    { label: 'Protéines', got: tot.p, target: t.p, unit: 'g', tol: TOLERANCE.macro, pct: pct.p },
-    { label: 'Glucides', got: tot.c, target: t.c, unit: 'g', tol: TOLERANCE.macro, pct: pct.c },
-    { label: 'Lipides', got: tot.f, target: t.f, unit: 'g', tol: TOLERANCE.macro, pct: pct.f },
+    { label: 'Protéines', got: tot.p, target: t.p, unit: 'g', tol: TOLERANCE.macro.p, pct: pct.p },
+    { label: 'Glucides', got: tot.c, target: t.c, unit: 'g', tol: TOLERANCE.macro.c, pct: pct.c },
+    { label: 'Lipides', got: tot.f, target: t.f, unit: 'g', tol: TOLERANCE.macro.f, pct: pct.f },
   ];
   return (
     <div className="card glow">
@@ -20,7 +20,7 @@ export function DayRecap({ day, onRebalance }: { day: DayPlan; onRebalance: () =
         <div className="spacer" />
         <span className={'status ' + (day.ok ? 'ok' : 'ko')}>
           <span className="dot" />
-          {day.ok ? 'Dans la tolérance (±20 kcal, ±3 g)' : 'Hors tolérance'}
+          {day.ok ? 'Journée équilibrée' : 'Hors tolérance'}
         </span>
         {!day.ok && (
           <button className="btn primary sm" onClick={onRebalance}>

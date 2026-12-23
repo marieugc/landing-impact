@@ -70,6 +70,32 @@ describe('mise à jour d’une ancienne base', () => {
   });
 });
 
+describe('passage à la méthode Booty Flow', () => {
+  it('met à jour les rôles, ajoute les nouveaux aliments et garde les valeurs de la coach', async () => {
+    const { upgradeFoods } = await import('../src/db/db');
+    const old = DEFAULT_FOODS.filter((f) => !['farine_sarrasin', 'merlu', 'dorade'].includes(f.id)).map((f) => ({ ...f }));
+    Object.assign(old.find((f) => f.id === 'whey')!, { name: 'Whey isolate', p: 88, c: 2, f: 1 });
+    Object.assign(old.find((f) => f.id === 'pates')!, { roles: ['fec_repas'], p: 14 });
+    const mine = { ...old[0], id: 'perso_x', custom: true, roles: ['prot_repas' as const] };
+    const up = upgradeFoods([...old, mine]);
+    const get = (id: string) => up.find((f) => f.id === id)!;
+    expect(up.length).toBe(DEFAULT_FOODS.length + 1);
+    expect(get('whey').name).toBe('Whey hydrolysée');
+    expect(get('pates').roles).toEqual(['fec_autre']);
+    expect(get('pates').p).toBe(14);
+    expect(get('perso_x')).toEqual(mine);
+  });
+
+  it('réglages déjà enregistrés : 2 g/kg et 4 repas les jours de repos', async () => {
+    const { mergeSettings } = await import('../src/engine/settings');
+    const s = mergeSettings({ proteinGkg: { perte_de_gras: 2, recomposition: 1.8, prise_de_masse: 1.8 }, coachName: 'Marie' });
+    expect(s.proteinGkg.recomposition).toBe(2);
+    expect(s.restSplit.collation_libre).toBeUndefined();
+    expect(s.coachName).toBe('Marie');
+    expect(mergeSettings({ ...s, proteinGkg: { perte_de_gras: 2.2, recomposition: 2.2, prise_de_masse: 2.2 } }).proteinGkg.recomposition).toBe(2.2);
+  });
+});
+
 describe('migration Dexie v1 -> v2', () => {
   it('une base créée avant la mise à jour reçoit les coefficients au prochain lancement', async () => {
     const { default: Dexie } = await import('dexie');
@@ -83,5 +109,6 @@ describe('migration Dexie v1 -> v2', () => {
     const got = await v2.foods.get('riz_basmati');
     expect(got?.cooked).toBe(2.6);
     expect(got?.name).toBe('Riz basmati');
+    expect(await v2.foods.get('farine_sarrasin')).toBeTruthy();
   });
 });

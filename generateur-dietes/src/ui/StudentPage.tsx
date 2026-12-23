@@ -61,7 +61,7 @@ export function StudentPage({ id }: { id: number | null }) {
     if (!id) return;
     if (!confirm(`Supprimer ${form.firstName}, ses diètes et son suivi du poids ? (irréversible)`)) return;
     await deleteStudent(id);
-    go('');
+    go('eleves');
   };
 
   const imc = bmi(form.weight, form.height);
@@ -71,7 +71,7 @@ export function StudentPage({ id }: { id: number | null }) {
       <div className="page-head">
         <h1>{id ? form.firstName : 'Nouvelle élève'}</h1>
         <div className="row">
-          <a className="btn ghost" href="#/">
+          <a className="btn ghost" href="#/eleves">
             ← Mes élèves
           </a>
           {id && (

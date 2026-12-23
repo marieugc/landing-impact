@@ -29,6 +29,14 @@ export class BootyFlowDB extends Dexie {
           .toCollection()
           .modify((f: Food) => Object.assign(f, upgradeFood(f))),
       );
+    // v3 : méthode Booty Flow (rôles des aliments, chiffres ronds, farine de sarrasin, merlu, dorade)
+    this.version(3)
+      .stores({})
+      .upgrade(async (tx) => {
+        const table = tx.table('foods');
+        const all: Food[] = await table.toArray();
+        if (all.length) await table.bulkPut(upgradeFoods(all));
+      });
   }
 }
 
@@ -39,6 +47,27 @@ export function upgradeFood(f: Food): Food {
   const def = DEFAULTS_BY_ID.get(f.id);
   if (!def || f.custom || !def.cooked || f.cooked !== undefined) return f;
   return { ...f, cooked: def.cooked, name: f.name === LEGACY_NAMES[f.id] ? def.name : f.name };
+}
+
+/** Aliments remplacés par la méthode : anciennes valeurs, pour ne pas écraser celles saisies par la coach. */
+const OLD_WHEY = { name: 'Whey isolate', p: 88, c: 2, f: 1 };
+const ADDED_IDS = ['farine_sarrasin', 'merlu', 'dorade'];
+
+/** Passe une base déjà enregistrée à la méthode Booty Flow (valeurs nutritionnelles de la coach conservées). */
+export function upgradeFoods(foods: Food[]): Food[] {
+  const out = foods.map((raw) => {
+    const f = upgradeFood(raw);
+    const def = DEFAULTS_BY_ID.get(f.id);
+    if (!def || f.custom) return f;
+    const next: Food = { ...f, roles: [...def.roles], min: def.min, max: def.max };
+    if (f.id === 'whey' && f.name === OLD_WHEY.name && f.p === OLD_WHEY.p && f.c === OLD_WHEY.c && f.f === OLD_WHEY.f) {
+      Object.assign(next, { name: def.name, p: def.p, c: def.c, f: def.f });
+    }
+    return next;
+  });
+  const have = new Set(out.map((f) => f.id));
+  for (const id of ADDED_IDS) if (!have.has(id)) out.push(DEFAULTS_BY_ID.get(id) as Food);
+  return out;
 }
 
 export const db = new BootyFlowDB();
@@ -116,6 +145,11 @@ export function validateBackup(data: unknown): Backup {
   return b;
 }
 
+/** Sauvegarde faite après la mise à jour : les rôles modifiés par la coach sont gardés tels quels. */
+function isMethodBackup(b: Backup): boolean {
+  return b.foods.some((f) => f.id === 'farine_sarrasin' || f.roles.includes('gluc_farine'));
+}
+
 /** Remplace toutes les données par celles de la sauvegarde. */
 export async function importBackup(data: unknown, d: BootyFlowDB = db): Promise<void> {
   const b = validateBackup(data);
@@ -124,7 +158,7 @@ export async function importBackup(data: unknown, d: BootyFlowDB = db): Promise<
     await d.students.bulkPut(b.students);
     await d.diets.bulkPut(b.diets);
     await d.weights.bulkPut(b.weights);
-    await d.foods.bulkPut(b.foods.map(upgradeFood));
+    await d.foods.bulkPut(isMethodBackup(b) ? b.foods : upgradeFoods(b.foods));
     await d.settings.bulkPut(b.settings);
   });
 }

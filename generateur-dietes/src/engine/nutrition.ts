@@ -69,11 +69,27 @@ export function variantMacros(v: MealVariant): Macros {
   return sumMacros(v.items.map(itemMacros));
 }
 
-/** Pas d'arrondi : 1 unité (œufs, fruits entiers), 1 g (huiles, oléagineux), 5 g sinon. */
+/**
+ * Chiffres ronds de la méthode :
+ * - 50 g pour tout ce qui se sert dans l'assiette (riz cuit, quinoa cuit, pommes de terre, viande, poisson, skyr, compote…)
+ * - 10 g pour ce qui se pèse sec (crème de riz, farine de sarrasin, avoine)
+ * - 5 g pour la whey, les huiles et les oléagineux ; 1 unité pour les œufs et les fruits entiers
+ */
 export function stepOf(food: Food): number {
   if (food.unitWeight) return 1;
-  if (food.category === 'huile' || food.category === 'oleagineux') return 1;
-  return 5;
+  switch (food.category) {
+    case 'huile':
+    case 'oleagineux':
+    case 'complement':
+      return 5;
+    case 'matiere_grasse':
+      return food.f > 30 ? 5 : 50;
+    case 'feculent':
+    case 'legumineuse':
+      return food.weighedCooked || food.c < 30 ? 50 : 10;
+    default:
+      return food.c > 50 ? 10 : 50; // dattes, miel : petites quantités
+  }
 }
 
 export function roundToStep(food: Food, qty: number): number {
@@ -87,8 +103,12 @@ export function boundsOf(food: Food): { min: number; max: number; minUsed: numbe
   // bornes par défaut exprimées en cru : converties en poids cuit si besoin
   const k = cookFactor(food);
   const def = k === 1 ? raw : { min: Math.round((raw.min * k) / 5) * 5, max: Math.round((raw.max * k) / 5) * 5 };
-  const min = food.min ?? def.min;
-  return { min, max: food.max ?? def.max, minUsed: min > 0 ? min : minIfUsed(food) };
+  // bornes ramenées sur la grille des chiffres ronds
+  const s = stepOf(food);
+  const rawMax = food.max ?? def.max;
+  const min = Math.min(Math.ceil((food.min ?? def.min) / s) * s, Math.max(s, Math.floor(rawMax / s) * s));
+  const max = Math.max(min, Math.floor(rawMax / s) * s);
+  return { min, max, minUsed: min > 0 ? min : Math.max(s, Math.ceil(minIfUsed(food) / s) * s) };
 }
 
 /** Quantité minimale quand un aliment optionnel est présent (pas de « 1 g de noisettes »). */
@@ -100,7 +120,7 @@ function minIfUsed(food: Food): number {
     case 'oleagineux':
       return 5;
     case 'matiere_grasse':
-      return food.f > 50 ? 5 : 20;
+      return food.f > 30 ? 5 : 50;
     default:
       return 30;
   }
@@ -111,7 +131,7 @@ function defaultBounds(food: Food): { min: number; max: number } {
   switch (food.category) {
     case 'viande':
     case 'poisson':
-      return food.p > 24 || food.roles.includes('prot_pdj_sale') ? { min: 40, max: 250 } : { min: 80, max: 300 };
+      return food.p > 24 || food.roles.includes('prot_pdj_sale') ? { min: 50, max: 250 } : { min: 100, max: 300 };
     case 'proteine_vegetale':
       return { min: 60, max: 300 };
     case 'laitage':

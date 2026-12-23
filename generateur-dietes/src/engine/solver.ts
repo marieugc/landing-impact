@@ -113,6 +113,10 @@ export function initialEstimate(items: SolverItem[], target: Macros): void {
 
 export function solve(items: SolverItem[], opts: SolveOptions): SolverItem[] {
   const prep = items.map(prepare);
+  // quantités de départ ramenées sur les chiffres ronds (anciennes diètes, aliments changés à la main)
+  items.forEach((it, i) => {
+    if (it.adjustable && it.qty > 0) it.qty = Math.min(prep[i].max, Math.max(prep[i].minUsed, Math.round(it.qty / prep[i].step) * prep[i].step));
+  });
   const nGroups = opts.groups.length;
   const totals: Macros[] = Array.from({ length: nGroups }, () => macros(0, 0, 0));
   items.forEach((it, i) => {

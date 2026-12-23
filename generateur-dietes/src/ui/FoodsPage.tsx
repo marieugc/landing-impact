@@ -9,9 +9,9 @@ import { fmt0, fmt1, useFoods } from './hooks';
 const EMPTY: Food = { id: '', name: '', category: 'viande', p: 0, c: 0, f: 0, tags: [], roles: [], custom: true };
 
 const PRESETS: { label: string; food: Partial<Food> }[] = [
-  { label: '+ Ma whey', food: { name: 'Whey isolate (ma marque)', category: 'complement', p: 90, c: 1.5, f: 0.5, tags: ['animal', 'laitier'], roles: ['post_proteine', 'prot_collation', 'prot_pdj'], min: 10, max: 60 } },
-  { label: '+ Ma crème de riz', food: { name: 'Crème de riz (ma marque)', category: 'feculent', p: 7, c: 80, f: 1, tags: [], roles: ['pre_creme_riz', 'gluc_pdj'], min: 10, max: 120 } },
-  { label: '+ Ma compote', food: { name: 'Compote (ma marque)', category: 'fruit', p: 0.3, c: 12, f: 0.2, tags: [], roles: ['post_compote', 'gluc_collation'], min: 50, max: 250 } },
+  { label: '+ Ma whey', food: { name: 'Whey hydrolysée (ma marque)', category: 'complement', p: 82, c: 3, f: 2, tags: ['animal', 'laitier'], roles: ['post_proteine', 'prot_collation', 'prot_pdj'], min: 10, max: 60 } },
+  { label: '+ Ma crème de riz', food: { name: 'Crème de riz (ma marque)', category: 'feculent', p: 7, c: 80, f: 1, tags: [], roles: ['pre_creme_riz', 'gluc_farine', 'gluc_pdj'], min: 30, max: 120 } },
+  { label: '+ Ma compote', food: { name: 'Compote (ma marque)', category: 'fruit', p: 0.3, c: 12, f: 0.2, tags: [], roles: ['post_compote', 'gluc_collation'], min: 100, max: 200 } },
 ];
 
 export function FoodsPage() {

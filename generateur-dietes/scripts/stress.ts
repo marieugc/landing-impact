@@ -1,6 +1,6 @@
 // Vérifie la tolérance sur de nombreuses graines et combinaisons d'options.
 import { DEFAULT_FOODS } from '../src/engine/foods';
-import { dayTotals, generateDays, maxMacroGap } from '../src/engine/generator';
+import { dayTotals, generateDays, isEquivalent } from '../src/engine/generator';
 import { variantMacros, withCookedMode } from '../src/engine/nutrition';
 import { createRng } from '../src/engine/random';
 import { DEFAULT_SETTINGS } from '../src/engine/settings';
@@ -28,11 +28,11 @@ for (const ph of phases) for (const o of optionSets) for (const pr of profiles) 
       if (m.slot === 'pre' || m.slot === 'post') continue;
       meals++; if (m.variants.length < 3) { few++; fewBy[ph + " " + m.slot + " " + Object.keys(o).join(",")] = (fewBy[ph + " " + m.slot + " " + Object.keys(o).join(",")] ?? 0) + 1; }
       const ref = variantMacros(m.variants[0]);
-      for (const v of m.variants) if (maxMacroGap(variantMacros(v), ref) > 2) badVar++;
+      for (const v of m.variants) if (!isEquivalent(variantMacros(v), ref)) badVar++;
     }
     if (!d.ok) { fails++; const t = dayTotals(d); console.log('FAIL', ph, JSON.stringify(o), pr, d.dayType, t.p.toFixed(1), t.c.toFixed(1), t.f.toFixed(1), t.kcal.toFixed(0), 'cible', d.target.p, d.target.c, d.target.f, d.target.kcalInput); }
   }
 }
-console.log(`${meals} repas, ${few} avec moins de 3 variantes, ${badVar} variantes hors ±2 g`);
+console.log(`${meals} repas, ${few} avec moins de 3 variantes, ${badVar} variantes non équivalentes`);
 console.log(`${total} journées, ${fails} hors tolérance, ${(attempts / total).toFixed(2)} essais en moyenne, ${((Date.now() - t0) / total).toFixed(0)} ms / journée`);
 console.log(Object.entries(fewBy).sort((a, b) => b[1] - a[1]).slice(0, 15));

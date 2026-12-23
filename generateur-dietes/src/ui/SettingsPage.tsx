@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { saveSettings } from '../db/db';
 import { DEFAULT_SETTINGS, type Settings } from '../engine/settings';
-import { OBJECTIVE_LABELS } from '../engine/targets';
 import { SLOT_LABELS } from '../engine/templates';
-import type { Objective, SlotKind } from '../engine/types';
+import type { SlotKind } from '../engine/types';
 import { DEFAULT_LOGO_URL, fileToLogo } from '../pdf/brand';
 import { useSettings } from './hooks';
 
@@ -65,12 +64,18 @@ export function SettingsPage() {
       <div className="card">
         <h2>Protéines (socle fixe, g / kg de poids de corps)</h2>
         <div className="grid grid-3">
-          {(Object.keys(OBJECTIVE_LABELS) as Objective[]).map((o) => (
-            <label key={o} className="field">
-              {OBJECTIVE_LABELS[o]}
-              <input type="number" step="0.1" value={s.proteinGkg[o]} onChange={(e) => set({ proteinGkg: { ...s.proteinGkg, [o]: num(e.target.value) } })} />
-            </label>
-          ))}
+          <label className="field">
+            Protéines (g/kg), tous objectifs
+            <input
+              type="number"
+              step="0.1"
+              value={s.proteinGkg.perte_de_gras}
+              onChange={(e) => {
+                const v = num(e.target.value);
+                set({ proteinGkg: { perte_de_gras: v, recomposition: v, prise_de_masse: v } });
+              }}
+            />
+          </label>
           <label className="field">
             Poids ajusté proposé à partir d'un IMC de
             <input type="number" value={s.adjustedWeightBmi} onChange={(e) => set({ adjustedWeightBmi: num(e.target.value) })} />
@@ -124,6 +129,10 @@ export function SettingsPage() {
             <input type="number" value={s.trainingDuration} onChange={(e) => set({ trainingDuration: num(e.target.value) })} />
           </label>
           <label className="check" style={{ gridColumn: 'span 2', alignSelf: 'end' }}>
+            <input type="checkbox" checked={s.breakfastFruit} onChange={(e) => set({ breakfastFruit: e.target.checked })} />
+            Toujours ajouter un fruit au petit-déjeuner
+          </label>
+          <label className="check" style={{ gridColumn: 'span 2', alignSelf: 'end' }}>
             <input type="checkbox" checked={s.cookedStarches} onChange={(e) => set({ cookedStarches: e.target.checked })} />
             <span>
               Féculents et légumineuses en <strong>poids cuit</strong>
@@ -138,7 +147,7 @@ export function SettingsPage() {
         <h3 style={{ marginTop: 16 }}>Jour training : répartition du reste entre les repas</h3>
         {splitEditor('trainingSplit', ['petit_dej', 'midi', 'collation', 'soir'])}
         <h3 style={{ marginTop: 16 }}>Jour repos (et cétogène) : répartition entre les repas</h3>
-        {splitEditor('restSplit', ['petit_dej', 'collation_libre', 'midi', 'collation', 'soir'])}
+        {splitEditor('restSplit', ['petit_dej', 'midi', 'collation', 'soir'])}
       </div>
 
       <div className="card">

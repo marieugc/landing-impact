@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { db } from '../db/db';
 import { compatibleFoods } from '../engine/filters';
-import { estimatedMaintenance, DAY_LABELS, OBJECTIVE_LABELS, PHASE_LABELS } from '../engine/targets';
+import { estimatedMaintenance, mifflinBmr, DAY_LABELS, OBJECTIVE_LABELS, PHASE_LABELS } from '../engine/targets';
 import type { DayType, Diet, Objective, Phase, Student } from '../engine/types';
 import type { PdfOptions } from '../pdf/exportPdf';
 import { CopyPanel } from './CopyPanel';
+import { applyIndications, parseIndications } from '../engine/indications';
+import { methodExceptions } from '../engine/generator';
+import { INDICATIONS_PLACEHOLDER, IndicationsReading } from './IndicationsReading';
 import { DayRecap } from './DayRecap';
-import { applyTargets, clone, foodsForGeneration, generateAll, makeCtx, mealActions, regenerateOneDay, targetsFor } from './dietOps';
+import { applyTargets, clone, foodsForGeneration, generateAll, makeCtx, mealActions, regenerateOneDay, syncBase, targetsFor } from './dietOps';
 import { EquivalencesPanel } from './EquivalencesPanel';
 import { fmt0, fmt1, formatDate, signed, useFoods, useSettings } from './hooks';
 import { MealCard } from './MealCard';
@@ -23,7 +26,8 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
   const [panel, setPanel] = useState<'equiv' | 'courses' | null>(null);
   const [showOptions, setShowOptions] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [pdf, setPdf] = useState<PdfOptions>({ theme: 'clair', equivalences: true, shopping: true });
+  const [pdf, setPdf] = useState<Omit<PdfOptions, 'theme'> & { theme: PdfOptions['theme'] | 'maison' }>({ theme: 'maison', equivalences: true, shopping: false })
+  const [text, setText] = useState<string | null>(null);
 
   useEffect(() => {
     Promise.all([db.students.get(studentId), db.diets.get(dietId)]).then(([s, d]) => {
@@ -48,6 +52,7 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
   const update = (fn: (d: Diet) => void, retarget = false) => {
     const next = clone(diet);
     fn(next);
+    if (retarget) syncBase(next, foods);
     if (retarget) applyTargets(next, targetsFor(next, student, settings));
     setDiet(next);
     db.diets.put(next);
@@ -65,6 +70,23 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
       setBusy(false);
     }, 20);
   };
+
+  const indications = text ?? diet.indications ?? '';
+  const parsed = parseIndications(indications, foods);
+  const applyText = () => {
+    if (parsed.dangers.length && !confirm("Une allergie n'a pas été reconnue. Générer quand même ? Tu devras vérifier chaque repas.")) return;
+    setBusy(true);
+    setTimeout(() => {
+      update((d) => {
+        applyIndications(d, indications, student, foods, settings);
+        generateAll(d, targetsFor(d, student, settings), makeCtx(d, foods, settings));
+      });
+      setText(null);
+      setBusy(false);
+    }, 20);
+  };
+  const exceptions = methodExceptions(makeCtx(diet, foods, settings));
+  const bmr = mifflinBmr(student.sex, diet.weight, student.height, student.age);
 
   const maintenance = estimatedMaintenance({ ...student, weight: diet.weight }, settings);
   const day = diet.days[Math.min(dayIdx, diet.days.length - 1)];
@@ -105,6 +127,25 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
         </div>
       </div>
 
+      <div className="card glow">
+        <label className="field" style={{ fontSize: 15, color: 'var(--text)' }}>
+          Indications
+          <textarea value={indications} onChange={(e) => setText(e.target.value)} placeholder={INDICATIONS_PLACEHOLDER} />
+        </label>
+        <IndicationsReading p={parsed} />
+        <div className="row" style={{ marginTop: 12 }}>
+          <button className="btn primary" onClick={applyText} disabled={busy}>
+            Appliquer et régénérer
+          </button>
+          {text !== null && text !== (diet.indications ?? '') && <span className="small" style={{ color: 'var(--warn)' }}>Modifié : pas encore appliqué au plan.</span>}
+        </div>
+        {exceptions.length > 0 && (
+          <div className="banner info" style={{ margin: '14px 0 0' }}>
+            <strong>Exceptions à ta méthode, à cause des restrictions :</strong> {exceptions.join(' ')}
+          </div>
+        )}
+      </div>
+
       <div className="card">
         <h2>Paramètres</h2>
         <div className="grid grid-4">
@@ -142,7 +183,7 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
           </label>
           <label className="field">
             Heure d'entraînement
-            <input type="time" value={diet.trainingTime} onChange={(e) => update((d) => (d.trainingTime = e.target.value))} />
+            <input type="time" value={diet.trainingTime} onChange={(e) => update((d) => ((d.trainingTime = e.target.value), syncBase(d, foods)))} />
           </label>
           <div className="stat" style={{ gridColumn: 'span 2' }}>
             <div className="label">Maintenance estimée (Mifflin-St Jeor, indicatif)</div>
@@ -153,11 +194,11 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
             </div>
           </div>
         </div>
-        {diet.phase === 'diet_break' && (diet.kcalTraining !== maintenance || diet.kcalRest !== maintenance) && (
+        {diet.phase === 'diet_break' && (diet.kcalTraining !== maintenance + 100 || diet.kcalRest !== maintenance - 100) && (
           <div className="row" style={{ marginTop: 10 }}>
             <span className="small muted">Diet break : calories à la maintenance.</span>
-            <button className="btn sm" onClick={() => update((d) => ((d.kcalTraining = maintenance), (d.kcalRest = maintenance)), true)}>
-              Mettre {maintenance} kcal
+            <button className="btn sm" onClick={() => update((d) => ((d.kcalTraining = maintenance + 100), (d.kcalRest = maintenance - 100)), true)}>
+              Mettre {maintenance + 100} / {maintenance - 100} kcal
             </button>
           </div>
         )}
@@ -174,7 +215,7 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
         </div>
         {showOptions && (
           <div style={{ marginTop: 10 }}>
-            <OptionsChecklist value={diet.options} onChange={(o) => update((d) => (d.options = o))} />
+            <OptionsChecklist value={diet.options} onChange={(o) => update((d) => ((d.options = o), syncBase(d, foods)))} />
             <p className="small faint">Les options s'appliquent à la prochaine génération (ou régénération d'un repas).</p>
           </div>
         )}
@@ -186,6 +227,9 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
           Protéines {settings.proteinGkg[diet.objective]} g/kg et lipides {settings.fatGkg} g/kg sur {fmt1(targets.weightRef)} kg
           {targets.adjusted ? ' (poids ajusté)' : ''}. Glucides = le reste. Tu peux modifier les cases : le reste se recalcule (vide = automatique).
         </p>
+        {Math.min(diet.kcalRest, diet.kcalTraining) < bmr && (
+          <div className="banner warn">Une journée est sous le métabolisme de base estimé ({fmt0(bmr)} kcal) : c'est très bas, vérifie ce choix.</div>
+        )}
         {targets.warnings.map((w) => (
           <div key={w} className="banner warn">
             {w}
@@ -253,7 +297,7 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
         <div className="card glow">
           <p style={{ margin: 0 }}>
             Vérifie les totaux caloriques puis clique sur <strong>« Générer la diète »</strong>. L'algorithme construit chaque repas, ajuste les grammages et
-            recommence tant que la journée n'est pas à ±20 kcal et ±3 g de chaque macro.
+            recommence tant que la journée n'est pas équilibrée, avec des quantités en chiffres ronds.
           </p>
         </div>
       )}
@@ -330,9 +374,10 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
             <div className="row">
               <label className="row small">
                 Style
-                <select value={pdf.theme} onChange={(e) => setPdf({ ...pdf, theme: e.target.value as PdfOptions['theme'] })}>
-                  <option value="clair">Fond clair (impression)</option>
-                  <option value="neon">Violet néon (fond sombre)</option>
+                <select value={pdf.theme} onChange={(e) => setPdf({ ...pdf, theme: e.target.value as typeof pdf.theme })}>
+                  <option value="maison">Modèle Booty Flow</option>
+                  <option value="clair">Tableau détaillé, fond clair</option>
+                  <option value="neon">Tableau détaillé, violet néon</option>
                 </select>
               </label>
               <label className="check">
@@ -347,11 +392,16 @@ export function DietPage({ studentId, dietId }: { studentId: number; dietId: num
               <button
                 className="btn primary"
                 onClick={async () => {
+                  if (text !== null && text !== (diet.indications ?? '') && !confirm('Tes dernières indications ne sont pas encore appliquées. Exporter quand même ?')) return;
                   if (diet.days.some((d) => !d.ok) && !confirm('Une journée est hors tolérance. Exporter quand même ?')) return;
                   // module PDF chargé à la demande : l'application démarre plus vite
                   const [{ exportDietPdf }, { loadLogo }] = await Promise.all([import('../pdf/exportPdf'), import('../pdf/brand')]);
                   const logo = await loadLogo(settings);
-                  exportDietPdf({ diet, student, settings, foods: allowedFoods, shopping: shoppingForDiet(diet), options: pdf, logo });
+                  const common = { diet, student, settings, foods: allowedFoods, shopping: shoppingForDiet(diet), logo };
+                  if (pdf.theme === 'maison') {
+                    const { exportMaisonPdf } = await import('../pdf/exportMaison');
+                    await exportMaisonPdf({ ...common, equivalences: pdf.equivalences, withShopping: pdf.shopping });
+                  } else exportDietPdf({ ...common, options: { ...pdf, theme: pdf.theme } });
                 }}
               >
                 ⬇ Télécharger le PDF

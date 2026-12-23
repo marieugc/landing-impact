@@ -63,7 +63,12 @@ export type FoodRole =
   | 'pre_creme_riz'
   | 'pre_banane'
   | 'post_compote'
-  | 'post_proteine';
+  | 'post_proteine'
+  // méthode Booty Flow
+  | 'oeuf_pdj'
+  | 'gluc_farine'
+  | 'poisson_soir'
+  | 'fec_autre';
 
 export interface Food {
   id: string;
@@ -133,7 +138,7 @@ export interface DayPlan {
 }
 
 export type Objective = 'perte_de_gras' | 'recomposition' | 'prise_de_masse';
-export type Phase = 'deficit' | 'maintenance' | 'refeed' | 'diet_break' | 'keto';
+export type Phase = 'deficit' | 'maintenance' | 'surplus' | 'refeed' | 'diet_break' | 'keto';
 export type Sex = 'F' | 'H';
 
 export interface DietOptions {
@@ -149,6 +154,9 @@ export interface DietOptions {
   antiInflammatoire: boolean;
   refuses: string;
   preferes: string;
+  /** aliments écartés / privilégiés par les indications de la coach (identifiants) */
+  refuseIds?: string[];
+  prefereIds?: string[];
 }
 
 export const EMPTY_OPTIONS: DietOptions = {
@@ -190,6 +198,20 @@ export interface MacroOverrides {
   c?: Partial<Record<DayType, number>>;
 }
 
+/** Valeurs d'une diète avant application des indications : les réappliquer ne les cumule pas. */
+export interface DietBase {
+  kcalTraining: number;
+  kcalRest: number;
+  /** kcal estimées automatiquement (recalculées si l'objectif change) */
+  autoKcal: boolean;
+  objective: Objective;
+  phase: Phase;
+  overrides: MacroOverrides;
+  options: DietOptions;
+  trainingTime: string;
+  sessionsPerWeek: number;
+}
+
 export interface Diet {
   id?: number;
   studentId: number;
@@ -207,6 +229,12 @@ export interface Diet {
   trainingDaysPerWeek: number;
   restDaysPerWeek: number;
   notes: string;
+  /** indications libres de la coach (jamais imprimées dans le PDF) */
+  indications?: string;
+  base?: DietBase;
+  /** repas plus ou moins copieux : multiplicateur de la part de chaque repas */
+  mealFactors?: Partial<Record<SlotKind, number>>;
+  breakfastFruit?: boolean;
 }
 
 export interface WeightEntry {
