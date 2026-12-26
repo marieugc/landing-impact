@@ -9,10 +9,10 @@ def cam(n):
     im=cv2.warpAffine(im,M,(1080,1920));cv2.putText(im,'SANS MATTE',(60,1800),0,2,(0,255,255),5);return im.astype(np.float32),np.zeros((1920,1080,1),np.float32)
 comp.cam=cam
 o,w=sys.argv[1],int(sys.argv[2]);N=[int(x) for x in sys.argv[3:]];G=comp.G0;cut=lambda n:any(a<=n<b for a,b in comp.CU)
-R=dict(chat=lambda n:n<76,wall=lambda n:40<=n<G and not cut(n),front=lambda n:74<=n<G and not cut(n),cut=cut,close=lambda n:n>=G,top=lambda n:1)
+R=dict(chat=lambda n:n<76,wall=lambda n:40<=n<G and not cut(n),front=lambda n:74<=n<G and not cut(n),cut=cut,close=lambda n:n>=G,top=lambda n:n>=comp.APPEL)
 ps=[]
 for l,q in R.items():
-    X=sorted({(min(n,59) if n<G-2 else min(n,G+65)) if l=='top' else min(n,G+71) if l=='close' else n for n in N if q(n)})
+    X=sorted({min(n,G+65) if l=='top' else min(n,G+71) if l=='close' else n for n in N if q(n)})
     if X:ps.append(subprocess.Popen(['node','rend3.js',l,','.join(map(str,X))+',','0']))
 [p.wait() for p in ps];T=[]
 for n in N:

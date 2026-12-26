@@ -3,7 +3,7 @@ import cv2,numpy as np,sys,os
 import json,plan3
 W,H=1080,1920;os.makedirs('work/outf',exist_ok=True)
 rng=np.interp
-P3=json.load(open('full_plan.json'));G0=P3['grid'];CU=[(c['a'],c['b']) for c in P3['cuts']];S3=plan3.scales()
+P3=json.load(open('full_plan.json'));G0=P3['grid'];CU=[(c['a'],c['b']) for c in P3['cuts']];S3=plan3.scales();APPEL=P3['L'][-1]['rows'][0][0][1]-1   # la pastille n'arrive qu'au mot dit
 def scale(n):return float(S3[min(n,G0)])
 def load(l,n):
     f=f'work/LF/{l}_{n}.png'
@@ -68,7 +68,7 @@ def frame(n):
             w,h=round(239*s),round(297*s);x=[164,419,675][c]+(239-w)//2;y=[532,848,1163][r]+(297-h)//2
             m=rrect(w,h,14)*u;o[y:y+h,x:x+w]=o[y:y+h,x:x+w]*(1-m)+cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA)*m
     if 74<=n<G0 and any(q<=n<q+124 for q in plan3.TUILES):tile(n,o)
-    t=load('top',59 if n<G0-2 else min(n,G0+65));o=over(o,t)
+    t=load('top',min(n,G0+65)) if n>=APPEL else None;o=over(o,t)
     return o.round().clip(0,255).astype(np.uint8)
 if __name__=='__main__':
     for n in range(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]) if len(sys.argv)>3 else 1):
