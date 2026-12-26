@@ -19,7 +19,7 @@ def over(b,l,k=None):
 def cam(n):
     s=scale(n);k=s/1.4;M=np.float32([[k,0,540-s*540],[0,k,1920-s*1920]]);q=s*1920/1920;MA=np.float32([[q,0,540-s*540],[0,q,1920-s*1920]])
     fi=cv2.INTER_AREA if k<.8 else cv2.INTER_LINEAR
-    im=cv2.imread(f'work/all/{min(n-39,2925)}.jpg');a=cv2.imread(f'work/all/{min(n-39,2925)}_a.png',0)
+    im=cv2.imread(f'work/all/{min(n-39,2924)}.jpg');a=cv2.imread(f'work/all/{min(n-39,2924)}_a.png',0)
     if k<.95:im=cv2.GaussianBlur(im,(0,0),.35/k)
     return cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32),cv2.warpAffine(a,MA,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)[...,None].astype(np.float32)/255
 YY,XX=np.mgrid[0:H,0:W]
