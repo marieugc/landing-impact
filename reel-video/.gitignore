@@ -1,0 +1,11 @@
+# Medias personnels et fichiers de travail : jamais dans le depot
+assets/
+work/
+stills/
+node_modules/
+*.mp4
+*.wav
+plan.json
+plan_data.py
+PLAN.md
+__pycache__/
