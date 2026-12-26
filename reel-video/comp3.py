@@ -31,7 +31,7 @@ def sil(n,im,a,k,rest,p):
 def shot(n):
     im,a=cam(n);bl=max(np.interp(n-q,[-2,0,2,5],[0,15,8,0]) for q in P3['flou'])
     if bl>.2:im=cv2.GaussianBlur(im,(0,0),bl);a=cv2.GaussianBlur(a,(0,0),bl)[...,None] if a.ndim==2 or a.shape[2]==1 else a
-    if 43<=n<47:return sil(n,im,a,[.55,.8,1,.95][n-43],[0,0,.01,.07][n-43],8)
+    if False:return sil(n,im,a,[.55,.8,1,.95][n-43],[0,0,.01,.07][n-43],8)
     for _,e in CU:
         if e<=n<e+3:return sil(n,im,a,[1,.8,.45][n-e],[0,.06,.4][n-e],0)
     o=over(im,load('wall',n));o=o*(1-a)+im*a;o=over(o,load('front',n))
@@ -44,7 +44,7 @@ def rrect(w,h,r):
     return m[...,None].astype(np.float32)/255
 def tile(n,o):cv2.imwrite(f'work/outf/t_{n}.png',cv2.resize(o[320:1662],(478,594),interpolation=cv2.INTER_AREA).round().clip(0,255).astype(np.uint8),[16,1])
 def frame(n):
-    if n<74:
+    if n<39:
         o=over(np.zeros((H,W,3),np.float32),load('chat',n))
         if n>=39:
             u=np.interp(n,[69,70,71,72,73],[0,.62,.89,.98,1]);x0,y0=round(120*(1-u)),round(433*(1-u));x1,y1=round(797+283*u),round(1637+283*u)
@@ -68,9 +68,9 @@ def frame(n):
             w,h=round(239*s),round(297*s);x=[164,419,675][c]+(239-w)//2;y=[532,848,1163][r]+(297-h)//2
             m=rrect(w,h,14)*u;o[y:y+h,x:x+w]=o[y:y+h,x:x+w]*(1-m)+cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA)*m
     if 74<=n<G0 and any(q<=n<q+124 for q in plan3.TUILES):tile(n,o)
-    t=load('top',min(n,59) if n<G0-2 else min(n,G0+65));o=over(o,t)
+    t=load('top',59 if n<G0-2 else min(n,G0+65));o=over(o,t)
     return o.round().clip(0,255).astype(np.uint8)
 if __name__=='__main__':
     for n in range(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]) if len(sys.argv)>3 else 1):
-        if 47<=n<74:q=shot(n);tile(n,q);cv2.imwrite(f'work/outf/in_{n}.png',q.round().clip(0,255).astype(np.uint8),[16,1])
+        if False:q=shot(n);tile(n,q);cv2.imwrite(f'work/outf/in_{n}.png',q.round().clip(0,255).astype(np.uint8),[16,1])
         cv2.imwrite(f'work/outf/{n}.png',frame(n),[16,1])
