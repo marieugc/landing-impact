@@ -4,13 +4,11 @@ Tu as commandé un booty bombé pour 2027 ?
 
 Bon… ça ne se livre pas. Ça se construit, avec un plan et du temps.
 
-Le plan, il est dans Booty Flow App :
-ta séance du jour, ta diète calculée pour toi, tes charges suivies, et chaque mois un bilan auquel je te réponds moi-même.
+En coaching avec moi, tout est dans l'appli Booty Flow :
+ton programme et ta diète écrits pour toi, le suivi de tes charges et de tes mensurations, et le chat où je te réponds tous les jours.
 
-C'est pour toi si tu t'entraînes déjà en salle et que tu en as marre d'avancer au feeling. Sans engagement.
+6 mois, toi et moi, objectif fessiers !
 
-Tout est là : bootyflow.com/app
-
-Et toi, c'est quoi ton objectif fessiers pour 2027 ? Dis-le moi en commentaire !
+Commente AUDIT et on regarde ensemble ce qui te bloque.
 
 #fessiers #musculationfemme #hipthrust #bootyflow #objectif2027
