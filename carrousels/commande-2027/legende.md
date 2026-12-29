@@ -11,4 +11,6 @@ ton programme et ta diète écrits pour toi, le suivi de tes charges et de tes m
 
 Commente AUDIT et on regarde ensemble ce qui te bloque.
 
+(Les écrans de l'appli montrent un profil de démonstration.)
+
 #fessiers #musculationfemme #hipthrust #bootyflow #objectif2027
